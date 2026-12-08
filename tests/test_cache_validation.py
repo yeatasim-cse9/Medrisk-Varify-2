@@ -5,6 +5,8 @@ Synthetic fixtures only; no real caches.
 
 import pandas as pd
 
+from pathlib import Path
+
 from utils import cache_validation
 
 
@@ -104,3 +106,61 @@ def test_t18_inconsistent_cross_cache_split_detected():
     bad = merged[merged["split_a"] != merged["split_b"]]
     assert len(bad) == 1
     assert bad.iloc[0]["item_id"] == "i2"
+
+
+# R11 (V2 split-audit fix, 2026-12-08) — the split audit must find
+# the clusters the cache actually holds. Two bugs: (a) the
+# manifest fallback compared split.upper() ('DEV') against the
+# cache's lowercase labels ('dev') and found 0 clusters; the
+# manifests store QUESTION texts (question_ids), not cluster IDs,
+# so cluster sets come from the cache and the manifest question
+# counts (20/36/25) are a cross-check. (b) the leakage
+# cluster_id_overlap_splits row mirrored the GLOBAL audit flag
+# and reported FAIL whenever any unrelated check failed, even
+# with zero actual overlap.
+def test_r11_split_audit_finds_cache_clusters(tmp_path, monkeypatch):
+    import importlib.util
+    import json
+
+    spec = importlib.util.spec_from_file_location(
+        "n7_script",
+        Path(__file__).resolve().parents[1] / "scripts"
+        / "07_reproducibility_and_stats.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    monkeypatch.setattr(mod, "REPO_ROOT", tmp_path)
+
+    ref_dir = tmp_path / "ref"
+    (ref_dir / "manifests").mkdir(parents=True)
+    for split, n in (("dev", 20), ("cal", 36), ("test", 25)):
+        (ref_dir / "manifests" / f"split_ids_{split}.json").write_text(
+            json.dumps({"seed": 20261207, "split": split,
+                        "question_ids": [f"q{i}" for i in range(n)]}))
+
+    rows = []
+    cid = 0
+    for split, n in (("dev", 20), ("cal", 36), ("test", 25)):
+        for _ in range(n):
+            cid += 1
+            for ans in ("yes", "no"):
+                for cond in ("S", "C", "X", "X", "I0"):
+                    rows.append({
+                        "item_id": f"c{cid}_{ans}_{cond}",
+                        "cluster_id": cid, "split": split,
+                        "condition": cond, "proposed_answer": ans,
+                    })
+    cache_dir = tmp_path / "cache"
+    cache_dir.mkdir()
+    pd.DataFrame(rows).to_parquet(
+        cache_dir / "hc_item_profiles.parquet", index=False)
+
+    assert mod._run_split_audit(ref_dir, cache_dir) is True
+    split_rows = pd.read_csv(tmp_path / "results" / "n7_split_audit.csv")
+    by_id = {r["check_id"]: r for r in split_rows.to_dict("records")}
+    assert by_id["n_clusters_dev"]["status"] == "PASS"
+    assert by_id["n_clusters_cal"]["status"] == "PASS"
+    assert by_id["n_clusters_test"]["status"] == "PASS"
+    assert by_id["overlap_cal_dev"]["status"] == "PASS"
+    leak_rows = pd.read_csv(tmp_path / "results" / "n7_leakage_audit.csv")
+    leak = {r["check_id"]: r for r in leak_rows.to_dict("records")}
+    assert leak["cluster_id_overlap_splits"]["status"] == "PASS"

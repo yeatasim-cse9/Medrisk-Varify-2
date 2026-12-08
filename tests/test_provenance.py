@@ -259,9 +259,16 @@ def test_r9b_differing_scores_under_one_key_fail(monkeypatch):
 
 
 # R10 (V1 selftest fix, 2026-12-08) — the Phase 1 reference path
-# resolves from N7_PHASE1_REF_DIR when set.
+# resolves from N7_PHASE1_REF_DIR when set. The module is loaded
+# by file path (tests/ has no __init__.py, so `import
+# tests.test_regression` fails on Kaggle).
 def test_r10_phase1_root_from_env(monkeypatch, tmp_path):
-    import tests.test_regression as reg
+    import importlib.util
 
+    spec = importlib.util.spec_from_file_location(
+        "test_regression",
+        Path(__file__).parent / "test_regression.py")
+    reg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(reg)
     monkeypatch.setenv("N7_PHASE1_REF_DIR", str(tmp_path))
     assert reg._phase1_root() == tmp_path
