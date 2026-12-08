@@ -1784,6 +1784,7 @@ def _write_figures():
     """Six N7 figures from the final validated outputs (matplotlib).
     A figure whose required analysis is blocked is omitted and the
     omission is recorded in the final report."""
+    import csv
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
