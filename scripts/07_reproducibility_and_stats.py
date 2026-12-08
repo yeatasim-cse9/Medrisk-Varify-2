@@ -445,10 +445,11 @@ def run_audit(cfg: dict, run_id: str, work_dir: Path,
           "n_rows": r.get("n_rows", ""),
           "missing_columns": ";".join(r.get("missing_columns", [])),
           "duplicate_id_count": r.get("duplicate_id_count", ""),
-          "issues": "; ".join(r.get("issues", []))}
+          "issues": "; ".join(r.get("issues", [])),
+          "notes": "; ".join(r.get("notes", []))}
          for r in reports],
         ["file", "status", "n_rows", "missing_columns",
-         "duplicate_id_count", "issues"],
+         "duplicate_id_count", "issues", "notes"],
         REPO_ROOT / "results" / "n7_schema_validation.csv")
 
     # N7.04 — split + leakage audit (from the reference clone's
