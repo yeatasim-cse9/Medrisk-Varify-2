@@ -505,10 +505,25 @@ def _run_split_audit(ref_dir: Path, cache_dir: Path) -> bool:
         return passed
 
     split_files = {}
+    split_questions = {}
     for split in ("dev", "cal", "test"):
         p = ref_dir / "manifests" / f"split_ids_{split}.json"
         if p.is_file():
-            split_files[split] = json.loads(p.read_text())
+            payload = json.loads(p.read_text())
+            split_files[split] = payload
+            # The manifests store QUESTION texts (question_ids),
+            # not numeric cluster IDs: cross-check the question
+            # count against the expected cluster count (one
+            # question == one cluster in HealthContradict).
+            qs = payload.get("question_ids")
+            if isinstance(qs, list):
+                split_questions[split] = len(qs)
+                check(f"split_{split}_manifest_questions",
+                      f"split_ids_{split}.json question count == "
+                      f"expected clusters",
+                      len(qs) == {"dev": 20, "cal": 36,
+                                  "test": 25}[split],
+                      f"found {len(qs)} questions")
         else:
             check(f"split_{split}_manifest",
                   f"split_ids_{split}.json present", False,
@@ -521,21 +536,22 @@ def _run_split_audit(ref_dir: Path, cache_dir: Path) -> bool:
         return False
     profiles = pd.read_parquet(profiles_path)
 
-    # Cluster overlap between splits (from split manifests).
+    # Cluster sets per split, derived from the profile cache (the
+    # authoritative joinable source). Split labels in the cache
+    # are LOWERCASE ('dev'/'cal'/'test'); an earlier version
+    # compared against split.upper() and found 0 clusters.
     cluster_sets = {}
-    for split, payload in split_files.items():
-        ids = payload.get("cluster_ids", payload.get("clusters"))
-        if ids is None:
-            # Fall back to the profile cache's split column.
-            ids = sorted(profiles.loc[
-                profiles["split"] == split.upper(),
-                "cluster_id"].unique().tolist())
-        cluster_sets[split] = set(ids)
-    for pair, inter in cache_validation.check_split_overlap(
-            cluster_sets).items():
+    split_norm = profiles["split"].astype(str).str.lower()
+    for split in ("dev", "cal", "test"):
+        cluster_sets[split] = set(
+            profiles.loc[split_norm == split,
+                         "cluster_id"].unique().tolist())
+    overlap_results = cache_validation.check_split_overlap(cluster_sets)
+    for pair, inter in overlap_results.items():
         a, b = pair.split("_")
         check(f"overlap_{a}_{b}", f"no cluster in both {a} and {b}",
               len(inter) == 0, f"intersection size {len(inter)}")
+    overlap_ok = all(len(v) == 0 for v in overlap_results.values())
 
     # Expected split structure (protocol N7.04).
     expected = {"dev": 20, "cal": 36, "test": 25}
@@ -568,13 +584,17 @@ def _run_split_audit(ref_dir: Path, cache_dir: Path) -> bool:
           f"{len(one_split['bad_clusters'])} clusters span splits")
     canon = profiles[profiles["condition"].isin(["S", "C", "X", "I0"])]
 
-    # Leakage: intersections the caches can support. Claim/source
+    # Leakage: intersections the caches can support. The
+    # cluster-overlap row reflects the ACTUAL overlap result
+    # (all three pairwise checks), not the global audit flag —
+    # an earlier version mirrored the global flag and reported
+    # FAIL here whenever any unrelated check failed. Claim/source
     # hashes are not in the item-profile cache, so source-level
     # checks are NOT_VERIFIABLE_FROM_CACHE.
     leakage.append({
         "check_id": "cluster_id_overlap_splits",
         "description": "cluster IDs shared across splits",
-        "status": "PASS" if ok else "FAIL",
+        "status": "PASS" if overlap_ok else "FAIL",
         "detail": "checked via split manifests + profile cache",
     })
     leakage.append({
