@@ -54,6 +54,32 @@
   Phase D on the askpass permission cause, V4 pending), so N7
   execution remains blocked.
 
+## 2026-12-08 — N7 V2 Kaggle run: audit 5/5 PASS, split audit had 2 code bugs, 1 test bug
+
+- V2 (47.5s CPU, 0 GPU-h): dry run PASS; selftest 75 passed / 1
+  FAILED; audit 5 PASS / 0 FAIL / 2 BLOCKED (N6, expected).
+  R1/R2 RAN (0 skipped) and passed — the pre-selftest ref clone
+  worked. The 2,529 exact-duplicate note confirmed in
+  n7_schema_validation.csv.
+- R10 failure: `import tests.test_regression` — tests/ has no
+  __init__.py, so it is not a package on Kaggle. Fix: load the
+  module by file path with importlib.
+- Split audit "found 0 clusters" + leakage row FAIL (from the V2
+  output CSVs): (a) the manifests store QUESTION texts
+  (question_ids), not cluster IDs, so the code fell back to the
+  profile cache comparing split.upper() ('DEV') against the
+  cache's lowercase labels ('dev') — 0 matches. The manifests
+  at the pinned commit hold 20/36/25 questions, exactly the
+  expected cluster counts. Fix: cluster sets come from the cache
+  with case-normalised matching; manifest question counts are a
+  cross-check. (b) The leakage cluster_id_overlap_splits row
+  mirrored the GLOBAL audit flag and reported FAIL whenever any
+  unrelated check failed, despite zero actual overlap. Fix: it
+  now reflects the actual overlap result. Verified end-to-end
+  locally on the real data: all 13 split checks PASS, leakage
+  cluster row PASS, source/semantic NOT_VERIFIABLE_FROM_CACHE.
+- Suite now 77 passed, 0 failed (added R11); S1–S6 PASS.
+
 ## 2026-12-08 — N7 V1 Kaggle run: NOT a clean pass (Kaggle "Successful" label misleading)
 
 - V1 (51.1s CPU, 0 GPU-h, run n7-20261208-171623-edd69b): dry run
