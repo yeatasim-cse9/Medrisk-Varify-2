@@ -5,3 +5,14 @@
 # (transformers, datasets, scikit-learn, scipy, etc.) in each
 # script's notebook cell, as phase 1 did — they are not pinned here.
 requests
+# N7 (scripts/07_reproducibility_and_stats.py + utils/ + tests/):
+# standard scientific-computing stack only — no torch, no
+# transformers, no model weights. Also installed in the N7
+# notebook cell (see docs/N7_EXECUTION_GUIDE.md).
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+matplotlib
+pytest

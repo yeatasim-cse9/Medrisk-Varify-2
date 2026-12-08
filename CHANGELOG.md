@@ -1,5 +1,59 @@
 # Medrisk-Varify-2 — Changelog
 
+## 2026-12-08 — N7 PREPARATION (scripts, tests, docs; NOT executed)
+
+- N7 = E6 independent reproduction of Phase 1 + E7 corrected
+  statistics; CPU-only, 0 GPU-h, seed 20261207; frozen Phase 1
+  source commit `2e4e8ecd32d33333fb8a0577b509a2ab4e760519`.
+- New: `configs/n7_config.json` (protocol_status
+  DRAFT_PENDING_APPROVAL), `scripts/07_reproducibility_and_stats.py`
+  (CLI: --selftest, --dry_run, --audit_only, --legacy_reproduction,
+  --corrected_stats, --full, --resume, --no_push, --no_telegram,
+  --config, --run_id), `utils/provenance.py`,
+  `utils/cache_validation.py`, `utils/metrics.py`,
+  `utils/certification.py`, `utils/bootstrap.py`,
+  `utils/multiplicity.py`, `utils/reporting.py`.
+- Corrected algorithms: paired cluster bootstrap (same sampled
+  indices for both policies, multiplicity preserved, NumPy
+  Generator + SeedSequence streams); nested H2 bootstrap (cal/test
+  indices sampled ONCE per replicate, shared across policies —
+  fixes the verified Phase 1 defect); paired objective in three
+  modes (legacy / multiplicity-corrected / both-orders) with
+  cluster sufficient statistics; certification with the exact
+  binomial criterion (incl. the n=54, k=1 budget distinction as
+  regression test T38); Holm correction; non-inferiority p-value
+  at the -0.02 margin (never a zero-margin superiority p-value).
+- Tests: `tests/` implements all 60 specified checks T01–T60 plus
+  the 6 synthetic experiments S1–S6 and 4 regression tests (R1–R4)
+  pinning the verified Phase 1 defects and recorded reference
+  values — 69 test functions, all passing locally.
+- Docs: `docs/N7_PROTOCOL.md`, `docs/N7_EXECUTION_GUIDE.md`,
+  `docs/N7_METRIC_DEFINITIONS.md`, `STATISTICAL_ANALYSIS_PLAN.md`
+  (DRAFT; three open decisions recorded as UNDECIDED: (a) H3a
+  retention interpretation, (b) CI method, (c) null-based p-value
+  procedure). `EXPERIMENT_REGISTRY.md` and `MASTER_PLAYBOOK.md`
+  register N7 as IN PREPARATION.
+- Safety: the script REFUSES --audit_only, --legacy_reproduction,
+  --corrected_stats, --full and --resume while protocol_status is
+  not LOCKED (verified: exit 2 with a clear refusal); only
+  --selftest and --dry_run work while DRAFT. V2 secrets only; the
+  Phase 1 reference clone has pushes DISABLED; caches live in a
+  private work dir, never in the public repo. No Kaggle run, no
+  GitHub push, no scientific analysis against real data was
+  performed in this preparation step. `CHECKPOINT.md` untouched
+  (still owned by N00-B).
+- Two real bugs found and fixed during preparation testing:
+  `validate_join` used an inner merge (hiding unmatched rows —
+  now outer by default); `average_precision` broke ties by input
+  order instead of the sklearn threshold-grouped definition.
+- Known gaps at preparation time: N6 cache schemas are not in the
+  Phase 1 N5 PARQUET_SPECS, so N6 validation is registered as
+  BLOCKED_SCHEMA_PENDING until the schemas are established from
+  the N6 implementation; `STATISTICAL_ANALYSIS_PLAN.md` decisions
+  (a)/(b)/(c) are open; N00-B was still IN PROGRESS (V3 failed
+  Phase D on the askpass permission cause, V4 pending), so N7
+  execution remains blocked.
+
 ## 2026-12-08 — N00-B V3 Kaggle run: Phases E/A/B/C PASS, Phase D FAIL again (new cause, fixed, V4 pending)
 
 - Kaggle V3 (47.2s CPU, 0 GPU-h, 22:32 +06): Phase E PASS, Phase A

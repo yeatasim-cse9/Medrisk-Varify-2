@@ -61,7 +61,8 @@
 | N00-B — security hardening + write verification | IN PROGRESS |
 | N00-C — research topic, literature gap and mathematical design | PENDING — proposed topic recorded below, not locked |
 | N00-D — protocol and statistical analysis plan lock | PENDING — blocked on N00-C |
-| N7–N15 | PENDING — topic TBD, methods NOT defined in this draft |
+| N7 — reproducibility audit + statistical correction (E6/E7) | IN PREPARATION — scripts, modules, tests, docs built; protocol DRAFT_PENDING_APPROVAL; execution BLOCKED until N00-B + N00-C/N00-D lock |
+| N8–N15 | PENDING — topic TBD, methods NOT defined in this draft |
 
 ## What locking the playbook requires
 
@@ -74,5 +75,9 @@
 4. N00-B fully verified on Kaggle (all five phases PASS + manifest
    on GitHub).
 
-Until then, this file stays a DRAFT and no experiment script for
-N7–N15 is written.
+Until then, this file stays a DRAFT and no N7–N15 experiment may
+EXECUTE. Preparation work (scripts, tests, documentation) is
+allowed — N7 preparation was built 2026-12-08 with its protocol
+in DRAFT and its script refusing all execution modes until the
+protocol is LOCKED — but no Kaggle run, no GitHub push of results,
+and no GPU use follows from preparation alone.

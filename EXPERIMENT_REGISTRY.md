@@ -11,7 +11,7 @@ with no methods, configs, or results attached.
 | N00-B | Security hardening and write verification | CPU | IN PROGRESS |
 | N00-C | Research topic, literature gap and mathematical design | CPU | PENDING — topic PROPOSED (see below), not locked |
 | N00-D | Protocol and statistical analysis plan lock | CPU | PENDING — blocked on N00-C |
-| N7 | TBD — pending phase-2 topic decision | TBD | PENDING — NOT LOCKED |
+| N7 | Independent reproducibility audit + statistical correction (E6/E7) | CPU, 0 GPU-h | IN PREPARATION — scripts, modules, tests and docs built 2026-12-08; protocol DRAFT_PENDING_APPROVAL; execution BLOCKED until N00-B DONE + N00-C/N00-D lock |
 | N8 | TBD — pending phase-2 topic decision | TBD | PENDING — NOT LOCKED |
 | N9 | TBD — pending phase-2 topic decision | TBD | PENDING — NOT LOCKED |
 | N10 | TBD — pending phase-2 topic decision | TBD | PENDING — NOT LOCKED |
@@ -36,6 +36,16 @@ with no methods, configs, or results attached.
 
 - No GPU run for any N7–N15 stage until the playbook is locked and
   that stage's row is updated with its objective, script, and gates.
+- N7 preparation (2026-12-08): the N7 protocol was received and
+  the preparation work built — `scripts/07_reproducibility_and_stats.py`,
+  `utils/` N7 modules, `tests/` (T01–T60 + S1–S6), `configs/n7_config.json`,
+  `docs/N7_PROTOCOL.md`, `docs/N7_EXECUTION_GUIDE.md`,
+  `docs/N7_METRIC_DEFINITIONS.md`, `STATISTICAL_ANALYSIS_PLAN.md`.
+  Preparation is explicitly allowed by the N7 protocol (Part A);
+  EXECUTION is still blocked: the script refuses all execution
+  modes while `protocol_status` is DRAFT_PENDING_APPROVAL, and
+  N00-B was still IN PROGRESS at preparation time. N8–N15 remain
+  placeholders with no methods, configs, or results.
 - Each stage, once defined, gets: predefined scientific objective,
   implementation tests, success criteria, failure criteria, and
   required artifacts — before it runs.
