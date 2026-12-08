@@ -1761,6 +1761,11 @@ def run_full(cfg: dict, run_id: str, work_dir: Path,
             0.0, "scripts/07_reproducibility_and_stats.py",
             "N7 reproduction + corrected stats (CPU, 0 GPU-h)",
             f"N7 {run_id} completed at {utcnow()}")
+        # The checkpoint update writes CHECKPOINT.md in the work
+        # dir; push it too, or the sync never reaches GitHub
+        # (V6: the file was updated locally but never pushed).
+        git_push_outputs(f"N7 {run_id}: checkpoint sync",
+                         ["CHECKPOINT.md"])
     if not no_telegram:
         send_telegram(reporting.format_telegram_message(
             "N7", run_id, "COMPLETE",
@@ -1998,7 +2003,7 @@ def _write_final_report(cfg, run_id, rc_leg, rc_cor):
 ## Reproduction (E6)
 
 - Compared metrics matching the original aggregates: {n_match}
-- Legacy reproduction exit code: {rc_leg} (0 = all compared metrics matched)
+- Legacy reproduction exit code: {rc_leg} (0 = no unclassified mismatches and no unavailable metrics; documented findings may remain — see the discrepancy ledger)
 
 ## Corrected statistics (E7)
 
