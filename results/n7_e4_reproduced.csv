@@ -1,0 +1,4 @@
+experiment,system,auprc,auroc,strict_paired_accuracy,n_correct,n_incorrect,n_tied,n_double_zero_ties,double_zero_tie_fraction,n_pairs
+E4,mrv,0.564583,0.576678,0.253,253,89,658,658,0.658,1000
+E4,qwen_joint,0.571527,0.597853,0.6,600,400,0,0,0.0,1000
+E4,minicheck,0.624328,0.650698,0.659,659,339,2,0,0.0,1000

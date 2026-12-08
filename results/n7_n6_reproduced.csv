@@ -1,0 +1,3 @@
+experiment,check,status,detail
+N6,schema,BLOCKED_SCHEMA_PENDING,m1_7b_scores / n6_scores schemas must be established from the N6 implementation before validation (N7.03)
+N6,rows_loaded,PASS,"m1 rows=250, n6 rows=400, m1 cols=['item_id', 'cluster_id', 'split', 'group', 'condition', 'proposed_answer', 'q_7b', 's_7b', 'V_7b', 'a_7b', 'b_7b', 'D_7b', 'q_15b', 'V_15b', 'n_windows'], n6 cols=['pair_id', 'question_hash', 'answer_type', 'difficulty', 'hallucination_category', 'group', 'arm', 'qwen_joint_score', 'minicheck_score', 'mrv_q_resp', 'mrv_s_resp', 'mrv_q_min_sent', 'mrv_s_min_sent', 'mrv_max_opposition', 'mrv_abstain']"

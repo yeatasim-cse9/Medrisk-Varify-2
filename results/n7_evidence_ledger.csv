@@ -1,0 +1,5 @@
+source_file,source_sha256,experiments,metrics,n_metrics
+results/e1_summary.csv,a0c41119c09eeebc35f08dc729b8610347b77eab348eb01224d20f44cb31d11f,E1,E1:binary_macro_f1;E1:four_state_macro_f1;E1:paired_objective,3
+results/e2_e5_final.csv,9f7a5ac3b63208ac0ceacabadd478a77323f097994b21ef01e0a057560c810e6,E2;E5,E2:U_mean;E2:risk;E5:paired_objective,3
+results/e3_summary.csv,18282a04759b8c4e4cf965ea816c658e566499bf5f38b3128d154cf8a5bd4a4b,E3,E3:macro_f1,1
+results/e4_medhallu.csv,086402dc8f470e562b660f0dfd5fcd7d6b84a5fa00fe876f9ff213a335447d5e,E4,E4:auprc;E4:auroc;E4:strict_paired_accuracy,3
