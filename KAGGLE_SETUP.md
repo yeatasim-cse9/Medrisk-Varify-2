@@ -11,17 +11,18 @@ then push this repo's contents to it).
 1. GitHub → New repository → name `Medrisk-Varify-2`, Public.
 2. Push the contents of this folder (see `README.md` for the file list).
 
-## 2. GitHub Personal Access Token (PAT)
+## 2. GitHub Personal Access Token (PAT) — V2-only
 
 1. GitHub → Settings → Developer Settings → Personal access tokens →
    **Fine-grained tokens** → Generate new token.
-2. Name: `medrisk-verify-2-kaggle`.
-3. Repository access: select **both** `medrisk-verify` **and**
-   `Medrisk-Varify-2`. (Dual scope: the same token must keep working
-   for the phase-1 notebooks too.)
-4. Permissions: **Contents: Read and Write** (covers commits + Releases).
-5. Expiry: 90 days. Copy the token immediately — it is shown once.
-   Store it as a Kaggle Secret (below), never in a file in this repo.
+2. Repository access: select **only** `Medrisk-Varify-2`. (V2-only
+   scope: this token must NOT be able to write to the phase-1 repo.
+   The phase-1 dual-scope PAT stays exactly as it is, stored as the
+   existing `GITHUB_TOKEN` Kaggle Secret — V2 code never reads it.)
+3. Permissions: **Contents: Read and Write** (covers commits + Releases).
+4. Expiry: 90 days. Copy the token immediately — it is shown once.
+   Store it as a Kaggle Secret named `GITHUB_TOKEN_V2` (below),
+   never in a file in this repo.
 
 ## 3. Telegram alert bot
 
@@ -40,13 +41,14 @@ Open any Kaggle Notebook → **Add-ons → Secrets** → add and toggle ON:
 
 | Secret | Value |
 | :--- | :--- |
-| `GITHUB_TOKEN` | Dual-scope PAT from step 2 (update the existing secret) |
+| `GITHUB_TOKEN_V2` | V2-only PAT from step 2 (Medrisk-Varify-2 only) |
 | `GITHUB_REPO_V2` | `yeatasim-cse9/Medrisk-Varify-2` |
 | `TG_BOT_TOKEN_V2` | From `@BotFather` (new bot) |
 | `TG_CHAT_ID_V2` | From `@userinfobot` (new bot) |
 
-Leave `GITHUB_REPO`, `TG_BOT_TOKEN`, and `TG_CHAT_ID` exactly as they
-are — the phase-1 notebooks still use them.
+Leave `GITHUB_TOKEN`, `GITHUB_REPO`, `TG_BOT_TOKEN`, and `TG_CHAT_ID`
+exactly as they are — the phase-1 notebooks still use them, and V2
+code never reads the plain names.
 
 ## 5. Day 1 smoke test (Kaggle CPU)
 

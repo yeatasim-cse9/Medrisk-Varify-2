@@ -1,0 +1,7 @@
+# Medrisk-Varify-2 requirements
+#
+# Only the packages the automation / verification scripts import
+# directly. Kaggle installs the heavier per-script dependencies
+# (transformers, datasets, scikit-learn, scipy, etc.) in each
+# script's notebook cell, as phase 1 did — they are not pinned here.
+requests

@@ -8,10 +8,11 @@ planning anything here. Do not redo finished work.
 
 1. **GitHub repo:** create `Medrisk-Varify-2` (Public) under
    `yeatasim-cse9`. Empty repo, no README added on GitHub.
-2. **GitHub PAT:** fine-grained token named
-   `medrisk-verify-2-kaggle`, scoped to **both** `medrisk-verify`
-   and `Medrisk-Varify-2`, Contents Read and Write, 90-day expiry.
-   Copy it once — GitHub never shows it again.
+2. **GitHub PAT:** a NEW fine-grained token scoped to **only**
+   `Medrisk-Varify-2`, Contents Read and Write, 90-day expiry.
+   Copy it once — GitHub never shows it again. Store it as Kaggle
+   Secret `GITHUB_TOKEN_V2`. Do NOT touch the existing `GITHUB_TOKEN`
+   secret — it belongs to phase 1 and V2 code never reads it.
 3. **Telegram bot:** `@BotFather` → `/newbot` → name + username
    ending in `bot`. Suggested username: `MedriskVerify2_bot`
    (if taken, BotFather will say so — pick another). Press **Start**
@@ -19,11 +20,12 @@ planning anything here. Do not redo finished work.
    `@userinfobot`. (The phase-1 chat ID does not work for a new bot.)
 4. **Kaggle Secrets** (account-wide — use the new names, do not
    overwrite phase 1):
-   - Update `GITHUB_TOKEN` → the new dual-scope PAT.
+   - Add `GITHUB_TOKEN_V2` → the new V2-only PAT.
    - Add `GITHUB_REPO_V2` = `yeatasim-cse9/Medrisk-Varify-2`.
    - Add `TG_BOT_TOKEN_V2` = new bot token.
    - Add `TG_CHAT_ID_V2` = new numeric chat ID.
-   - Leave `GITHUB_REPO`, `TG_BOT_TOKEN`, `TG_CHAT_ID` untouched.
+   - Leave `GITHUB_TOKEN`, `GITHUB_REPO`, `TG_BOT_TOKEN`, `TG_CHAT_ID`
+     untouched.
 5. **Push this scaffold** to the new repo (main branch) and verify
    every file is live on GitHub.
 
@@ -42,13 +44,15 @@ New Kaggle notebook (`medrisk-verify-2-smoke-test`), Accelerator
 
 Click **Save Version → Save & Run All (Commit)**.
 
-**Day 1 pass criterion:** the run prints
-`Telegram: 200 | GitHub: 200` and the Telegram message arrives on
-your phone. If Telegram prints FAILED, the usual causes are: the bot
-was not started (press Start on the new bot first), or the chat ID
-belongs to the old bot. If GitHub prints 401/403, the PAT scope is
-wrong (it must cover `Medrisk-Varify-2`) or the Kaggle secret was
-not toggled ON for the notebook.
+**N00-B pass criterion:** the run prints `N00-B verification PASSED`
+(all five phases A–E). Phase A still prints `Telegram: 200 | GitHub:
+200` and the Telegram message arrives on your phone. If Telegram
+prints FAILED, the usual causes are: the bot was not started (press
+Start on the new bot first), or the chat ID belongs to the old bot.
+If GitHub prints 401/403, the PAT scope is wrong (it must cover
+`Medrisk-Varify-2` — and must be the V2-only token stored as
+`GITHUB_TOKEN_V2`) or the Kaggle secret was not toggled ON for the
+notebook.
 
 ## Day 3 — Lock the plan, then the first experiment
 

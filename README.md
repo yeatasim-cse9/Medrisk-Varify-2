@@ -16,9 +16,16 @@ scripts, live `CHECKPOINT.md`, GitHub Release backups, and Telegram
 alerts — nothing else, no endless exploration.
 
 **Parent repo (phase 1, complete):**
-`https://github.com/yeatasim-cse9/medrisk-verify` — N0–N6, all gates and
-figures verified. Read its `CHECKPOINT.md` and `results/` before
-planning anything here; do not redo finished work.
+`https://github.com/yeatasim-cse9/medrisk-verify` — the N0–N6 pipeline
+finished 100% complete per its CHECKPOINT (8 Dec 2026), but the record
+is mixed, not all-pass: N5 gates 10/10 PASS; N6 gates 3/4 (Gate 3 FAIL —
+retrieval arm only 88/100 pairs, 12 got no retrieved candidates);
+N2 Gate 2 FAIL (truncation 91.27%); H1 not significant (+0.044, 95% CI
+[−0.057, 0.148], p_Holm 0.814); E2 HealthContradict: no certified
+policy (U=0.0 — an honest negative); E3 wins significant on both
+native sets (SciFact +0.114, p=0.002; HealthFC +0.100, p=0.001).
+Read its `CHECKPOINT.md` and `results/` before planning anything
+here; do not redo finished work. Full audit: `docs/PHASE_1_AUDIT.md`.
 
 ## Scope — read this before running anything
 
@@ -52,37 +59,55 @@ Medrisk-Varify-2/
 ├── DAY_01_TO_03_EXECUTION_GUIDE.md    # Day 1–3 micro-guide (setup + smoke test)
 ├── CHECKPOINT.md                       # live execution checkpoint (auto-updated)
 ├── KAGGLE_SETUP.md                     # Day 1 setup, redacted (no personal email)
+├── MASTER_PLAYBOOK.md                  # DRAFT skeleton — NOT LOCKED (topic TBD)
+├── DATA_LICENSING.md                   # licence rules (no redistribution)
+├── REPRODUCIBILITY.md                  # frozen configs, manifests, versioning
+├── EXPERIMENT_REGISTRY.md              # N00-A DONE, N00-B IN PROGRESS, N7–N15 TBD
+├── PROTOCOL_AMENDMENTS.md              # amendment log (empty)
+├── CHANGELOG.md
+├── requirements.txt
 ├── .gitignore
+├── docs/
+│   ├── QUALITY_GATES.md                # the 11 N00-B gates
+│   └── PHASE_1_AUDIT.md                # honest phase-1 record
 ├── utils/
 │   └── automation.py                   # GitHub push + Release + Telegram + CHECKPOINT
 ├── scripts/
-│   └── 00_smoke_test.py                # Day 1 smoke test (Kaggle CPU, 0 GPU hrs)
+│   └── 00_smoke_test.py                # N00-B verification (Kaggle CPU, 0 GPU hrs)
 ├── manifests/                          # auto-saved JSON manifests
 ├── results/                            # auto-saved final CSV / LaTeX tables
 └── figures/                            # auto-saved 300-DPI plots
 ```
 
-**Current stage:** SETUP — see `CHECKPOINT.md`.
+**Current stage:** N00-B IN PROGRESS — see `CHECKPOINT.md`.
 
-## Secrets (new names — phase-1 secrets are untouched)
+## Secrets (V2-only — phase-1 secrets are untouched and never read)
 
-Kaggle Secrets are account-wide, so phase 2 uses new names. The old
-MedRisk-Verify notebooks keep working on the old names.
+Kaggle Secrets are account-wide, so phase 2 uses its own names.
+V2 code reads ONLY the `_V2` names; there is no fallback to the
+phase-1 plain names, so a V2 run can never write to the phase-1 repo.
 
 | Secret | Value |
 | :--- | :--- |
-| `GITHUB_TOKEN` | Dual-scope fine-grained PAT (both repos, Contents Read/Write) |
+| `GITHUB_TOKEN_V2` | V2-only fine-grained PAT (Medrisk-Varify-2 only, Contents Read/Write) |
 | `GITHUB_REPO_V2` | `yeatasim-cse9/Medrisk-Varify-2` |
 | `TG_BOT_TOKEN_V2` | New bot token from `@BotFather` |
 | `TG_CHAT_ID_V2` | Your numeric chat ID for the new bot |
 
-`utils/automation.py` reads the `_V2` secrets first and falls back to
-the plain names only for `GITHUB_TOKEN`.
+`GITHUB_TOKEN` (the dual-scope PAT) belongs to phase 1 and is left
+exactly as it is — V2 code never reads it. Do not overwrite it.
 
-## How to run the Day 1 smoke test
+**Hardening (N00-B):** no cross-repo credential fallback; GitHub
+auth via a temporary `GIT_ASKPASS` script against a plain URL (the
+token never appears in a URL, argv, or log); all subprocess and API
+error output is redacted (`[REDACTED]`); `git pull --rebase` runs
+before every push; Release assets are immutable and versioned on
+name collision (nothing is ever deleted to make room).
+
+## How to run the N00-B verification
 
 In a Kaggle Notebook (Accelerator: **None / CPU**, Internet: **ON**,
-Secrets: **ON**):
+Secrets: **ON** — including the new `GITHUB_TOKEN_V2`):
 
 ```python
 !rm -rf Medrisk-Varify-2
@@ -93,8 +118,13 @@ Secrets: **ON**):
 ```
 
 Then **Save Version → Save & Run All (Commit)** and close the PC.
-**Day 1 pass criterion:** `Telegram: 200 | GitHub: 200` and the
-Telegram message arrives on your phone.
+The script runs five phases (A: Telegram 200 + GitHub 200;
+B: scratch-branch write + readback, branch deleted after;
+C: probe release upload + asset check, release deleted after;
+D: CHECKPOINT.md sync via askpass + rebase push;
+E: no-fallback source scan + redaction unit test).
+**Pass criterion:** all five phases PASS. Nothing is written to
+`main` except the Phase D checkpoint sync.
 
 ## Zero-hallucination rules (project instructions)
 
