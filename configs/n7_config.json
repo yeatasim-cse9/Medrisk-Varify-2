@@ -5,7 +5,7 @@
     "E6",
     "E7"
   ],
-  "protocol_status": "DRAFT_PENDING_APPROVAL",
+  "protocol_status": "LOCKED",
   "source_repository": "yeatasim-cse9/medrisk-verify",
   "source_commit": "2e4e8ecd32d33333fb8a0577b509a2ab4e760519",
   "destination_repository": "yeatasim-cse9/Medrisk-Varify-2",
