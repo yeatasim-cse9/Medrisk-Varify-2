@@ -209,6 +209,7 @@ _STEP_ROWS = {
     "N00-B": "00_smoke_test.py",
     "Plan": "",
     "N0": "TBD",
+    "N7": "07_reproducibility_and_stats.py",
 }
 
 _CHECKPOINT_TEMPLATE = """# Medrisk-Varify-2 — Live Execution Checkpoint
@@ -288,6 +289,9 @@ def update_checkpoint(step_id: str, status: str, gpu_hrs: float,
                      "Run N0 on Kaggle CPU (`Save & Run All (Commit)`)"),
             "N0": ("READY FOR N1",
                    "Run N1 on Kaggle (see MASTER_PLAYBOOK.md)"),
+            "N7": ("N7 DONE — READY FOR N8 REVIEW",
+                   "Review N7 evidence (final report + ledgers + "
+                   "gates) before N8 cross-fitted primary H2"),
         }
         if str(status).upper() == "DONE" and step_id in _NEXT_STAGE:
             stage, nxt = _NEXT_STAGE[step_id]
