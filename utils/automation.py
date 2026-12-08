@@ -505,10 +505,15 @@ def git_push_outputs(commit_msg: str, paths, repo_dir=None) -> bool:
     Authenticates with GITHUB_TOKEN_V2 / GITHUB_REPO_V2 through a
     temporary GIT_ASKPASS script against the plain remote URL
     ``https://github.com/<repo>.git`` — the token never appears in
-    the URL, argv, or logs. Before committing, runs ``git pull
-    --rebase`` with the same auth so the push cannot fail with
-    "fetch first" when another run pushed first; if the rebase
-    fails, nothing is staged or committed and False is returned.
+    the URL, argv, or logs. Order matters: stage + commit FIRST,
+    then ``git pull --rebase`` with the same auth, then push.
+    ``git pull --rebase`` refuses a dirty tree, so pulling before
+    the commit fails whenever the caller just modified a file
+    (that was the N00-B V2 failure: CHECKPOINT.md was unstaged).
+    Committing first makes the tree clean, so the rebase can replay
+    the local commit onto the remote tip; the push then cannot fail
+    with "fetch first". If the rebase fails, it is aborted
+    (``git rebase --abort``) and False is returned.
     Returns False (no crash) when not in a git repo, when secrets
     are missing, or when any path is refused — in the refusal case
     nothing is staged at all. All git output is redacted before
@@ -563,14 +568,10 @@ def git_push_outputs(commit_msg: str, paths, repo_dir=None) -> bool:
             return False
         branch = run("git", "rev-parse", "--abbrev-ref", "HEAD")
         branch_name = branch.stdout.strip() or "main"
-        # Sync first: rebase onto the remote tip so the push below
-        # cannot fail with "fetch first". Aborts the whole push on
-        # failure (e.g. remote moved AND the worktree is dirty).
-        pull = run("git", "pull", "--rebase", remote_url, branch_name)
-        if pull.returncode != 0:
-            print(f"[automation] git pull --rebase failed, aborting push: "
-                  f"{_redact(pull.stderr[:500])}", file=sys.stderr)
-            return False
+        # Commit FIRST: pull --rebase refuses a dirty tree, and the
+        # caller (update_checkpoint / the manifest writer) has just
+        # modified files that are still unstaged. Committing makes
+        # the tree clean so the rebase below can run.
         run("git", "add", "--", *resolved)
         staged = run("git", "diff", "--cached", "--name-only")
         if not staged.stdout.strip():
@@ -580,6 +581,16 @@ def git_push_outputs(commit_msg: str, paths, repo_dir=None) -> bool:
         if commit.returncode != 0:
             print(f"[automation] git commit failed: "
                   f"{_redact(commit.stderr[:500])}", file=sys.stderr)
+            return False
+        # Sync: rebase the just-made local commit onto the remote
+        # tip so the push below cannot fail with "fetch first".
+        # On failure, abort the rebase so the repo is left clean
+        # (local commit intact, no half-rebased state).
+        pull = run("git", "pull", "--rebase", remote_url, branch_name)
+        if pull.returncode != 0:
+            run("git", "rebase", "--abort")
+            print(f"[automation] git pull --rebase failed, aborting push: "
+                  f"{_redact(pull.stderr[:500])}", file=sys.stderr)
             return False
         push = run("git", "push", remote_url, f"HEAD:{branch_name}")
         if push.returncode != 0:
