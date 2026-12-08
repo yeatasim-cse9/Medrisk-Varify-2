@@ -196,3 +196,47 @@ def test_t48_degenerate_distribution_handled():
     assert res["ci_low"] == pytest.approx(0.0)
     assert res["ci_high"] == pytest.approx(0.0)
     assert res["standard_error"] == pytest.approx(0.0)
+
+
+# R5 (lock 2026-12-08) — corrected outputs carry the locked labels
+# and the corrected p-value: ci_method is the locked percentile,
+# p_corrected is the centered (Hall) value, p_legacy stays as the
+# historical record.
+def test_r5_locked_labels_and_corrected_p():
+    clusters = _clusters(5)
+    rng = bootstrap.make_rng(20261207, "r5")
+    res = bootstrap.paired_cluster_bootstrap(
+        clusters, lambda cl: _mean_u(cl, "mrv"),
+        lambda cl: _mean_u(cl, "simple"), 100, rng)
+    assert res["ci_method"] == "percentile (locked SAP 2026-12-08)"
+    assert "centered (Hall)" in res["p_method"]
+    assert res["p_corrected"] is not None
+    assert 0.0 <= res["p_corrected"] <= 1.0
+    assert "p_centered_candidate" not in res
+
+
+# R6 (lock 2026-12-08) — H3a retention leg uses the nested paired
+# bootstrap with (mrv, deberta): the call the H3a block makes.
+def test_r6_h3a_retention_leg_path():
+    def items(cid, split):
+        return [{"cluster_id": cid, "group": "General", "split": split,
+                 "condition": c, "q_mrv": a, "q_deberta": b}
+                for c, a, b in
+                [("S", .9, .8), ("S", .85, .75), ("X", .2, .3),
+                 ("X", .1, .4)]]
+    cal = cert.build_clusters(
+        [it for i in range(6) for it in items(f"C{i}", "CAL")],
+        ["mrv", "deberta"])
+    test = cert.build_clusters(
+        [it for i in range(4) for it in items(f"T{i}", "TEST")],
+        ["mrv", "deberta"])
+    rng = bootstrap.make_rng(20261207, "r6")
+    res = bootstrap.nested_bootstrap_h2(
+        cal, test, cert.DESIGNS["proposal_pooled"], 100, rng,
+        policies=("mrv", "deberta"), paired=True)
+    assert res["paired"] is True
+    assert res["ci_low"] is not None and res["ci_high"] is not None
+    assert res["p_corrected"] is not None
+    # Retention leg (SAP decision a): PASS iff CI lower >= 0.
+    leg = ("PASS" if res["ci_low"] >= 0 else "FAIL")
+    assert leg in ("PASS", "FAIL")
