@@ -88,9 +88,9 @@ def noninferiority_p_bootstrap(boot_diffs, margin: float = -0.02):
     Returns None when there are no valid replicates. The smallest
     reportable value is 1/n (never literally 0.0).
 
-    Status: CANDIDATE procedure — the SAP has not locked the
-    null-based testing procedure (open decision c). The margin
-    itself (-0.02) IS locked from the proposal.
+    Status: LOCKED (SAP 2026-12-08, decision c — the H3a
+    hypothesis-level p-value is this non-inferiority p at the
+    margin). The margin itself (-0.02) IS locked from the proposal.
     """
     diffs = [d for d in boot_diffs if d is not None]
     if not diffs:
@@ -107,8 +107,8 @@ def noninferiority_decision(point_estimate: float, ci_low: float,
     lower confidence limit: non-inferiority holds iff the lower
     limit exceeds the margin. This is the CI-based criterion; the
     p-value criterion (above) must agree before H3a is declared
-    supported, and the retention requirement (SAP open decision a)
-    must also be resolved."""
+    supported, and the retention leg must also hold (SAP decision
+    (a), LOCKED 2026-12-08: retention CI lower limit >= 0)."""
     if point_estimate is None or ci_low is None:
         return {"decision": "UNDEFINED",
                 "reason": "missing point estimate or CI"}

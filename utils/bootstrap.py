@@ -23,11 +23,11 @@ Corrected rules (vs the Phase 1 implementation):
 
 p-value procedures: the LEGACY uncentered sign-tail procedure is
 preserved verbatim for historical reproduction only. The corrected
-null-based procedure is NOT locked — see STATISTICAL_ANALYSIS_PLAN
-.md, open decision (c). ``centered_bootstrap_p`` is a CANDIDATE
-implementation (Hall's centered bootstrap), provided for the
-simulation checks in N7.11B/S6; it must not be reported as the
-locked procedure until the SAP decision is made.
+null-based procedure is LOCKED (SAP 2026-12-08): the centered
+(Hall) bootstrap, ``centered_bootstrap_p``. It is validated
+against the synthetic null cases in N7.11B/S6 and is the reported
+procedure for all primary endpoints; the legacy value is kept
+alongside only as a historical record.
 """
 
 from __future__ import annotations
@@ -93,13 +93,13 @@ def bootstrap_p_two_sided_legacy(diffs) -> float:
 
 
 def centered_bootstrap_p(diffs, point_estimate: float):
-    """CANDIDATE null-based procedure (Hall's centered bootstrap):
+    """LOCKED null-based procedure (Hall's centered bootstrap):
     shift the bootstrap distribution to be centered at 0, then
     p = mean(|centered| >= |point_estimate|).
 
-    Status: CANDIDATE ONLY. The SAP has not locked the p-value
-    procedure (open decision c). Validate against synthetic null
-    cases (S6) before using it in any reported result."""
+    Status: LOCKED (SAP 2026-12-08, decision c). This is the
+    reported p-value procedure for all primary endpoints,
+    validated against synthetic null cases (S6)."""
     diffs = np.asarray([d for d in diffs if d is not None], dtype=float)
     if len(diffs) == 0 or point_estimate is None:
         return None
@@ -172,15 +172,15 @@ def paired_cluster_bootstrap(clusters, metric_fn_a, metric_fn_b,
         "ci_low": lo,
         "ci_high": hi,
         "confidence_level": confidence_level,
-        "ci_method": "percentile (candidate — SAP decision pending)",
+        "ci_method": "percentile (locked SAP 2026-12-08)",
         "n_clusters": n,
         "n_bootstrap": n_boot,
         "n_valid_bootstrap": len(diffs),
         "n_undefined_bootstrap": n_undefined,
         "standard_error": se,
         "p_legacy": bootstrap_p_two_sided_legacy(diffs),
-        "p_method": "legacy uncentered sign-tail (historical only)",
-        "p_centered_candidate":
+        "p_method": "centered (Hall) bootstrap (locked SAP 2026-12-08); p_legacy is the historical uncentered value",
+        "p_corrected":
             centered_bootstrap_p(diffs, point) if point is not None
             else None,
         "status": "valid" if diffs else "undefined",
@@ -309,10 +309,10 @@ def nested_bootstrap_h2(cal_clusters, test_clusters, design: dict,
         "ci_low": lo,
         "ci_high": hi,
         "confidence_level": confidence_level,
-        "ci_method": "percentile (candidate — SAP decision pending)",
+        "ci_method": "percentile (locked SAP 2026-12-08)",
         "p_legacy": bootstrap_p_two_sided_legacy(diffs),
-        "p_method": "legacy uncentered sign-tail (historical only)",
-        "p_centered_candidate":
+        "p_method": "centered (Hall) bootstrap (locked SAP 2026-12-08); p_legacy is the historical uncentered value",
+        "p_corrected":
             centered_bootstrap_p(diffs, point_diff)
             if point_diff is not None else None,
         "n_bootstrap": n_boot,
