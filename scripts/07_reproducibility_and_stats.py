@@ -652,7 +652,22 @@ def _load_caches(cache_dir: Path) -> dict:
             raise N7Refusal(
                 f"required cache missing: {name} (run --audit_only "
                 f"first; analysis BLOCKED_MISSING_INPUT)")
-        out[name] = pd.read_parquet(path)
+        df = pd.read_parquet(path)
+        # Canonical label convention (2026-12-08): the caches store
+        # split labels LOWERCASE ('dev'/'cal'/'test') and dataset
+        # labels lowercase ('scifact'/'healthfc'). Every comparison
+        # in this script uses lowercase; output rows use uppercase
+        # display labels ('DEV', 'TEST', 'SciFact'). Normalising
+        # here, at the single load boundary, is what keeps the
+        # reproduction and corrected paths from silently computing
+        # on empty frames (an earlier version compared against
+        # uppercase literals and produced empty E1/E2/E3/E5 rows
+        # with zero errors).
+        if "split" in df.columns:
+            df["split"] = df["split"].astype(str).str.lower()
+        if "dataset" in df.columns:
+            df["dataset"] = df["dataset"].astype(str).str.lower()
+        out[name] = df
     return out
 
 
@@ -675,8 +690,10 @@ def _e1_reproduction(e1_df, profiles_df, ref_dir: Path):
     rows, ledger = [], []
     src = ref_dir / "results" / "e1_summary.csv"
     src_sha = provenance.sha256_file(src) if src.is_file() else ""
-    for split in ("DEV", "CAL", "TEST", "ALL"):
-        sub = e1 if split == "ALL" else e1[e1["split"] == split]
+    # Split labels are lowercase in the caches (see _load_caches);
+    # output rows keep the uppercase display labels.
+    for split in ("dev", "cal", "test", "all"):
+        sub = e1 if split == "all" else e1[e1["split"] == split]
         if len(sub) == 0:
             continue
         items = []
@@ -691,8 +708,6 @@ def _e1_reproduction(e1_df, profiles_df, ref_dir: Path):
             })
         for pol, (score_col, verdict_col) in policies.items():
             conds = sub["condition"].tolist()
-            gold_y = sub["gold_brier_y"].tolist()
-            scores = sub[score_col].tolist()
             obj = metrics.paired_objective(
                 [{"item_id": it["item_id"],
                   "cluster_id": it["cluster_id"],
@@ -713,36 +728,70 @@ def _e1_reproduction(e1_df, profiles_df, ref_dir: Path):
             sx_reject = (sum(1 for s, x in pairs if x < s) / len(pairs)
                          if pairs else None)
             row = {
-                "experiment": "E1", "split": split, "policy": pol,
-                "n_items": len(sub), "n_matched_pairs": len(pairs),
-                "brier": metrics.round6(
-                    metrics.brier_score(scores, gold_y)),
+                "experiment": "E1", "split": split.upper(), "policy": pol,
+                # n_items follows the ORIGINAL definition: canonical
+                # items only (S/C/X/I0). The split frame also holds
+                # X2/duplicate diagnostic rows; they enter neither
+                # the objective (via _group_items) nor the F1s.
+                "n_items": int(sub["condition"].isin(
+                    ["S", "C", "X", "I0"]).sum()),
+                "n_matched_pairs": len(pairs),
+                # Brier over rows with a defined gold label only:
+                # gold_brier_y is undefined (NaN) for diagnostic /
+                # duplicate rows, and NaN would poison the mean.
+                # The paired objective's own Brier uses the
+                # condition-derived gold and is unaffected.
+                "brier": metrics.round6(metrics.brier_score(
+                    sub.loc[sub["gold_brier_y"].notna(),
+                            score_col].tolist(),
+                    sub.loc[sub["gold_brier_y"].notna(),
+                            "gold_brier_y"].tolist())),
                 "paired_objective": metrics.round6(obj["objective"]),
                 "score_sx_rejection": metrics.round6(sx_reject),
             }
             if verdict_col:
                 verdicts = sub[verdict_col].tolist()
+                # Verdict F1s follow the ORIGINAL N3 definitions
+                # (scripts/03, macro_f1_x_vs_sc / four_way_f1):
+                # binary X-vs-(S/C) EXCLUDES I0 (and X2/duplicates);
+                # four-state covers S/C/X/I0 only (X2/duplicates
+                # excluded), gold I0 -> I. An earlier version fed
+                # all 342 TEST rows (incl. X2/DUP) into the F1s and
+                # mismatched every verdict metric.
+                b_pairs = [(c, v) for c, v in zip(conds, verdicts)
+                           if c in ("S", "C", "X")]
                 row["binary_macro_f1"] = metrics.round6(
                     metrics.binary_conflict_macro_f1(
-                        conds, verdicts)["macro_f1"])
+                        [c for c, _v in b_pairs],
+                        [v for _c, v in b_pairs])["macro_f1"])
+                f_pairs = [(c, v) for c, v in zip(conds, verdicts)
+                           if c in ("S", "C", "X", "I0")]
                 row["four_state_macro_f1"] = metrics.round6(
                     metrics.four_state_macro_f1(
-                        conds, verdicts)["macro_f1"])
+                        [c for c, _v in f_pairs],
+                        [v for _c, v in f_pairs])["macro_f1"])
                 x_idx = [i for i, c in enumerate(conds) if c == "X"]
+                # Original definition (paired_rejection_verdict):
+                # fraction of X items whose verdict is NOT S.
                 row["verdict_x_rejection"] = metrics.round6(
-                    sum(1 for i in x_idx if verdicts[i] == "X")
+                    sum(1 for i in x_idx if verdicts[i] != "S")
                     / len(x_idx)) if x_idx else None
             else:
                 row["binary_macro_f1"] = None
                 row["four_state_macro_f1"] = None
                 row["verdict_x_rejection"] = None
             rows.append(row)
-            if split == "TEST" and pol in metrics.E1_TEST_REFERENCE:
+            if split == "test" and pol in metrics.E1_TEST_REFERENCE:
                 ref = metrics.E1_TEST_REFERENCE[pol]
                 for j, (metric_id, orig) in enumerate([
                         ("binary_macro_f1", ref[0]),
                         ("four_state_macro_f1", ref[1]),
                         ("paired_objective", ref[2])]):
+                    # Score-only policies have no verdict F1 in the
+                    # original summary (empty cells): not a missing
+                    # reproduction, so no ledger row for those.
+                    if orig is None:
+                        continue
                     ledger.append(reporting.reproduction_ledger_row(
                         "E1", metric_id, "HealthContradict", "TEST",
                         pol, orig, row[metric_id], 1e-6,
@@ -776,8 +825,8 @@ def _e2_reproduction(profiles_df, e1_df, e3_df):
         })
     hc_clusters = certification.build_clusters(
         hc_items, ["mrv", "simple", "deberta"])
-    cal = [c for c in hc_clusters if c["split"] == "CAL"]
-    test = [c for c in hc_clusters if c["split"] == "TEST"]
+    cal = [c for c in hc_clusters if c["split"] == "cal"]
+    test = [c for c in hc_clusters if c["split"] == "test"]
     for design_name in ("guide_per_group", "pooled_sensitivity",
                         "proposal_pooled"):
         design = certification.DESIGNS[design_name]
@@ -798,7 +847,7 @@ def _e2_reproduction(profiles_df, e1_df, e3_df):
     # Native datasets (SciFact, HealthFC) from e3.
     for dataset, dname in (("SciFact", "scifact"),
                            ("HealthFC", "healthfc")):
-        sub = e3_df[e3_df["dataset"] == dataset]
+        sub = e3_df[e3_df["dataset"] == dname]
         items = []
         for rec in sub.to_dict("records"):
             items.append({
@@ -812,8 +861,8 @@ def _e2_reproduction(profiles_df, e1_df, e3_df):
                 "q_deberta": rec["score_deberta"],
             })
         clusters = certification.build_clusters(items, ["mrv", "deberta"])
-        cal_n = [c for c in clusters if c["split"] == "CAL"]
-        test_n = [c for c in clusters if c["split"] == "TEST"]
+        cal_n = [c for c in clusters if c["split"] == "cal"]
+        test_n = [c for c in clusters if c["split"] == "test"]
         for design_name in ("guide_per_group", "pooled_sensitivity",
                             "proposal_pooled"):
             design = certification.DESIGNS[design_name]
@@ -850,10 +899,11 @@ def _e2_reproduction(profiles_df, e1_df, e3_df):
 def _e3_reproduction(e3_df):
     """E3 native-label transfer: three-way Macro-F1."""
     rows, ledger = [], []
-    for dataset in ("SciFact", "HealthFC"):
-        sub_all = e3_df[e3_df["dataset"] == dataset]
-        for split in ("DEV", "CAL", "TEST", "ALL"):
-            sub = sub_all if split == "ALL" else sub_all[
+    for dataset, dname in (("SciFact", "scifact"),
+                           ("HealthFC", "healthfc")):
+        sub_all = e3_df[e3_df["dataset"] == dname]
+        for split in ("dev", "cal", "test", "all"):
+            sub = sub_all if split == "all" else sub_all[
                 sub_all["split"] == split]
             if len(sub) == 0:
                 continue
@@ -869,7 +919,7 @@ def _e3_reproduction(e3_df):
                     nei_recall = conf["tp"] / denom
                 rows.append({
                     "experiment": "E3", "dataset": dataset,
-                    "split": split, "policy": pol,
+                    "split": split.upper(), "policy": pol,
                     "macro_f1": metrics.round6(mf["macro_f1"]),
                     "f1_supports": metrics.round6(
                         mf["per_class"].get("SUPPORTS")),
@@ -880,7 +930,7 @@ def _e3_reproduction(e3_df):
                     "nei_recall": metrics.round6(nei_recall),
                     "n_items": len(sub),
                 })
-                if split == "TEST":
+                if split == "test":
                     ref = metrics.E3_TEST_REFERENCE[
                         dataset.lower()][pol]
                     ledger.append(reporting.reproduction_ledger_row(
@@ -971,7 +1021,7 @@ def _e5_reproduction(profiles_df, windows_df):
                                for i, r in profiles_by_id.items()}
     canon = [r for r in profiles_df.to_dict("records")
              if r["condition"] in ("S", "C", "X", "I0")]
-    for split in ("DEV", "TEST"):
+    for split in ("dev", "test"):
         sub = [r for r in canon if r["split"] == split]
         for variant, q_by_id in variant_q.items():
             items = [{**r, "q": q_by_id[r["item_id"]]} for r in sub]
@@ -979,7 +1029,7 @@ def _e5_reproduction(profiles_df, windows_df):
                          "both_orders"):
                 obj = metrics.paired_objective(items, mode=mode)
                 rows.append({
-                    "experiment": "E5", "split": split,
+                    "experiment": "E5", "split": split.upper(),
                     "variant": variant, "mode": mode,
                     "objective": metrics.round6(obj["objective"]),
                     "brier": metrics.round6(obj["brier"]),
@@ -987,7 +1037,7 @@ def _e5_reproduction(profiles_df, windows_df):
                     "n_items": obj["n_items"],
                     "n_pairs": obj["n_pairs"],
                 })
-                if split == "TEST" and mode == "legacy":
+                if split == "test" and mode == "legacy":
                     ref = metrics.E5_TEST_REFERENCE.get(variant)
                     if ref is not None:
                         ledger.append(
@@ -1088,6 +1138,14 @@ def run_legacy(cfg: dict, run_id: str, work_dir: Path,
         n6_rows, ["experiment", "check", "status", "detail"],
         REPO_ROOT / "results" / "n7_n6_reproduced.csv")
 
+    # Fill in source SHA-256 values the per-experiment functions
+    # left blank (E2/E3/E5 pass "" — they do not receive ref_dir):
+    # hash the named file under the pinned reference clone.
+    for r in all_ledger:
+        if not r.get("source_sha256") and r.get("source_file"):
+            p = ref_dir / r["source_file"]
+            if p.is_file():
+                r["source_sha256"] = provenance.sha256_file(p)
     reporting.write_csv_rows(
         all_ledger,
         ["experiment_id", "metric_id", "dataset", "split", "policy",
@@ -1099,12 +1157,61 @@ def run_legacy(cfg: dict, run_id: str, work_dir: Path,
         r, "unresolved" if r["status"] == "mismatch" else "info",
         "investigate" if r["status"] == "mismatch" else "none")
         for r in all_ledger if r["status"] != "match"]
+    # The two joint-objective mismatches were investigated, not
+    # just recorded: the released e1 cache's joint scores do not
+    # reproduce the summary's joint TEST paired objectives
+    # (0.641031/0.608653) under any split, bootstrap mode, or
+    # X-order rule (last/first/max/min), and the joint score-based
+    # S-X rejection also differs (0.56/0.60 vs 0.48/0.48), while
+    # every other system reproduces exactly — including the joint
+    # verdict F1s. The summary's joint objectives therefore do not
+    # follow from the released cache; likely computed from joint
+    # scores superseded by the N3 resume. Recorded as a genuine
+    # Phase 1 discrepancy for the final report, not a local bug.
+    for d in disc:
+        if (d["experiment_id"] == "E1"
+                and d["metric_id"] == "paired_objective"
+                and d["policy"] in ("joint_prior", "joint_raw")):
+            d["explanation"] = (
+                "INVESTIGATED: released e1 cache joint scores do not "
+                "reproduce the summary joint TEST objective under any "
+                "split/mode/X-order rule; joint score-based S-X "
+                "rejection also differs (0.56/0.60 vs 0.48/0.48) "
+                "while all other systems reproduce exactly. Summary "
+                "joint objectives do not follow from the released "
+                "cache (likely superseded joint scores, N3 resume).")
+            d["action"] = "report_as_finding"
     reporting.write_csv_rows(
         disc,
         ["experiment_id", "metric_id", "dataset", "split", "policy",
          "original_value", "reproduced_value", "absolute_difference",
          "severity", "explanation", "resolution", "action"],
         REPO_ROOT / "results" / "n7_discrepancy_ledger.csv")
+    # Evidence ledger (protocol N7.06): one row per original source
+    # file backing the reproduction, with its SHA-256 and the
+    # metrics it supports. Distinct from the reproduction ledger
+    # (per-metric) — this is the per-source provenance record.
+    evidence = {}
+    for r in all_ledger:
+        key = (r["source_file"], r["source_sha256"])
+        evidence.setdefault(key, {
+            "source_file": r["source_file"],
+            "source_sha256": r["source_sha256"],
+            "metrics": set(), "experiments": set()})
+        evidence[key]["metrics"].add(
+            f"{r['experiment_id']}:{r['metric_id']}")
+        evidence[key]["experiments"].add(r["experiment_id"])
+    reporting.write_csv_rows(
+        [{"source_file": v["source_file"],
+          "source_sha256": v["source_sha256"],
+          "experiments": ";".join(sorted(v["experiments"])),
+          "metrics": ";".join(sorted(v["metrics"])),
+          "n_metrics": len(v["metrics"])}
+         for v in sorted(evidence.values(),
+                         key=lambda x: x["source_file"])],
+        ["source_file", "source_sha256", "experiments", "metrics",
+         "n_metrics"],
+        REPO_ROOT / "results" / "n7_evidence_ledger.csv")
     n_match = sum(1 for r in all_ledger if r["status"] == "match")
     n_mismatch = sum(1 for r in all_ledger
                      if r["status"] == "mismatch")
@@ -1138,14 +1245,25 @@ def _macro_f1_over_clusters(clusters, verdict_col, gold_key="condition",
                             binary=True):
     """Metric function for paired_cluster_bootstrap: macro-F1 over
     the items of the resampled clusters (multiplicity preserved —
-    a cluster drawn twice contributes its items twice)."""
+    a cluster drawn twice contributes its items twice). Follows
+    the ORIGINAL N3 verdict-F1 definitions: binary X-vs-(S/C)
+    excludes I0 (and X2/duplicates); four-state covers S/C/X/I0
+    only."""
     conds, verdicts = [], []
     for cl in clusters:
         for it in cl:
             conds.append(it[gold_key])
             verdicts.append(it[verdict_col])
-    if not conds:
+    if binary:
+        pairs = [(c, v) for c, v in zip(conds, verdicts)
+                 if c in ("S", "C", "X")]
+    else:
+        pairs = [(c, v) for c, v in zip(conds, verdicts)
+                 if c in ("S", "C", "X", "I0")]
+    if not pairs:
         return None
+    conds = [c for c, _v in pairs]
+    verdicts = [v for _c, v in pairs]
     if binary:
         return metrics.binary_conflict_macro_f1(
             conds, verdicts)["macro_f1"]
@@ -1174,8 +1292,8 @@ def run_corrected(cfg: dict, run_id: str, work_dir: Path,
         "condition": r["condition"],
         "verdict_mrv": r["verdict_mrv"],
         "verdict_deberta": r["verdict_deberta"],
-    } for r in e1.to_dict("records") if r["split"] == "TEST"]
-    test_clusters = _clusters_by_split(test_items, "TEST")
+    } for r in e1.to_dict("records") if r["split"] == "test"]
+    test_clusters = _clusters_by_split(test_items, "test")
 
     # H1 (corrected): paired cluster bootstrap, MRV vs DeBERTa,
     # binary Macro-F1 primary, four-state secondary.
@@ -1220,8 +1338,8 @@ def run_corrected(cfg: dict, run_id: str, work_dir: Path,
     } for r in hc.to_dict("records") if r["condition"] != "X2"]
     hc_clusters = certification.build_clusters(
         hc_items, ["mrv", "simple", "deberta"])
-    cal = [c for c in hc_clusters if c["split"] == "CAL"]
-    test = [c for c in hc_clusters if c["split"] == "TEST"]
+    cal = [c for c in hc_clusters if c["split"] == "cal"]
+    test = [c for c in hc_clusters if c["split"] == "test"]
     h2_rows = []
     for design_name in ("guide_per_group", "proposal_pooled"):
         design = certification.DESIGNS[design_name]
@@ -1274,7 +1392,7 @@ def run_corrected(cfg: dict, run_id: str, work_dir: Path,
     canon = [r for r in profiles.to_dict("records")
              if r["condition"] in ("S", "C", "X", "I0")]
     e5_rows = []
-    for split in ("DEV", "TEST"):
+    for split in ("dev", "test"):
         sub = [r for r in canon if r["split"] == split]
         for variant, q_by_id in variant_q.items():
             items = [{**r, "q": q_by_id[r["item_id"]]} for r in sub]
@@ -1285,7 +1403,7 @@ def run_corrected(cfg: dict, run_id: str, work_dir: Path,
                 obj = metrics.paired_objective_from_stats(
                     stats, list(stats.keys()))
                 e5_rows.append({
-                    "split": split, "variant": variant, "mode": mode,
+                    "split": split.upper(), "variant": variant, "mode": mode,
                     "objective": metrics.round6(obj["objective"]),
                     "brier": metrics.round6(obj["brier"]),
                     "hinge": metrics.round6(obj["hinge"]),
@@ -1295,7 +1413,7 @@ def run_corrected(cfg: dict, run_id: str, work_dir: Path,
         # Paired bootstrap CI for frozen vs each variant (both-orders
         # mode, TEST split): cluster sufficient statistics carry the
         # multiplicity.
-        if split == "TEST":
+        if split == "test":
             frozen_stats = metrics.paired_objective_sufficient_stats(
                 [{**r, "q": variant_q["frozen"][r["item_id"]]}
                  for r in sub], "both_orders")
@@ -1317,9 +1435,9 @@ def run_corrected(cfg: dict, run_id: str, work_dir: Path,
                     n_boot, rng_e5)
                 res.pop("diffs", None)
                 res["variant"] = variant
-                res["split"] = split
+                res["split"] = split.upper()
                 e5_rows.append({
-                    "split": split, "variant": f"frozen_vs_{variant}",
+                    "split": split.upper(), "variant": f"frozen_vs_{variant}",
                     "mode": "both_orders_paired_bootstrap",
                     "objective": metrics.round6(res["point_estimate"]),
                     "brier": None, "hinge": None,
@@ -1338,14 +1456,15 @@ def run_corrected(cfg: dict, run_id: str, work_dir: Path,
     # Macro-F1 (MRV vs DeBERTa) + non-inferiority at margin -0.02.
     e3 = caches["e3_native_scores.parquet"]
     h3a_rows = []
-    for dataset in ("SciFact", "HealthFC"):
-        sub = e3[(e3["dataset"] == dataset)
-                 & (e3["split"] == "TEST")]
+    for dataset, dname in (("SciFact", "scifact"),
+                           ("HealthFC", "healthfc")):
+        sub = e3[(e3["dataset"] == dname)
+                 & (e3["split"] == "test")]
         clusters = _clusters_by_split(
-            [{"cluster_id": r["cluster_id"], "split": "TEST",
+            [{"cluster_id": r["cluster_id"], "split": "test",
               "gold": r["gold"], "pred_mrv": r["pred_mrv"],
               "pred_deberta": r["pred_deberta"]}
-             for r in sub.to_dict("records")], "TEST")
+             for r in sub.to_dict("records")], "test")
 
         def _f1(clusters, col):
             gold, pred = [], []
@@ -1394,8 +1513,9 @@ def run_corrected(cfg: dict, run_id: str, work_dir: Path,
     # retention"). Retention is computed from the E3 cache scores
     # (supported <=> gold SUPPORTS), reusing the E2 machinery.
     design_ret = certification.DESIGNS["proposal_pooled"]
-    for dataset in ("SciFact", "HealthFC"):
-        sub = e3[(e3["dataset"] == dataset)]
+    for dataset, dname in (("SciFact", "scifact"),
+                           ("HealthFC", "healthfc")):
+        sub = e3[(e3["dataset"] == dname)]
         items = []
         for rec in sub.to_dict("records"):
             items.append({
@@ -1408,8 +1528,8 @@ def run_corrected(cfg: dict, run_id: str, work_dir: Path,
             })
         clusters = certification.build_clusters(items,
                                                 ["mrv", "deberta"])
-        cal_r = [c for c in clusters if c["split"] == "CAL"]
-        test_r = [c for c in clusters if c["split"] == "TEST"]
+        cal_r = [c for c in clusters if c["split"] == "cal"]
+        test_r = [c for c in clusters if c["split"] == "test"]
         res_r = bootstrap.nested_bootstrap_h2(
             cal_r, test_r, design_ret, n_boot, rng_h3a,
             policies=("mrv", "deberta"), paired=True)
