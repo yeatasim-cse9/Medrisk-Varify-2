@@ -158,3 +158,110 @@ def test_t10_incomplete_join_detected():
     rep2 = cache_validation.validate_join(
         left.iloc[:2], right, "item_id")
     assert rep2["status"] == "PASS"
+
+
+# R7 (V1 audit fix, 2026-12-08) — gold_brier_y is legitimately null
+# on diagnostic / duplicate-control rows (X2, DUP_NEG, DUP_POS):
+# nulls there are counted, not a failure. A null on a canonical
+# (S/C/X/I0) row still fails.
+def test_r7_gold_brier_y_null_only_on_diagnostic_rows(monkeypatch):
+    # Synthetic frame has 3 rows, not 1106: neutralise the
+    # expected-rows check so the test isolates the null rule.
+    monkeypatch.setitem(
+        cache_validation.CACHE_SPECS["hc_item_profiles.parquet"],
+        "expected_rows", None)
+    df = _profiles_frame().drop_duplicates("item_id").reset_index(
+        drop=True)
+    # Row 0 is S (canonical) — keep it non-null. Add an X2 row with
+    # a null gold_brier_y: must pass.
+    x2 = df.iloc[[0]].copy()
+    x2["item_id"] = "x2row"
+    x2["condition"] = "X2"
+    x2["gold_brier_y"] = None
+    df2 = pd.concat([df, x2], ignore_index=True)
+    rep = cache_validation.validate_schema(
+        df2, "hc_item_profiles.parquet")
+    assert rep["status"] == "PASS"
+    assert rep["null_counts"]["gold_brier_y"] == 1
+    # Now null it on the canonical S row instead: must fail.
+    df3 = df.copy()
+    df3.loc[0, "gold_brier_y"] = None
+    rep3 = cache_validation.validate_schema(
+        df3, "hc_item_profiles.parquet")
+    assert rep3["status"] == "FAIL"
+
+
+# R8 (V1 audit fix, 2026-12-08) — q_joint was computed only for DEV
+# canonical items, so nulls elsewhere are by design: counted, not
+# a failure. An infinite (non-null, non-finite) value still fails.
+def test_r8_q_joint_nulls_by_design_inf_still_fails(monkeypatch):
+    import numpy as np
+
+    monkeypatch.setitem(
+        cache_validation.CACHE_SPECS["hc_item_profiles.parquet"],
+        "expected_rows", None)
+    df = _profiles_frame().drop_duplicates("item_id").reset_index(
+        drop=True)
+    df["q_joint"] = [0.5, None]
+    rep = cache_validation.validate_schema(
+        df, "hc_item_profiles.parquet")
+    assert rep["status"] == "PASS"
+    assert rep["null_counts"]["q_joint"] == 1
+    df2 = df.copy()
+    df2.loc[0, "q_joint"] = float("inf")
+    rep2 = cache_validation.validate_schema(
+        df2, "hc_item_profiles.parquet")
+    assert rep2["status"] == "FAIL"
+    assert rep2["nonfinite_score_cells"].get("q_joint") == 1
+
+
+# R9 (V1 audit fix, 2026-12-08) — window rows: item_id repeats
+# (many windows per item), so the key is (item_id, source_id,
+# window_idx). Exact-duplicate rows (identical scores, the Phase 1
+# DUP-item quirk) are noted, not failed; differing scores under
+# one key fail.
+def _windows_frame(dup_scores=(0.5, 0.5)):
+    return pd.DataFrame({
+        "item_id": ["i1", "i1", "i1"],
+        "cluster_id": ["c1", "c1", "c1"],
+        "split": ["TEST", "TEST", "TEST"],
+        "condition": ["DUP_NEG", "DUP_NEG", "S"],
+        "source_id": ["s1", "s1", "s1"],
+        "window_idx": [0, 0, 1],
+        "e_u": [dup_scores[0], dup_scores[1], 0.3],
+        "o_u": [0.1, 0.1, 0.2],
+        "n_u": [0.9, 0.9, 0.8],
+        "m_u": [0.5, 0.5, 0.5],
+        "v_u": [0.0, 0.0, 0.0],
+    })
+
+
+def test_r9_exact_duplicate_windows_noted_not_failed(monkeypatch):
+    monkeypatch.setitem(
+        cache_validation.CACHE_SPECS["hc_window_scores.parquet"],
+        "expected_rows", None)
+    rep = cache_validation.validate_schema(
+        _windows_frame(), "hc_window_scores.parquet")
+    assert rep["status"] == "PASS"
+    assert rep["exact_duplicate_window_rows"] == 1
+    assert rep["notes"], "exact duplicates must be recorded"
+
+
+def test_r9b_differing_scores_under_one_key_fail(monkeypatch):
+    monkeypatch.setitem(
+        cache_validation.CACHE_SPECS["hc_window_scores.parquet"],
+        "expected_rows", None)
+    rep = cache_validation.validate_schema(
+        _windows_frame(dup_scores=(0.5, 0.9)),
+        "hc_window_scores.parquet")
+    assert rep["status"] == "FAIL"
+    assert any("differing scores" in i for i in rep["issues"])
+
+
+# R10 (V1 selftest fix, 2026-12-08) — the Phase 1 reference path
+# resolves from N7_PHASE1_REF_DIR when set.
+def test_r10_phase1_root_from_env(monkeypatch, tmp_path):
+    import tests.test_regression as reg
+
+    monkeypatch.setenv("N7_PHASE1_REF_DIR", str(tmp_path))
+    assert reg._phase1_root() == tmp_path

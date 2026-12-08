@@ -14,6 +14,7 @@ R3 — Certification budget distinction (n=54, alpha=0.10): k=1
 R4 — Recorded reference values are pinned (E1/E3/E4/E5/E2/H2).
 """
 
+import os
 import re
 from pathlib import Path
 
@@ -21,12 +22,35 @@ import pytest
 
 from utils import bootstrap, certification as cert, metrics
 
-PHASE1_ROOT = Path.home() / "workspace" / "medrisk-verify"
+
+def _phase1_root() -> Path:
+    """Where the pinned Phase 1 reference clone lives. The Kaggle
+    notebook sets N7_PHASE1_REF_DIR to the clone it makes before
+    --selftest; the audit's own clone lives at
+    <repo-parent>/mrv_n7_private/mrv_phase1_reference; the local
+    dev checkout is ~/workspace/medrisk-verify. A missing clone is
+    an environment precondition, not a code defect — R1/R2 skip
+    instead of failing when the pinned source is absent (the
+    audit's source manifest is what verifies the pinned commit)."""
+    env = os.environ.get("N7_PHASE1_REF_DIR")
+    if env:
+        return Path(env)
+    audit_clone = (Path(__file__).resolve().parents[1].parent
+                   / "mrv_n7_private" / "mrv_phase1_reference")
+    if (audit_clone / "scripts").exists():
+        return audit_clone
+    return Path.home() / "workspace" / "medrisk-verify"
+
+
+PHASE1_ROOT = _phase1_root()
 N5 = PHASE1_ROOT / "scripts" / "05_cluster_crc_cert_and_stats.py"
 N2 = PHASE1_ROOT / "scripts" / "02_stance_and_profile_cache.py"
 
 
 def _read(path):
+    if not path.is_file():
+        pytest.skip(f"pinned Phase 1 source not present: {path} "
+                    f"(set N7_PHASE1_REF_DIR to the reference clone)")
     return path.read_text(encoding="utf-8")
 
 
