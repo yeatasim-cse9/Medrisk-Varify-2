@@ -1,13 +1,11 @@
 # Statistical Analysis Plan — N7
 
-**Status: DRAFT — NOT LOCKED.**
-
-This plan records the inference procedures for N7 (E6 + E7). Items
-marked DECIDED are locked for N7. Items marked UNDECIDED are open
-decisions that must be resolved, documented and approved before
-`configs/n7_config.json` protocol_status may change to LOCKED and
-before any corrected analysis runs. The script enforces this: all
-execution modes refuse while the protocol is DRAFT.
+**Status: LOCKED — approved by the user 2026-12-08 23:05 +06.**
+All three open decisions below were resolved as recorded and the
+protocol was approved in full; no further approval is required
+for N7 execution steps. Items marked DECIDED are locked for N7.
+The script enforces this: all execution modes refuse while the
+protocol is DRAFT, and run once it is LOCKED.
 
 ## DECIDED
 
@@ -57,71 +55,56 @@ execution modes refuse while the protocol is DRAFT.
 - **No selective omission**: ties count as failures in strict
   paired accuracy; tie-excluded accuracy is a separate diagnostic.
 
-## UNDECIDED — open decisions (must be resolved before lock)
+## DECIDED AT LOCK (user approval 2026-12-08 23:05 +06)
 
-### (a) H3a retention requirement interpretation — UNDECIDED
+### (a) H3a retention requirement interpretation — DECIDED: option 1
 
-The proposal requires H3a to show Macro-F1 non-inferiority "and
-no reduction in retention", but it specifies no permissible
-retention-loss margin. N7 therefore cannot declare H3a supported
-on the retention leg without an approved interpretation. Options
-to be decided with the supervisor:
+H3a is supported only if BOTH legs hold: (i) Macro-F1
+non-inferiority at the −0.02 margin (non-inferiority p-value
+computed at the margin, H0: Δ ≤ −0.02), AND (ii) the paired
+evidence-consistent retention difference 95% CI excludes any
+loss (lower limit ≥ 0). No retention-loss margin is invented —
+this is the literal reading of the proposal's "does not reduce
+retention". Options 2 (invented margin) and 3 (F1 leg alone)
+were NOT chosen. If leg (ii) fails, H3a is
+REANALYSED_OR_PARTIALLY_BLOCKED, with both legs disclosed. The
+hypothesis-level procedure for the two-requirement combination
+is therefore: H3a supported ⟺ (non-inferiority p < 0.05) AND
+(retention CI lower limit ≥ 0); no combined p-value is
+fabricated across the two legs.
 
-1. Retention difference CI must exclude any loss (lower limit ≥ 0).
-2. A prespecified retention-loss margin (value to be justified,
-   e.g. −0.02 by analogy with the F1 margin — not chosen here).
-3. Retention reported descriptively only, with H3a declared on
-   the F1 leg alone and the retention result disclosed.
+### (b) CI method for corrected bootstrap intervals — DECIDED: percentile
 
-Until one is chosen and recorded, H3a status is
-REANALYSED_OR_PARTIALLY_BLOCKED and the hypothesis-level testing
-procedure for the two-requirement combination is not final.
-
-### (b) CI method for corrected bootstrap intervals — UNDECIDED
-
-Current candidate (implemented, not locked): percentile intervals
-of the paired bootstrap distribution. Alternatives to be evaluated
-against the simulation checks (S6) before lock:
-
-1. Percentile (candidate).
-2. Bias-corrected and accelerated (BCa) — needs a jackknife
-   acceleration estimate per estimand; stability must be checked
-   on the degenerate cases (U=0.0, reject-all).
-3. Studentized (bootstrap-t) — needs a per-replicate variance
-   estimate; stability must be checked on discontinuous
-   statistics (retention, certification thresholds).
-
-The choice must be prespecified per estimand family before the
-corrected run, and the same method must be used for the legacy
-reproduction comparison where the original used percentile
+Corrected bootstrap intervals are percentile intervals of the
+paired bootstrap distribution, at 95%, prespecified for every
+estimand family. BCa and bootstrap-t were considered and NOT
+chosen for N7 (BCa needs a jackknife acceleration estimate
+whose stability on degenerate U=0.0 / reject-all cases is
+unproven; bootstrap-t needs per-replicate variance estimates
+whose stability on discontinuous retention/threshold statistics
+is unproven). The same percentile method is used for the legacy
+reproduction comparison, where the original used percentile
 intervals. A Holm-adjusted p-value does not convert an ordinary
 95% CI into a multiplicity-adjusted interval.
 
-### (c) Null-based p-value procedure for each endpoint — UNDECIDED
+### (c) Null-based p-value procedure for each endpoint — DECIDED: centered (Hall) bootstrap
 
-The original `bootstrap_p_two_sided()` (twice the smaller
-fraction of uncentered bootstrap estimates on either side of
-zero) is preserved verbatim for historical reproduction only. It
-is a rough bootstrap significance approximation, not a calibrated
-null-based test. Candidates to be validated against synthetic
-null cases (S6) before lock:
-
-1. Centered (Hall) bootstrap p-value — implemented as a
-   candidate in `utils/bootstrap.py::centered_bootstrap_p`:
-   shift the bootstrap distribution to be centred at 0, then
-   p = mean(|centred| ≥ |point estimate|).
-2. Studentized bootstrap p-value (paired with the bootstrap-t CI
-   if that is chosen under (b)).
-3. Cluster-level permutation — only where exchangeability of the
-   paired differences under the null is justified and documented
-   (`utils/bootstrap.py::cluster_permutation_p` refuses to run
-   without an explicit `assume_exchangeable=True`).
-
-Per-endpoint assignment (H1 Macro-F1 difference, H2 retention
-difference, H3a Macro-F1 difference, E5 objective differences)
-must be prespecified. Degenerate, discontinuous or undefined
-statistics are treated explicitly. A finite Monte Carlo p-value
-is never reported as literally zero (minimum 1/n_replicates).
+For every primary endpoint (H1 Macro-F1 difference, H2
+fixed-split retention difference, H3a Macro-F1 difference, E5
+objective differences) the p-value is the centered (Hall)
+bootstrap p-value implemented in
+`utils/bootstrap.py::centered_bootstrap_p`: shift the
+bootstrap distribution to be centred at 0, then
+p = mean(|centred| ≥ |point estimate|). The original
+uncentered `bootstrap_p_two_sided()` is preserved verbatim for
+historical reproduction only and is never reported as the
+corrected p-value. Studentized p-values were NOT chosen (paired
+with the bootstrap-t CI rejected under (b)). Cluster-level
+permutation is NOT used in N7: no exchangeability assumption
+was approved, and `cluster_permutation_p` refuses to run
+without one. Degenerate, discontinuous or undefined statistics
+are treated explicitly. A finite Monte Carlo p-value is never
+reported as literally zero (minimum 1/n_replicates).
 
 ## Analysis populations
 

@@ -54,6 +54,27 @@
   Phase D on the askpass permission cause, V4 pending), so N7
   execution remains blocked.
 
+## 2026-12-08 — N7 protocol LOCKED (user approval 23:05 +06)
+
+- `configs/n7_config.json`: protocol_status DRAFT_PENDING_APPROVAL
+  → LOCKED. All three open decisions resolved as recorded in
+  `STATISTICAL_ANALYSIS_PLAN.md`: (a) H3a retention — CI must
+  exclude any loss (lower limit ≥ 0), no invented margin; H3a
+  supported only if non-inferiority AND retention legs both hold;
+  (b) CI method — percentile bootstrap intervals, 95%, for all
+  estimand families (BCa / bootstrap-t considered, not chosen);
+  (c) p-value — centered (Hall) bootstrap for all primary
+  endpoints, legacy uncentered preserved for historical
+  reproduction only; no cluster permutation in N7 (no
+  exchangeability assumption approved). User instruction from
+  this approval onward: proceed with N7/thesis execution steps
+  without asking for approval at each step.
+- N7 prep files uploaded to GitHub (29 files, 7 batches, commits
+  20b5e0f / 9c5f218 / 452c244 / 00d466c / 339084f / d3c243c /
+  23c4b2f; repo 13 → 20 commits), independently verified
+  (spot-checked files HTTP 200, config DRAFT at upload time,
+  CHECKPOINT.md untouched — still N00-B DONE).
+
 ## 2026-12-08 — N00-B V3 Kaggle run: Phases E/A/B/C PASS, Phase D FAIL again (new cause, fixed, V4 pending)
 
 - Kaggle V3 (47.2s CPU, 0 GPU-h, 22:32 +06): Phase E PASS, Phase A
