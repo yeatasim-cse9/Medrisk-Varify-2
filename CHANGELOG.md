@@ -54,6 +54,41 @@
   Phase D on the askpass permission cause, V4 pending), so N7
   execution remains blocked.
 
+## 2026-12-08 — N7 legacy reproduction: case-normalisation bug + genuine joint-score discrepancy
+
+- Local legacy run (real caches, pinned ref clone): first run
+  reported "9 match, 0 mismatch, 13 unavailable" — misleading.
+  Root cause, same class as the split audit: the caches store
+  split labels LOWERCASE ('dev'/'cal'/'test') and dataset labels
+  lowercase ('scifact'/'healthfc'), but the reproduction and
+  corrected-stats code compared against UPPERCASE literals and
+  silently computed on empty frames (E1 TEST rows, E2/E5 values,
+  all E3 rows). Fix: _load_caches normalises split/dataset to
+  lowercase at the single load boundary; all comparisons use
+  lowercase; output rows keep uppercase display labels. The
+  corrected-stats path (H1/H2/E5/H3a) had the same bug and is
+  fixed in the same pass.
+- E1 verdict F1s also used the wrong item set: the original N3
+  definitions exclude I0 from binary X-vs-(S/C) and exclude
+  X2/duplicates from both F1s; verdict X-rejection is the
+  fraction of X items whose verdict is NOT S. Fixed; E1 n_items
+  now reports canonical counts (TEST 250, not 342).
+- After fixes, local legacy: 42 compared metrics — 40 match,
+  2 mismatch, 0 unavailable. The 2 mismatches are the joint
+  paired objectives (prior 0.641031 vs 0.610701; raw 0.608653
+  vs 0.599999). INVESTIGATED, not a local bug: no split, mode,
+  or X-order rule (last/first/max/min) reproduces them from the
+  released cache, and the joint score-based S-X rejection also
+  differs (0.56/0.60 vs 0.48/0.48) while every other system
+  reproduces exactly, including the joint verdict F1s. The
+  summary's joint objectives do not follow from the released
+  cache (likely superseded joint scores, N3 resume). Recorded
+  in the discrepancy ledger as a finding for the final report.
+- Evidence ledger (n7_evidence_ledger.csv) was never written by
+  the script — added, with source SHA-256 values filled in from
+  the pinned clone for E2/E3/E5 rows that had left them blank.
+- Suite now 79 passed, 0 failed (added R12/R13); S1–S6 PASS.
+
 ## 2026-12-08 — N7 V2 Kaggle run: audit 5/5 PASS, split audit had 2 code bugs, 1 test bug
 
 - V2 (47.5s CPU, 0 GPU-h): dry run PASS; selftest 75 passed / 1
