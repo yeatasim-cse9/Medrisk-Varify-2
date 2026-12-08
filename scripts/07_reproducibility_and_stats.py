@@ -1225,7 +1225,28 @@ def run_legacy(cfg: dict, run_id: str, work_dir: Path,
             [f"Reproduction: {n_match} match, {n_mismatch} "
              f"mismatch, {n_unavail} unavailable",
              "GPU usage: 0.0 h", "H2 primary: NOT_RUN"]))
-    return 0 if n_mismatch == 0 else 1
+    # A mismatch that is investigated and recorded in the
+    # discrepancy ledger as a finding (action report_as_finding)
+    # is a completed audit outcome, not a software failure:
+    # "Negative research result is not software failure."
+    # Return 1 only for unclassified mismatches or unavailable
+    # metrics (missing evidence).
+    return _legacy_return_code(disc, n_unavail)
+
+
+def _legacy_return_code(disc_rows, n_unavail: int) -> int:
+    """Exit code for a legacy reproduction run. 0 when every
+    mismatch is a documented finding (action report_as_finding)
+    and no metric is unavailable; 1 otherwise."""
+    documented = all(d.get("action") == "report_as_finding"
+                     for d in disc_rows)
+    if n_unavail:
+        log("legacy: returning 1 — unavailable metrics present")
+        return 1
+    if disc_rows and not documented:
+        log("legacy: returning 1 — unclassified mismatches present")
+        return 1
+    return 0
 
 
 # ---------------------------------------------------------------------------
@@ -1409,6 +1430,7 @@ def run_corrected(cfg: dict, run_id: str, work_dir: Path,
                     "hinge": metrics.round6(obj["hinge"]),
                     "n_items": obj["n_items"],
                     "n_pairs": obj["n_pairs"],
+                    "ci_low": None, "ci_high": None,
                 })
         # Paired bootstrap CI for frozen vs each variant (both-orders
         # mode, TEST split): cluster sufficient statistics carry the
@@ -1442,6 +1464,8 @@ def run_corrected(cfg: dict, run_id: str, work_dir: Path,
                     "objective": metrics.round6(res["point_estimate"]),
                     "brier": None, "hinge": None,
                     "n_items": None, "n_pairs": None,
+                    "ci_low": metrics.round6(res["ci_low"]),
+                    "ci_high": metrics.round6(res["ci_high"]),
                 })
                 log(f"E5 TEST frozen vs {variant}: paired objective "
                     f"diff {res['point_estimate']:.4f} "
@@ -1449,7 +1473,7 @@ def run_corrected(cfg: dict, run_id: str, work_dir: Path,
     reporting.write_csv_rows(
         e5_rows,
         ["split", "variant", "mode", "objective", "brier", "hinge",
-         "n_items", "n_pairs"],
+         "n_items", "n_pairs", "ci_low", "ci_high"],
         REPO_ROOT / "results" / "n7_e5_corrected.csv")
 
     # H3a: paired component bootstrap on SciFact + HealthFC 3-way
@@ -1678,7 +1702,7 @@ def run_full(cfg: dict, run_id: str, work_dir: Path,
                      ["N7.01", "N7.02", "N7.03", "N7.04", "N7.05",
                       "N7.06", "N7.07", "N7.08", "N7.09", "N7.10",
                       "N7.11"])
-    _write_figures()
+    made_figs, _fig_skipped = _write_figures()
     _write_final_report(cfg, run_id, rc_leg, rc_cor)
     _write_quality_gates(cfg, run_id, rc_audit, rc_leg, rc_cor)
     summary = {
@@ -1696,12 +1720,42 @@ def run_full(cfg: dict, run_id: str, work_dir: Path,
     reporting.write_json(
         summary, REPO_ROOT / "manifests" / "n7_summary.json")
     if not no_push:
-        git_push_outputs(
-            f"N7 {run_id}: full run artifacts",
-            ["manifests/n7_summary.json",
-             "manifests/n7_quality_gates.json",
-             "results/n7_hypothesis_reanalysis.csv",
-             "docs/N7_FINAL_REPORT.md"])
+        # Push only files that actually exist: a missing output
+        # must not refuse the whole push (git_push_outputs stages
+        # nothing if any path is refused).
+        push_paths = [
+            "manifests/n7_summary.json",
+            "manifests/n7_quality_gates.json",
+            "manifests/n7_cache_manifest.json",
+            "manifests/n7_split_verification.json",
+            "manifests/n7_bootstrap_manifest.json",
+            "results/n7_h1_corrected.csv",
+            "results/n7_h2_fixedsplit_corrected.csv",
+            "results/n7_e5_corrected.csv",
+            "results/n7_h3a_corrected.csv",
+            "results/n7_hypothesis_reanalysis.csv",
+            "results/n7_reproduction_ledger.csv",
+            "results/n7_discrepancy_ledger.csv",
+            "results/n7_evidence_ledger.csv",
+            "results/n7_e1_reproduced.csv",
+            "results/n7_e2_reproduced.csv",
+            "results/n7_e3_reproduced.csv",
+            "results/n7_e4_reproduced.csv",
+            "results/n7_e5_reproduced.csv",
+            "results/n7_n6_reproduced.csv",
+            "results/n7_cache_inventory.csv",
+            "results/n7_schema_validation.csv",
+            "results/n7_split_audit.csv",
+            "results/n7_leakage_audit.csv",
+            "results/n7_unit_tests.csv",
+            "results/n7_simulation_checks.csv",
+            "docs/N7_FINAL_REPORT.md",
+        ]
+        push_paths = [p for p in push_paths
+                      if (REPO_ROOT / p).is_file()]
+        push_paths += [f"figures/{n}" for n in made_figs
+                       if (REPO_ROOT / "figures" / n).is_file()]
+        git_push_outputs(f"N7 {run_id}: full run artifacts", push_paths)
         update_checkpoint(
             "N7", "DONE" if rc_leg == 0 and rc_cor == 0 else "FAILED",
             0.0, "scripts/07_reproducibility_and_stats.py",
@@ -1760,14 +1814,162 @@ def _write_figures():
         made.append("fig_n7_01_reproduction.pdf")
     else:
         skipped.append("fig_n7_01_reproduction.pdf (ledger missing)")
-    for name in ("fig_n7_02_h2_bootstrap.pdf",
-                 "fig_n7_03_ablation_forest.pdf",
-                 "fig_n7_04_hypothesis_effects.pdf",
-                 "fig_n7_05_certification_feasibility.pdf",
-                 "fig_n7_06_medhallu_ties.pdf"):
-        skipped.append(f"{name} (plotted from corrected outputs in "
-                       f"the locked run; placeholder omitted rather "
-                       f"than fabricated)")
+    def _read_csv(name):
+        path = REPO_ROOT / "results" / name
+        if not path.is_file():
+            return None
+        try:
+            return list(csv.DictReader(open(path)))
+        except Exception:
+            return None
+
+    def _forest(rows, labels, points, lows, highs, title, xlabel,
+                fname, vline=0.0):
+        fig, ax = plt.subplots(figsize=(8, 0.6 * len(rows) + 1.2))
+        y = list(range(len(rows)))[::-1]
+        ax.errorbar(points, y, xerr=[[p - lo for p, lo in zip(points, lows)],
+                                     [hi - p for p, hi in zip(points, highs)]],
+                    fmt="o", capsize=4)
+        ax.axvline(vline, color="grey", linestyle="--", linewidth=0.8)
+        ax.set_yticks(y)
+        ax.set_yticklabels(labels)
+        ax.set_title(title)
+        ax.set_xlabel(xlabel)
+        fig.tight_layout()
+        fig.savefig(fig_dir / fname)
+        plt.close(fig)
+        return True
+
+    def _fig2():
+        # H2 fixed-split corrected retention differences, both
+        # designs x both modes (corrected paired + legacy unpaired).
+        rows = _read_csv("n7_h2_fixedsplit_corrected.csv")
+        if not rows:
+            return False
+        rows = [r for r in rows if r.get("point_estimate") not in (None, "")]
+        if not rows:
+            return False
+        return _forest(
+            rows,
+            [f"{r['design']} / {r['mode']}" for r in rows],
+            [float(r["point_estimate"]) for r in rows],
+            [float(r["ci_low"]) for r in rows],
+            [float(r["ci_high"]) for r in rows],
+            "H2 fixed-split: paired retention difference (MRV - simple), 95% CI",
+            "retention difference", "fig_n7_02_h2_bootstrap.pdf")
+
+    def _fig3():
+        # E5 ablation forest: TEST paired-objective differences
+        # frozen vs each variant (both-orders paired bootstrap).
+        rows = _read_csv("n7_e5_corrected.csv")
+        if not rows:
+            return False
+        rows = [r for r in rows
+                if r.get("mode") == "both_orders_paired_bootstrap"
+                and r.get("ci_low") not in (None, "")]
+        if not rows:
+            return False
+        return _forest(
+            rows,
+            [r["variant"].replace("frozen_vs_", "") for r in rows],
+            [float(r["objective"]) for r in rows],
+            [float(r["ci_low"]) for r in rows],
+            [float(r["ci_high"]) for r in rows],
+            "E5 TEST: paired-objective difference vs frozen MRV (negative = variant worse), 95% CI",
+            "paired-objective difference", "fig_n7_03_ablation_forest.pdf")
+
+    def _fig4():
+        # Hypothesis effects: H1 and H3a point estimates with 95% CIs.
+        rows = _read_csv("n7_hypothesis_reanalysis.csv")
+        if not rows:
+            return False
+        rows = [r for r in rows
+                if r["hypothesis"] in ("H1", "H3A")
+                and r.get("point_estimate") not in (None, "")]
+        if not rows:
+            return False
+        return _forest(
+            rows,
+            [r["hypothesis"] for r in rows],
+            [float(r["point_estimate"]) for r in rows],
+            [float(r["ci_low"]) for r in rows],
+            [float(r["ci_high"]) for r in rows],
+            "Hypothesis effects: Macro-F1 difference (MRV - DeBERTa), 95% CI",
+            "Macro-F1 difference", "fig_n7_04_hypothesis_effects.pdf")
+
+    def _fig5():
+        # Certification feasibility: proposal-pooled U_mean per
+        # dataset and policy, with empirical risk annotated.
+        rows = _read_csv("n7_e2_reproduced.csv")
+        if not rows:
+            return False
+        rows = [r for r in rows if r.get("design") == "proposal_pooled"
+                and r.get("U_mean") not in (None, "")]
+        if not rows:
+            return False
+        labels = [f"{r['dataset']} / {r['policy']}" for r in rows]
+        vals = [float(r["U_mean"]) for r in rows]
+        fig, ax = plt.subplots(figsize=(8, 0.6 * len(rows) + 1.2))
+        y = list(range(len(rows)))[::-1]
+        ax.barh(y, vals)
+        for yi, r in zip(y, rows):
+            ax.text(0.01, yi, f"risk {float(r['risk']):.3f}",
+                    va="center", fontsize=8)
+        ax.set_yticks(y)
+        ax.set_yticklabels(labels)
+        ax.set_title("E2 proposal-pooled: certified retention U (risk annotated)")
+        ax.set_xlabel("mean retention U")
+        ax.set_xlim(0, 1)
+        fig.tight_layout()
+        fig.savefig(fig_dir / "fig_n7_05_certification_feasibility.pdf")
+        plt.close(fig)
+        return True
+
+    def _fig6():
+        # MedHallu ties: double-zero tie fraction and strict paired
+        # accuracy per system.
+        rows = _read_csv("n7_e4_reproduced.csv")
+        if not rows:
+            return False
+        rows = [r for r in rows
+                if r.get("double_zero_tie_fraction") not in (None, "")]
+        if not rows:
+            return False
+        labels = [r["system"] for r in rows]
+        ties = [float(r["double_zero_tie_fraction"]) for r in rows]
+        acc = [float(r["strict_paired_accuracy"]) for r in rows]
+        fig, ax = plt.subplots(figsize=(8, 0.6 * len(rows) + 1.6))
+        y = list(range(len(rows)))[::-1]
+        h = 0.35
+        ax.barh([yi + h / 2 for yi in y], ties, height=h,
+                label="double-zero tie fraction")
+        ax.barh([yi - h / 2 for yi in y], acc, height=h,
+                label="strict paired accuracy")
+        ax.set_yticks(y)
+        ax.set_yticklabels(labels)
+        ax.set_title("E4 MedHallu: ties and strict paired accuracy by system")
+        ax.set_xlabel("fraction")
+        ax.set_xlim(0, 1)
+        ax.legend()
+        fig.tight_layout()
+        fig.savefig(fig_dir / "fig_n7_06_medhallu_ties.pdf")
+        plt.close(fig)
+        return True
+
+    for fn, name in ((_fig2, "fig_n7_02_h2_bootstrap.pdf"),
+                     (_fig3, "fig_n7_03_ablation_forest.pdf"),
+                     (_fig4, "fig_n7_04_hypothesis_effects.pdf"),
+                     (_fig5, "fig_n7_05_certification_feasibility.pdf"),
+                     (_fig6, "fig_n7_06_medhallu_ties.pdf")):
+        try:
+            ok = fn()
+        except Exception as exc:  # never fail the run on a figure
+            ok = False
+            skipped.append(f"{name} (plot error: {exc})")
+        if ok:
+            made.append(name)
+        elif not any(name in s for s in skipped):
+            skipped.append(f"{name} (required outputs missing)")
     log(f"figures: made {made}; skipped {skipped}")
     return made, skipped
 
