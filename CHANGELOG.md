@@ -54,6 +54,57 @@
   Phase D on the askpass permission cause, V4 pending), so N7
   execution remains blocked.
 
+## 2026-12-09 — N7 V5 Kaggle run: corrected stats DONE (37m35s CPU, 0 GPU-h)
+
+- V5 (selftest + dry run + audit + legacy + corrected_stats, one
+  cell): selftest 79 passed, audit 5 PASS / 0 FAIL / 2 BLOCKED,
+  legacy 42 compared — 40 match, 2 mismatch (joint objectives),
+  0 unavailable. All match the local runs exactly.
+- Corrected stats (10,000-replicate paired cluster bootstraps):
+  H1 binary Macro-F1 diff +0.0441, 95% CI [-0.063, 0.150],
+  p_corrected 0.4129 — H1 NOT established; four-state diff
+  -0.0039, CI [-0.096, 0.087], p 0.9342. H2 fixed-split diff
+  0.0 [0.0, 0.0] both designs/modes (diagnostic only; primary
+  H2 NOT_RUN, runs in N8). E5 TEST frozen vs no_qualifier
+  -0.0307 [-0.0670, -0.0004], vs no_persistence -0.0796
+  [-0.1151, -0.0462], vs hard_gate -0.2794 [-0.4005, -0.1625],
+  vs continuous +0.0177 [-0.0009, 0.0418]. H3a: NI holds on
+  both datasets (SciFact p 0.0002, HealthFC p 0.0006) but the
+  retention leg FAILS on SciFact (diff 0.054, CI [-0.129, 0.217])
+  and PASSES on HealthFC (diff 0.191, CI [0.042, 0.381]) — H3a
+  only PARTIALLY supported. Holm primary family PENDING_N8.
+- Note: V5 took 37m35s, not the ~10-15 min the timing probe
+  suggested (probe measured one nested call; the full corrected
+  path has 6 nested calls + 4 paired bootstraps on Kaggle's
+  slower CPU). Corrected-stats runtime estimate updated.
+- Local corrected run was interrupted 2026-12-09 00:02 +06 by a
+  VM restart (H1 done, H2/E5/H3a never ran); /tmp work dir wiped
+  — rebuilt persistently at ~/workspace/.n7-work.
+
+## 2026-12-09 — N7 final-run fixes: legacy exit code, figures 2-6, full-run push list
+
+- BUG: run_legacy returned exit 1 whenever any mismatch existed,
+  so run_full would mark CHECKPOINT N7 as FAILED even though the
+  2 joint-objective mismatches are investigated, documented
+  findings. Fixed: _legacy_return_code returns 0 when every
+  mismatch is a documented finding (action report_as_finding)
+  and no metric is unavailable; 1 only for unclassified
+  mismatches or missing evidence. Regression test R14 added
+  (suite now 80 passed).
+- Figures 2-6 were placeholders (skipped, "omitted rather than
+  fabricated"). Implemented from the corrected CSVs: fig2 H2
+  bootstrap forest, fig3 E5 ablation forest, fig4 hypothesis
+  effects, fig5 certification feasibility, fig6 MedHallu ties.
+  Each skips honestly if its inputs are missing; a plot error
+  never fails the run.
+- E5 corrected CSV had no CI columns (CIs only in the log):
+  bootstrap rows now record ci_low/ci_high.
+- run_full push list extended from 4 files to the full artifact
+  set (summary, gates, cache/split/bootstrap manifests, all
+  corrected + reproduction CSVs, ledgers, final report, made
+  figures), filtered to files that actually exist so a missing
+  output cannot refuse the whole push.
+
 ## 2026-12-08 — N7 legacy reproduction: case-normalisation bug + genuine joint-score discrepancy
 
 - Local legacy run (real caches, pinned ref clone): first run
