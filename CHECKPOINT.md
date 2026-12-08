@@ -2,10 +2,10 @@
 
 - **Repo:** `https://github.com/yeatasim-cse9/Medrisk-Varify-2`
 - **Parent repo (phase 1, complete):** `https://github.com/yeatasim-cse9/medrisk-verify`
-- **Last Updated:** 2026-12-08 16:48 UTC
+- **Last Updated:** 2026-12-08 19:51 UTC
 - **Total Kaggle GPU-Quota-Hours Used:** 0.000 / 40.0 hr
-- **Current Stage:** READY FOR PLAN LOCK (`MASTER_PLAYBOOK.md`)
-- **Next Action Required:** Lock the experiment plan (MASTER_PLAYBOOK.md) before the first GPU run
+- **Current Stage:** N7 DONE — READY FOR N8 REVIEW
+- **Next Action Required:** Review N7 evidence (final report + ledgers + gates) before N8 cross-fitted primary H2
 
 > **Budget note:** the 40 quota-hour cap is shared with phase 1
 > (phase 1 used 4.423 / 40 h). Do not assume a fresh 40 h.
@@ -17,10 +17,13 @@
 | Setup | repo + PAT + Secrets | [x] DONE | 0.000 | — | Repo public + PAT + Kaggle Secrets verified by smoke test |
 | Day 1 | `00_smoke_test.py` | [x] DONE | 0.000 | `scripts/00_smoke_test.py` | Telegram 200 + GitHub read 200, 34.8s CPU, 0 GPU-h, 2026-12-08 21:51 +06; user confirmed Telegram arrived |
 | N00-B | `00_smoke_test.py` | [x] DONE | 0.000 | scripts/00_smoke_test.py | N00-B phases A-C PASS; write+readback+release verified |
-| Plan | Playbook lock | [ ] PENDING | 0.000 | — | Lock experiment plan before first GPU run |
+| Plan | Playbook lock | [x] DONE | 0.000 | — | N7 protocol + SAP LOCKED 2026-12-08 23:05 +06 (percentile CI, centered Hall p, H3a retention leg) |
 | N0 | TBD | [ ] PENDING | 0.000 | — | First experiment script |
+| N7 | `07_reproducibility_and_stats.py` | [x] DONE | 0.000 | manifests/n7_summary.json | V6 45m22s CPU, 0 GPU-h; selftest 80/80; legacy 40 match / 2 mismatch (joint objectives, documented finding); H1 NOT established; H3a partial; H2 primary NOT_RUN → N8 |
 
 ## Verified Run Log
 - 2026-12-08 15:51 UTC: [Day 1] Smoke test PASSED on Kaggle CPU (34.8s, 0 GPU-h): Telegram 200, GitHub repo read 200; user confirmed the Telegram message arrived.
 - 2026-12-08 16:13 UTC: [N00-B] Hardening in progress: cross-project fallback removed, askpass auth, redacted logs, pull --rebase before push, immutable versioned release assets. Local verification: py_compile, utils/automation.py --smoke, scripts/00_smoke_test.py --dry_run (Phase E PASS).
 - 2026-12-08 16:48 UTC: [N00-B] N00-B DONE: phases A-C PASS on Kaggle CPU, 0 GPU-h
+- 2026-12-08 17:05 UTC: [Plan] N7 protocol + Statistical Analysis Plan LOCKED (percentile 95% CIs; centered (Hall) bootstrap p-values; H3a retention leg CI lower >= 0).
+- 2026-12-08 19:51 UTC: [N7] N7 DONE (run n7-20261208-190717-f6b933, Kaggle V6, 45m22s CPU, 0 GPU-h): audit 5 PASS / 0 FAIL / 2 BLOCKED (N6 schemas pending); legacy 40 match / 2 mismatch / 0 unavailable (joint objectives = genuine Phase 1 discrepancy, documented); H1 diff +0.0441 [-0.063, 0.150] p 0.4129 NOT established; H2 fixed-split 0.0 [0.0, 0.0] diagnostic only, primary NOT_RUN (N8); H3a NI both datasets but retention leg FAIL SciFact / PASS HealthFC (partially supported); Holm family PENDING_N8; quality gates 22 PASS / 0 FAIL / 3 NOT_RUN; 6/6 figures; report docs/N7_FINAL_REPORT.md. Checkpoint sync fixed after V6 (N7 row support added to update_checkpoint; run_full now pushes CHECKPOINT.md).

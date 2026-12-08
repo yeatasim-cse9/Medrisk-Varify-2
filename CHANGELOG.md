@@ -54,6 +54,36 @@
   Phase D on the askpass permission cause, V4 pending), so N7
   execution remains blocked.
 
+## 2026-12-09 — N7 DONE (Kaggle V6 full run, 45m22s CPU, 0 GPU-h)
+
+- V6 (--full): selftest 80 passed, audit 5 PASS / 0 FAIL /
+  2 BLOCKED (N6 schemas pending), legacy 42 compared — 40 match,
+  2 mismatch (joint objectives, documented finding), 0 unavailable;
+  corrected stats identical to V5; 6/6 figures made; final report
+  + quality gates (22 PASS / 0 FAIL / 3 NOT_RUN) + summary pushed
+  to GitHub (commit 3a2097c; audit commit faea23a). Run
+  n7-20261208-190717-f6b933, completed 2026-12-08T19:51:53Z.
+- Headline results: H1 NOT established (+0.0441 [-0.063, 0.150],
+  p 0.4129); H2 fixed-split 0.0 [0.0, 0.0] diagnostic only,
+  primary NOT_RUN (N8); H3a NI both datasets but retention leg
+  FAIL SciFact / PASS HealthFC (partially supported); Holm family
+  PENDING_N8.
+- Deviation found in V6 and fixed after the run: CHECKPOINT.md
+  was NOT synced — update_checkpoint had no table row for step
+  "N7" (log appended only) and run_full never pushed the file.
+  Fixed: N7 added to _STEP_ROWS/_NEXT_STAGE (N7 DONE → READY
+  FOR N8 REVIEW); run_full now pushes CHECKPOINT.md after the
+  update; the remote checkpoint was reconciled and uploaded
+  (N7 [x] DONE, Plan [x] DONE). Also fixed a misleading line in
+  the generated final report ("exit 0 = all compared metrics
+  matched" — exit 0 means no unclassified mismatches, not zero
+  mismatches).
+- The script-generated final report was replaced by a full Part L
+  completion report (docs/N7_FINAL_REPORT.md) populated from the
+  verified artifacts.
+- Telegram completion notice: UNVERIFIED from the V6 log (no
+  confirmation line); user to confirm receipt.
+
 ## 2026-12-09 — N7 V5 Kaggle run: corrected stats DONE (37m35s CPU, 0 GPU-h)
 
 - V5 (selftest + dry run + audit + legacy + corrected_stats, one
