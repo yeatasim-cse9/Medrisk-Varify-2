@@ -109,3 +109,18 @@ def test_r13_e3_test_rows_exist_with_lowercase_dataset(tmp_path):
     assert len(test_rows) == 6
     assert all(r["n_items"] == 4 for r in test_rows)
     assert len([r for r in ledger if r["split"] == "TEST"]) == 6
+
+
+def test_r14_legacy_return_code_documented_findings_are_not_failure():
+    mod = _load_script()
+    finding = {"action": "report_as_finding"}
+    # Two documented joint-objective mismatches, nothing
+    # unavailable: the audit completed -> exit 0.
+    assert mod._legacy_return_code([finding, finding], 0) == 0
+    # Clean run: no discrepancy rows at all -> exit 0.
+    assert mod._legacy_return_code([], 0) == 0
+    # An unclassified mismatch (action "investigate") -> exit 1.
+    assert mod._legacy_return_code([{"action": "investigate"}], 0) == 1
+    # Unavailable metrics (missing evidence) -> exit 1, even when
+    # every mismatch is documented.
+    assert mod._legacy_return_code([finding], 1) == 1
