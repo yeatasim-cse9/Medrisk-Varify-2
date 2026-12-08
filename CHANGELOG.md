@@ -1,5 +1,24 @@
 # Medrisk-Varify-2 — Changelog
 
+## 2026-12-08 — N00-B V3 Kaggle run: Phases E/A/B/C PASS, Phase D FAIL again (new cause, fixed, V4 pending)
+
+- Kaggle V3 (47.2s CPU, 0 GPU-h, 22:32 +06): Phase E PASS, Phase A
+  PASS (Telegram 200, GitHub read 200), Phase B PASS (probe branch
+  created from 8dbc3d0, readback MATCH, deleted), Phase C PASS
+  (probe release verified, deleted). The rebase-ordering fix worked
+  (no dirty-tree error); the failure moved to the push step.
+- Phase D FAILED with a new cause: `fatal: cannot exec
+  '/tmp/git-askpass-*.sh': Permission denied`. The askpass helper
+  was created with mode 0600 (read+write, no execute bit), so git
+  could not run it. The pull had succeeded only because fetching a
+  public repo is anonymous; pushing needs auth, which invokes the
+  helper. Neither CHECKPOINT.md nor the manifest reached GitHub.
+- Fix (this change): `_askpass_env()` now uses mode 0700 (owner
+  read+write+execute, nobody else). Verified locally: the helper
+  executes and prints the token (dummy-token test), py_compile,
+  --smoke and --dry_run Phase E all PASS. V4 re-run pending after
+  this upload.
+
 ## 2026-12-08 — N00-B V2 Kaggle run: Phases E/A/B/C PASS, Phase D FAIL (fixed, re-run pending)
 
 - Kaggle V2 (41.4s CPU, 0 GPU-h, 22:25 +06): Phase E PASS
