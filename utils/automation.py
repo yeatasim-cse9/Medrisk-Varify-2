@@ -474,16 +474,20 @@ def _askpass_env(token: str):
     """Build (env, cleanup) for token auth without a token in any URL.
 
     Returns an environment dict with GIT_ASKPASS pointing at a
-    temporary script (mode 0600) that prints the token from an
+    temporary script (mode 0700) that prints the token from an
     environment variable, plus GIT_TERMINAL_PROMPT=0 so git never
     prompts interactively. ``cleanup()`` deletes the script; call
     it in a ``finally`` block. The token itself appears only in the
     child-process environment, never in argv, URLs, or logs.
+    NOTE: the mode must be 0700, not 0600 — git has to EXECUTE the
+    script. With 0600 the push failed on Kaggle V3 ("cannot exec
+    ... Permission denied"); the pull had worked only because
+    fetching a public repo is anonymous, while pushing needs auth.
     """
     fd, script = tempfile.mkstemp(prefix="git-askpass-", suffix=".sh")
     os.write(fd, b"#!/bin/sh\necho \"$MEDRISK_V2_GIT_TOKEN\"\n")
     os.close(fd)
-    os.chmod(script, 0o600)
+    os.chmod(script, 0o700)
     env = dict(os.environ)
     env["GIT_ASKPASS"] = script
     env["GIT_TERMINAL_PROMPT"] = "0"
