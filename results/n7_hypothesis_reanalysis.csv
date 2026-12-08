@@ -1,0 +1,6 @@
+hypothesis,status,point_estimate,ci_low,ci_high,p_raw_legacy,p_corrected,p_method,criterion
+H1,REANALYSED,0.04412824075900568,-0.06304195618928243,0.14986630817107224,0.406,0.4129,centered (Hall) bootstrap (locked SAP 2026-12-08); p_raw_legacy is historical uncentered,gain >= 0.03 and CI excluding zero
+H2_PRIMARY,NOT_RUN,,,,,,cross-fitted primary H2 runs in N8,"gain >= 0.05, CI excluding zero, nontrivial certification in every fold"
+H2_FIXED_SPLIT,REANALYSED,0.0,0.0,0.0,1.0,1.0,corrected paired nested bootstrap; centered (Hall) p-value (locked SAP 2026-12-08),diagnostic only; not the primary endpoint
+H3A,REANALYSED_OR_PARTIALLY_BLOCKED,0.113803,0.038736,0.18939,,0.0002,"non-inferiority at margin -0.02 (bootstrap) + retention leg (CI lower >= 0, locked SAP 2026-12-08); supported only if both legs hold",Macro-F1 NI margin -0.02 and no reduction in retention
+HOLM_PRIMARY_FAMILY,PENDING_N8,,,,,,final primary Holm family cannot be declared: missing ['H2']; fixed-split H2 must not be substituted for the cross-fitted primary H2,"H1, H2, H3a (pending N8)"

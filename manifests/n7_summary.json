@@ -1,0 +1,14 @@
+{
+  "stage": "N7",
+  "run_id": "n7-20261208-190717-f6b933",
+  "protocol_status": "LOCKED",
+  "source_commit": "2e4e8ecd32d33333fb8a0577b509a2ab4e760519",
+  "config_fingerprint": "cbba16776048451383c02e9405e30be1fd3a6abe455e7c62012fe46b30e8e06b",
+  "audit_rc": 0,
+  "legacy_rc": 0,
+  "corrected_rc": 0,
+  "gpu_hours": 0.0,
+  "primary_h2_status": "NOT_RUN",
+  "holm_primary_family": "PENDING_N8",
+  "completed_at_utc": "2026-12-08T19:51:53Z"
+}
