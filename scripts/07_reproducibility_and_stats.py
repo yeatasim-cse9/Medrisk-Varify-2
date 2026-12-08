@@ -321,9 +321,12 @@ def run_dry_run(cfg: dict) -> int:
         "reproduction, corrected statistics, report)")
     log("  planned outputs: manifests/n7_*.json, results/n7_*.csv, "
         "figures/fig_n7_*.pdf, docs/N7_FINAL_REPORT.md")
-    log("  execution modes: REFUSED while protocol is "
-        f"{cfg.get('protocol_status')!r} (only --selftest/--dry_run "
-        f"available)")
+    if cfg.get("protocol_status") == "LOCKED":
+        log("  execution modes: AVAILABLE (protocol LOCKED)")
+    else:
+        log("  execution modes: REFUSED while protocol is "
+            f"{cfg.get('protocol_status')!r} (only --selftest/--dry_run "
+            f"available)")
     log("  dry run: no experiments executed, no network calls, no "
         "secrets read")
     return 0
@@ -1168,8 +1171,6 @@ def run_corrected(cfg: dict, run_id: str, work_dir: Path,
         res.pop("diffs", None)
         res["endpoint"] = label
         res["hypothesis"] = "H1"
-        res["p_centered_candidate"] = res.pop(
-            "p_centered_candidate")
         h1_rows.append(res)
         log(f"H1 {label}: diff {res['point_estimate']:.4f} "
             f"[{res['ci_low']:.4f}, {res['ci_high']:.4f}] "
@@ -1181,7 +1182,7 @@ def run_corrected(cfg: dict, run_id: str, work_dir: Path,
          "ci_method", "n_clusters", "n_bootstrap",
          "n_valid_bootstrap", "n_undefined_bootstrap",
          "standard_error", "p_legacy", "p_method",
-         "p_centered_candidate", "status"],
+         "p_corrected", "status"],
         REPO_ROOT / "results" / "n7_h1_corrected.csv")
 
     # H2 fixed-split (corrected): nested bootstrap, paired, for the
@@ -1220,7 +1221,7 @@ def run_corrected(cfg: dict, run_id: str, work_dir: Path,
         ["contrast", "design", "mode", "paired", "point_estimate",
          "U_mrv", "U_simple", "ci_low", "ci_high",
          "confidence_level", "ci_method", "p_legacy", "p_method",
-         "p_centered_candidate", "n_bootstrap", "n_valid_bootstrap",
+         "p_corrected", "n_bootstrap", "n_valid_bootstrap",
          "n_undefined_bootstrap",
          "n_resamples_with_nontrivial_mrv_lambda",
          "n_resamples_reject_all",
@@ -1362,18 +1363,77 @@ def run_corrected(cfg: dict, run_id: str, work_dir: Path,
         log(f"H3a {dataset}: diff {res['point_estimate']:.4f} "
             f"[{res['ci_low']:.4f}, {res['ci_high']:.4f}] NI p "
             f"{ni_p} -> {ni['decision']}")
+
+    # H3a retention leg (SAP decision (a), LOCKED 2026-12-08):
+    # paired retention difference MRV - DeBERTa, proposal-pooled
+    # design (the N7 bridge design), paired calibration + test
+    # resampling via nested_bootstrap_h2. H3a is supported for a
+    # dataset only if the NI leg holds AND the retention CI lower
+    # limit is >= 0 (no invented margin; literal "does not reduce
+    # retention"). Retention is computed from the E3 cache scores
+    # (supported <=> gold SUPPORTS), reusing the E2 machinery.
+    design_ret = certification.DESIGNS["proposal_pooled"]
+    for dataset in ("SciFact", "HealthFC"):
+        sub = e3[(e3["dataset"] == dataset)]
+        items = []
+        for rec in sub.to_dict("records"):
+            items.append({
+                "cluster_id": rec["cluster_id"],
+                "group": rec["group"], "split": rec["split"],
+                "condition": ("S" if rec["gold"] == "SUPPORTS"
+                              else "X"),
+                "q_mrv": rec["score_mrv"],
+                "q_deberta": rec["score_deberta"],
+            })
+        clusters = certification.build_clusters(items,
+                                                ["mrv", "deberta"])
+        cal_r = [c for c in clusters if c["split"] == "CAL"]
+        test_r = [c for c in clusters if c["split"] == "TEST"]
+        res_r = bootstrap.nested_bootstrap_h2(
+            cal_r, test_r, design_ret, n_boot, rng_h3a,
+            policies=("mrv", "deberta"), paired=True)
+        res_r.pop("diffs", None)
+        row = next(r for r in h3a_rows if r["dataset"] == dataset)
+        row["retention_point"] = metrics.round6(
+            res_r["point_estimate"])
+        row["retention_ci_low"] = metrics.round6(res_r["ci_low"])
+        row["retention_ci_high"] = metrics.round6(res_r["ci_high"])
+        row["retention_U_mrv"] = metrics.round6(res_r["U_mrv"])
+        # nested_bootstrap_h2 labels the comparator's retention
+        # "U_simple" regardless of policy; here it is DeBERTa.
+        row["retention_U_deberta"] = metrics.round6(res_r["U_simple"])
+        row["retention_p_corrected"] = res_r["p_corrected"]
+        row["retention_leg"] = (
+            "PASS" if res_r["ci_low"] is not None
+            and res_r["ci_low"] >= 0 else "FAIL")
+        row["h3a_supported"] = (
+            "YES" if row["noninferiority_decision"] == "NON_INFERIOR"
+            and row["retention_leg"] == "PASS" else "NO")
+        log(f"H3a retention {dataset}: diff "
+            f"{res_r['point_estimate']} [{res_r['ci_low']}, "
+            f"{res_r['ci_high']}] leg {row['retention_leg']} "
+            f"supported {row['h3a_supported']}")
     reporting.write_csv_rows(
         h3a_rows,
         ["dataset", "point_estimate", "ci_low", "ci_high", "margin",
          "noninferiority_p", "noninferiority_decision", "n_clusters",
-         "n_bootstrap", "status"],
+         "n_bootstrap", "retention_point", "retention_ci_low",
+         "retention_ci_high", "retention_U_mrv",
+         "retention_U_deberta", "retention_p_corrected",
+         "retention_leg", "h3a_supported", "status"],
         REPO_ROOT / "results" / "n7_h3a_corrected.csv")
 
     # Hypothesis reanalysis table (H2 primary NOT_RUN; Holm family
-    # PENDING_N8 — fixed-split H2 is never substituted).
-    h1_p = h1_rows[0]["p_legacy"]
+    # PENDING_N8 — fixed-split H2 is never substituted). The Holm
+    # computation uses CORRECTED p-values (centered Hall for H1 /
+    # H2 fixed-split; non-inferiority p at the margin for H3a),
+    # never the legacy uncentered values.
+    h1_p_legacy = h1_rows[0]["p_legacy"]
+    h1_p = h1_rows[0]["p_corrected"]
     h3a_p = min((r["noninferiority_p"] for r in h3a_rows
                  if r["noninferiority_p"] is not None), default=None)
+    h3a_supported_all = bool(h3a_rows) and all(
+        r.get("h3a_supported") == "YES" for r in h3a_rows)
     holm = multiplicity.holm_family_status(
         {"H1": h1_p, "H3a": h3a_p})
     hypo_rows = [
@@ -1381,13 +1441,16 @@ def run_corrected(cfg: dict, run_id: str, work_dir: Path,
          "point_estimate": h1_rows[0]["point_estimate"],
          "ci_low": h1_rows[0]["ci_low"],
          "ci_high": h1_rows[0]["ci_high"],
-         "p_raw_legacy": h1_p,
-         "p_method": "legacy uncentered (historical); corrected "
-                     "procedure pending SAP decision",
+         "p_raw_legacy": h1_p_legacy,
+         "p_corrected": h1_p,
+         "p_method": "centered (Hall) bootstrap (locked SAP "
+                     "2026-12-08); p_raw_legacy is historical "
+                     "uncentered",
          "criterion": "gain >= 0.03 and CI excluding zero"},
         {"hypothesis": "H2_PRIMARY", "status": "NOT_RUN",
          "point_estimate": None, "ci_low": None, "ci_high": None,
          "p_raw_legacy": None,
+         "p_corrected": None,
          "p_method": "cross-fitted primary H2 runs in N8",
          "criterion": "gain >= 0.05, CI excluding zero, nontrivial "
                       "certification in every fold"},
@@ -1396,28 +1459,36 @@ def run_corrected(cfg: dict, run_id: str, work_dir: Path,
          "ci_low": h2_rows[0]["ci_low"],
          "ci_high": h2_rows[0]["ci_high"],
          "p_raw_legacy": h2_rows[0]["p_legacy"],
-         "p_method": "corrected paired nested bootstrap",
+         "p_corrected": h2_rows[0]["p_corrected"],
+         "p_method": "corrected paired nested bootstrap; centered "
+                     "(Hall) p-value (locked SAP 2026-12-08)",
          "criterion": "diagnostic only; not the primary endpoint"},
-        {"hypothesis": "H3A", "status": "REANALYSED_OR_PARTIALLY_BLOCKED",
+        {"hypothesis": "H3A",
+         "status": ("REANALYSED" if h3a_supported_all
+                    else "REANALYSED_OR_PARTIALLY_BLOCKED"),
          "point_estimate": h3a_rows[0]["point_estimate"] if h3a_rows
                           else None,
          "ci_low": h3a_rows[0]["ci_low"] if h3a_rows else None,
          "ci_high": h3a_rows[0]["ci_high"] if h3a_rows else None,
-         "p_raw_legacy": h3a_p,
-         "p_method": "non-inferiority at margin -0.02 (bootstrap); "
-                     "retention requirement pending SAP decision",
+         "p_raw_legacy": None,
+         "p_corrected": h3a_p,
+         "p_method": "non-inferiority at margin -0.02 (bootstrap) "
+                     "+ retention leg (CI lower >= 0, locked SAP "
+                     "2026-12-08); supported only if both legs hold",
          "criterion": "Macro-F1 NI margin -0.02 and no reduction in "
                       "retention"},
         {"hypothesis": "HOLM_PRIMARY_FAMILY", "status": holm["status"],
          "point_estimate": None, "ci_low": None, "ci_high": None,
          "p_raw_legacy": None,
+         "p_corrected": None,
          "p_method": holm.get("note", ""),
          "criterion": "H1, H2, H3a (pending N8)"},
     ]
     reporting.write_csv_rows(
         hypo_rows,
         ["hypothesis", "status", "point_estimate", "ci_low",
-         "ci_high", "p_raw_legacy", "p_method", "criterion"],
+         "ci_high", "p_raw_legacy", "p_corrected", "p_method",
+         "criterion"],
         REPO_ROOT / "results" / "n7_hypothesis_reanalysis.csv")
     if not no_telegram:
         send_telegram(reporting.format_telegram_message(
@@ -1591,15 +1662,18 @@ def _write_final_report(cfg, run_id, rc_leg, rc_cor):
 - H1: REANALYSED (paired cluster bootstrap, MRV vs DeBERTa)
 - H2 primary: NOT_RUN (cross-fitted primary H2 runs in N8)
 - H2 fixed-split: REANALYSED (corrected paired nested bootstrap)
-- H3a: REANALYSED_OR_PARTIALLY_BLOCKED (retention requirement pending SAP decision)
+- H3a: REANALYSED if supported on both datasets (non-inferiority
+  AND retention CI lower >= 0), else
+  REANALYSED_OR_PARTIALLY_BLOCKED — see
+  results/n7_h3a_corrected.csv (retention_leg, h3a_supported)
 - Holm primary family: PENDING_N8
 
 ## Limitations
 
 - The H2 primary endpoint is not established by N7 by design.
-- The CI method and the null-based p-value procedure are candidates
-  pending the locked statistical analysis plan; reported intervals
-  use the percentile method and legacy p-values are labelled as such.
+- The CI method (percentile) and the null-based p-value procedure
+  (centered Hall bootstrap) are LOCKED (SAP 2026-12-08); legacy
+  p-values are reported alongside only as historical records.
 - Source-level leakage checks that the caches cannot support are
   recorded as NOT_VERIFIABLE_FROM_CACHE, not passed.
 - N6 cache schemas were pending at preparation time; N6 reproduction
@@ -1709,13 +1783,14 @@ def _write_quality_gates(cfg, run_id, rc_audit, rc_leg, rc_cor):
         reporting.gate_record(
             "QG19", "Corrected statistical procedures documented and "
                     "validated",
-            "PARTIAL", "CI method and p-value procedure are "
-                       "candidates pending SAP lock (open decisions "
-                       "b, c)"),
+            "PASS" if rc_cor == 0 else "FAIL",
+            "percentile CI + centered (Hall) p-value locked "
+            "(SAP 2026-12-08); S6 validated"),
         reporting.gate_record(
             "QG20", "H3a non-inferiority analysis correctly specified",
-            "PARTIAL", "margin -0.02 applied at the null boundary; "
-                       "retention requirement pending SAP decision (a)"),
+            "PASS" if rc_cor == 0 else "FAIL",
+            "margin -0.02 at the null boundary + retention leg "
+            "(CI lower >= 0) implemented; see n7_h3a_corrected.csv"),
         reporting.gate_record(
             "QG21", "Holm function validated and incomplete primary "
                     "family flagged",
