@@ -1,5 +1,38 @@
 # Medrisk-Varify-2 — Changelog
 
+## 2026-12-08 — N00-B V2 Kaggle run: Phases E/A/B/C PASS, Phase D FAIL (fixed, re-run pending)
+
+- Kaggle V2 (41.4s CPU, 0 GPU-h, 22:25 +06): Phase E PASS
+  (no-fallback proof), Phase A PASS (Telegram 200, GitHub read
+  200), Phase B PASS (scratch-branch write + readback MATCH,
+  branch deleted), Phase C PASS (probe release upload + asset
+  verified, release deleted). The hardening itself is verified.
+- Phase D FAILED: `git_push_outputs()` ran `git pull --rebase`
+  BEFORE committing, while CHECKPOINT.md was still unstaged — git
+  refuses rebase on a dirty tree ("cannot pull with rebase: You
+  have unstaged changes"). Neither CHECKPOINT.md nor the
+  verification manifest reached GitHub; GitHub state unchanged;
+  probe branch/release cleaned up.
+- Fix (this change): `git_push_outputs()` now stages + commits
+  FIRST, then `git pull --rebase`, then pushes; a failed rebase is
+  aborted (`git rebase --abort`) and returns False. Verified
+  locally (py_compile, --smoke, --dry_run Phase E PASS) and by a
+  local git simulation reproducing the exact V2 error with the old
+  order and succeeding with the new order.
+- `docs/QUALITY_GATES.md`: 15-gate list (G01–G15; G12 data
+  protection, G13 software tests, G14 environment manifest, G15
+  zero-GPU accounting). `scripts/00_smoke_test.py` now writes a
+  timestamped immutable `manifests/n00b_verification_<ts>.json`
+  (phase results, environment, source commit, secret-presence
+  booleans only) and pushes it after Phase D.
+- `MASTER_PLAYBOOK.md`, `EXPERIMENT_REGISTRY.md`: phase-2 topic
+  PROPOSED (not locked) — continue MedRisk-Verify, working title
+  "Robust Counterfactual Evidence Verification and Leakage-Aware
+  Cluster-Level Risk Certification for Medical Large Language
+  Models: Statistical Revalidation and Generalization Analysis";
+  independence distinction recorded (reuse of Phase 1 test data is
+  revalidation, not independent confirmation).
+
 ## 2026-12-08 — N00-B (in progress): environment security hardening
 
 - `utils/automation.py`: removed the cross-project credential
