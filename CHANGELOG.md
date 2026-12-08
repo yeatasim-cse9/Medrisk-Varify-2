@@ -54,6 +54,38 @@
   Phase D on the askpass permission cause, V4 pending), so N7
   execution remains blocked.
 
+## 2026-12-08 — N7 V1 Kaggle run: NOT a clean pass (Kaggle "Successful" label misleading)
+
+- V1 (51.1s CPU, 0 GPU-h, run n7-20261208-171623-edd69b): dry run
+  PASS (config VALID, modes AVAILABLE, LOCKED); selftest 69 passed
+  / 2 FAILED; audit 2 PASS / 3 FAIL / 2 BLOCKED.
+- Selftest failures R1/R2: tests hard-coded the Phase 1 reference
+  path ~/workspace/medrisk-verify, which never exists on Kaggle
+  (the audit clones Phase 1 to <work>/mrv_phase1_reference AFTER
+  selftest runs). Not a code defect. Fix: tests resolve the clone
+  via N7_PHASE1_REF_DIR, else the audit clone path, else the local
+  checkout — and SKIP (not fail) when the pinned source is absent
+  (the audit's source manifest verifies the pinned commit).
+  Kaggle V2 cell clones Phase 1 before selftest and exports the
+  variable so R1/R2 actually run.
+- Audit FAILs (all validator false positives, verified against
+  the real downloaded caches): gold_brier_y null on 296 rows =
+  exactly X2 (134) + DUP_NEG (81) + DUP_POS (81) — undefined for
+  diagnostic rows by design; q_joint null except the 200 DEV
+  canonical rows — computed only for DEV; hc_window_scores
+  "duplicate item_id" — item_id is not unique (many windows per
+  item) and 2,529 exact-duplicate rows for DUP items carry
+  identical scores (documented Phase 1 quirk). Fix in
+  utils/cache_validation.py: nullable_columns with a scope-aware
+  nonnull_scope (nulls outside scope counted, never failed;
+  nulls inside scope still fail), composite key
+  (item_id, source_id, window_idx) for windows with an
+  exact-duplicate note; differing scores under one key still
+  FAIL. Schema-validation CSV gains a notes column. New tests
+  R7/R8/R9/R9b/R10. Local re-validation: all 3 caches PASS.
+- Suite now 76 passed, 0 failed; S1–S6 PASS. N6 caches remain
+  BLOCKED_SCHEMA_PENDING (expected, needs N6 schemas).
+
 ## 2026-12-08 — N7 protocol LOCKED (user approval 23:05 +06)
 
 - `configs/n7_config.json`: protocol_status DRAFT_PENDING_APPROVAL
