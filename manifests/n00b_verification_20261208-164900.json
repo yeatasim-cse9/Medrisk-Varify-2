@@ -1,0 +1,28 @@
+{
+  "run": "N00-B",
+  "repo": "yeatasim-cse9/Medrisk-Varify-2",
+  "created_utc": "2026-12-08T16:49:00.304363+00:00",
+  "phases": {
+    "E": true,
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true
+  },
+  "overall": "PASS",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "requests": "2.34.2",
+    "source_commit": "1c383fa24b3fafe7ca1363d73a2e00645af16c9a"
+  },
+  "secrets_present": {
+    "GITHUB_TOKEN_V2": true,
+    "GITHUB_REPO_V2": true,
+    "TG_BOT_TOKEN_V2": true,
+    "TG_CHAT_ID_V2": true
+  },
+  "gpu_hours": 0.0,
+  "gpu_note": "CPU notebook (Accelerator: None); no GPU used by this script",
+  "gates": "G01-G15 (see docs/QUALITY_GATES.md)"
+}
