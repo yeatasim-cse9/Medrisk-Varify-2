@@ -1,0 +1,7 @@
+check_id,status,detail
+S1,PASS,"point=0.0, max|diff|=0.0"
+S2,PASS,hinge=0.4000000000000001
+S3,PASS,"hinge fwd=0.05000000000000002, bwd=0.05000000000000002"
+S4,PASS,"U(0.69)=0.0, U(0.70)=0.0, U(0.71)=1.0"
+S5,PASS,"cases=[True, True, True, True, True]"
+S6,PASS,median null p=0.470
