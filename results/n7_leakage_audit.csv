@@ -1,0 +1,4 @@
+check_id,description,status,detail
+cluster_id_overlap_splits,cluster IDs shared across splits,PASS,checked via split manifests + profile cache
+source_id_overlap,source IDs / PMIDs / document hashes across splits,NOT_VERIFIABLE_FROM_CACHE,item-profile cache carries no source-level provenance; cannot be reconstructed from caches
+semantic_duplication,semantic duplication / pretraining contamination,NOT_VERIFIABLE_FROM_CACHE,zero cluster-ID intersection does not prove absence of semantic duplication

@@ -1,0 +1,146 @@
+{
+  "stage": "N7",
+  "work_package": "N7.01",
+  "source_repository": "yeatasim-cse9/medrisk-verify",
+  "source_commit": "2e4e8ecd32d33333fb8a0577b509a2ab4e760519",
+  "source_commit_short": "2e4e8ecd32d3",
+  "seed": 20261207,
+  "acquired_at_utc": "2026-12-08T19:07:18Z",
+  "files": [
+    {
+      "path": "CHECKPOINT.md",
+      "size_bytes": 5757,
+      "sha256": "94d3391845edb3df8c7c94ed2aa694f2299863890510ee5267a0da4c44f61d93",
+      "status": "verified"
+    },
+    {
+      "path": "proposal/MedRisk_Verify_Final_Proposal.tex",
+      "size_bytes": 63851,
+      "sha256": "407d48f5ffb1e9d5b482c8eb8f97a6fb3e44358a00bd87f18e58e7f4db441322",
+      "status": "verified"
+    },
+    {
+      "path": "proposal/CHANGELOG.md",
+      "size_bytes": 10552,
+      "sha256": "ad1100a7e707ccec1d81eb3662441f1d1f092ff1703ee5386e0b363b656433ed",
+      "status": "verified"
+    },
+    {
+      "path": "manifests/n0_manifest.json",
+      "size_bytes": 51694,
+      "sha256": "f0697e6187b5ecc0e148d8f4da8f472bb1f1618ed2eb16a55669a32a3102e7a6",
+      "status": "verified"
+    },
+    {
+      "path": "manifests/n1_pilot.json",
+      "size_bytes": 47222,
+      "sha256": "17140ece4d169d4a027e0c12dc89adef1ef769903d1f2521b4625f2da544c874",
+      "status": "verified"
+    },
+    {
+      "path": "manifests/n2_dev_frozen_config.json",
+      "size_bytes": 4085,
+      "sha256": "cb012c5cdb84d2b3ee693f2e766f0b81b5040fb182253f05353d4029952671e5",
+      "status": "verified"
+    },
+    {
+      "path": "manifests/n2_summary.json",
+      "size_bytes": 75348,
+      "sha256": "7008c60151fa6139657c4a63b9370587cf27614207e8b4497a138a6ac48d45d1",
+      "status": "verified"
+    },
+    {
+      "path": "manifests/n2a_dev_scorer_ablation.json",
+      "size_bytes": 95279,
+      "sha256": "b99d383f951c9b450119a87c8c3ee9519ccd04b932d804687519cfc5687ccfcf",
+      "status": "verified"
+    },
+    {
+      "path": "manifests/split_ids_dev.json",
+      "size_bytes": 1057,
+      "sha256": "54b86cb6aad8afc2989fc7fb601798f2c50bdf8985bb3d8204ada1a841a33610",
+      "status": "verified"
+    },
+    {
+      "path": "manifests/split_ids_cal.json",
+      "size_bytes": 1981,
+      "sha256": "7095c7c356e201b392d278ad0fb85435d4ed383afe75a695e1d49efb80d59528",
+      "status": "verified"
+    },
+    {
+      "path": "manifests/split_ids_test.json",
+      "size_bytes": 1275,
+      "sha256": "dfbba8188a5937c18ed772d8677c0753bd8f460d86ed5cb781d369299861e2e4",
+      "status": "verified"
+    },
+    {
+      "path": "manifests/n6_retrieval_manifest.json",
+      "size_bytes": 100722,
+      "sha256": "452a1c47c1882c63e731b311120b4d4fb138fe8dfeba6ab96d7a3b7b10bddbe1",
+      "status": "verified"
+    },
+    {
+      "path": "results/e1_summary.csv",
+      "size_bytes": 3594,
+      "sha256": "a0c41119c09eeebc35f08dc729b8610347b77eab348eb01224d20f44cb31d11f",
+      "status": "verified"
+    },
+    {
+      "path": "results/e2_e5_final.csv",
+      "size_bytes": 22446,
+      "sha256": "9f7a5ac3b63208ac0ceacabadd478a77323f097994b21ef01e0a057560c810e6",
+      "status": "verified"
+    },
+    {
+      "path": "results/e3_summary.csv",
+      "size_bytes": 3043,
+      "sha256": "18282a04759b8c4e4cf965ea816c658e566499bf5f38b3128d154cf8a5bd4a4b",
+      "status": "verified"
+    },
+    {
+      "path": "results/e4_medhallu.csv",
+      "size_bytes": 588,
+      "sha256": "086402dc8f470e562b660f0dfd5fcd7d6b84a5fa00fe876f9ff213a335447d5e",
+      "status": "verified"
+    },
+    {
+      "path": "results/e4_tie_diagnostic.csv",
+      "size_bytes": 1239,
+      "sha256": "576132398c93ab0742b4da8b4cfd37096e8def7e18cb522bde72c4ccebd910a0",
+      "status": "verified"
+    },
+    {
+      "path": "results/n3_summary.json",
+      "size_bytes": 12588,
+      "sha256": "03a0c8205096eecf600e3af3beb504f9591c63659c51250f9730e63263f3f8d1",
+      "status": "verified"
+    },
+    {
+      "path": "results/n4_summary.json",
+      "size_bytes": 5572,
+      "sha256": "788efcde73e563e0cd3adbe17e48cf882196a69cc89201ab2434134a4eeb7d24",
+      "status": "verified"
+    },
+    {
+      "path": "results/n5_summary.json",
+      "size_bytes": 87490,
+      "sha256": "c19bd62c70e940c66ce092141db7056a8c237816ecb55c6279e0fea1f5353c7d",
+      "status": "verified"
+    },
+    {
+      "path": "results/n6_summary.json",
+      "size_bytes": 15714,
+      "sha256": "bb801d7590eaa7a1cb61aa918e738102c1fac71c200f79129745fcfebd0906a9",
+      "status": "verified"
+    },
+    {
+      "path": "results/n6_stress.csv",
+      "size_bytes": 2927,
+      "sha256": "ca756ec917417299374f9b6101eb945a2cdd603f7747de76a76962b1d8edb2e1",
+      "status": "verified"
+    }
+  ],
+  "n_files": 22,
+  "n_verified": 22,
+  "n_missing": 0
+}

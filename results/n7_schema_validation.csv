@@ -1,0 +1,8 @@
+file,status,n_rows,missing_columns,duplicate_id_count,issues,notes
+hc_item_profiles.parquet,PASS,1106,,0,,
+hc_window_scores.parquet,PASS,28626,,0,,"2529 exact-duplicate rows under composite key ['item_id', 'source_id', 'window_idx'] (DUP items, identical scores; documented Phase 1 quirk)"
+e1_mei_scores.parquet,PASS,1106,,0,,
+e3_native_scores.parquet,PASS,1859,,0,,
+e4_medhallu_scores.parquet,PASS,2000,,0,,
+m1_7b_scores.parquet,BLOCKED_SCHEMA_PENDING,250,,0,schema not yet established from N6 implementation; validation cannot pass until required columns are registered (N7.03),
+n6_scores.parquet,BLOCKED_SCHEMA_PENDING,400,,0,schema not yet established from N6 implementation; validation cannot pass until required columns are registered (N7.03),

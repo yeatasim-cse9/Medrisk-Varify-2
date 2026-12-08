@@ -1,0 +1,14 @@
+check_id,description,status,detail
+split_dev_manifest_questions,split_ids_dev.json question count == expected clusters,PASS,found 20 questions
+split_cal_manifest_questions,split_ids_cal.json question count == expected clusters,PASS,found 36 questions
+split_test_manifest_questions,split_ids_test.json question count == expected clusters,PASS,found 25 questions
+overlap_cal_dev,no cluster in both cal and dev,PASS,intersection size 0
+overlap_cal_test,no cluster in both cal and test,PASS,intersection size 0
+overlap_dev_test,no cluster in both dev and test,PASS,intersection size 0
+n_clusters_dev,dev cluster count == 20,PASS,found 20
+n_clusters_cal,cal cluster count == 36,PASS,found 36
+n_clusters_test,test cluster count == 25,PASS,found 25
+canonical_10_per_cluster,every cluster has exactly 10 canonical items,PASS,0 clusters deviate
+composition_all,"1 S, 1 C, 2 X, 1 I0 per (cluster, answer)",PASS,0 groups deviate
+two_supported_per_cluster,exactly two supported canonical items per cluster,PASS,0 clusters deviate
+one_split_per_cluster,no question-cluster crosses DEV/CAL/TEST,PASS,0 clusters span splits

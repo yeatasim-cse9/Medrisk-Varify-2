@@ -1,0 +1,22 @@
+{
+  "stage": "N7",
+  "run_id": "n7-20261208-190717-f6b933",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "pyarrow": "23.0.1",
+    "scipy": "1.16.3",
+    "sklearn": "1.6.1",
+    "matplotlib": "3.10.0",
+    "requests": "2.34.2",
+    "pytest": "8.4.2"
+  },
+  "config_fingerprint": "cbba16776048451383c02e9405e30be1fd3a6abe455e7c62012fe46b30e8e06b",
+  "source_repository": "yeatasim-cse9/medrisk-verify",
+  "source_commit": "2e4e8ecd32d33333fb8a0577b509a2ab4e760519",
+  "destination_repository": "yeatasim-cse9/Medrisk-Varify-2",
+  "started_at_utc": "2026-12-08T19:07:24Z",
+  "gpu_hours": 0.0
+}

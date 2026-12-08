@@ -1,0 +1,8 @@
+file,tag,size_bytes,expected_size_bytes,size_match,sha256,n_rows,n_columns,status
+hc_item_profiles.parquet,n2-profile-cache,53995,53995,True,e61efb9ecbdd9e371fb58cece8c35417f3880dc16e19e5347fe3f0e7451e532f,1106,21,PASS
+hc_window_scores.parquet,n2-profile-cache,186133,186133,True,92ff26cba12e731116f2ef2c612cc0a07a4ce5a93ba1c062ab493e1aeac6b6aa,28626,11,PASS
+e1_mei_scores.parquet,n3-baselines-cache,43891,43891,True,4f1b096a4ec1ebe763246acdb1dfd2243472b09147f00a616e499c606a857494,1106,17,PASS
+e3_native_scores.parquet,n3-baselines-cache,228050,228050,True,2eb70fe785dde9c0e1b2f7b3fdcb4bbd1941f8afc4575403f4678ca2f7cae4dd,1859,16,PASS
+e4_medhallu_scores.parquet,n4-medhallu-cache,201638,201638,True,39d1e6891628bb76a50f484e698c7f4936cddfd3beb8cbe0eef6d91a78220b6b,2000,14,PASS
+m1_7b_scores.parquet,n6-stress-cache,14629,14629,True,59e871b6129722a6d9e10fe6a154ecbd47ff5672cec5b7b51b0d8104861ebe81,250,15,BLOCKED_SCHEMA_PENDING
+n6_scores.parquet,n6-stress-cache,34725,34725,True,860792b37297e5c227f58e097338ee19862084c56532f385e6927ddc2f7ca450,400,15,BLOCKED_SCHEMA_PENDING
