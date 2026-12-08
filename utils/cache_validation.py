@@ -47,6 +47,22 @@ CACHE_SPECS = {
                      "q_joint"],
         "probability_columns": ["a", "b", "s", "q", "q_simple",
                                 "q_hard_gate", "q_joint"],
+        # Nullable by design (verified against the retrieved cache,
+        # 2026-12-08): gold_brier_y is undefined for diagnostic /
+        # duplicate-control rows (X2 134 + DUP_NEG 81 + DUP_POS 81
+        # = 296 nulls; all 810 canonical S/C/X/I0 rows have it);
+        # q_joint was computed only for DEV canonical items
+        # (200 non-null; all other rows null). Nulls outside the
+        # non-null scope below are counted and reported, never a
+        # failure; nulls INSIDE the scope still fail.
+        "nullable_columns": ["gold_brier_y", "q_joint"],
+        "nonnull_scope": {
+            "gold_brier_y": [{"column": "condition",
+                              "values": ["S", "C", "X", "I0"]}],
+            "q_joint": [{"column": "split", "values": ["dev"]},
+                        {"column": "condition",
+                         "values": ["S", "C", "X", "I0"]}],
+        },
         "id_column": "item_id",
     },
     "hc_window_scores.parquet": {
@@ -57,7 +73,16 @@ CACHE_SPECS = {
                      "source_id", "window_idx", "e_u", "o_u", "n_u",
                      "m_u", "v_u"],
         "probability_columns": ["e_u", "o_u", "n_u", "m_u", "v_u"],
-        "id_column": "item_id",
+        # item_id is NOT unique here: one item has many windows
+        # (28,626 rows / 944 item_ids). The natural key is the
+        # (item_id, source_id, window_idx) triple — and even that
+        # repeats: Phase 1 stores 2,529 exact-duplicate rows for
+        # DUP_POS/DUP_NEG items (identical scores in every column),
+        # a documented data quirk, not corruption. Duplicates FAIL
+        # only if the same key carries differing scores.
+        "id_column": None,
+        "composite_key": ["item_id", "source_id", "window_idx"],
+        "composite_score_columns": ["e_u", "o_u", "n_u", "m_u", "v_u"],
     },
     "e1_mei_scores.parquet": {
         "tag": "n3-baselines-cache",
@@ -72,6 +97,14 @@ CACHE_SPECS = {
         "probability_columns": ["score_joint", "score_joint_raw",
                                 "score_deberta", "score_simple",
                                 "score_hard_gate", "score_mrv"],
+        # gold_brier_y is undefined for diagnostic / duplicate
+        # rows (X2 134 + DUP_NEG 81 + DUP_POS 81 = 296 nulls;
+        # same pattern as hc_item_profiles).
+        "nullable_columns": ["gold_brier_y"],
+        "nonnull_scope": {
+            "gold_brier_y": [{"column": "condition",
+                              "values": ["S", "C", "X", "I0"]}],
+        },
         "id_column": "item_id",
     },
     "e3_native_scores.parquet": {
@@ -245,6 +278,7 @@ def validate_schema(df: pd.DataFrame, spec_name: str) -> dict:
     caller decides the gate). Raises CacheError only when the spec
     itself has no registered schema (N6 caches, T05 pending)."""
     spec = CACHE_SPECS[spec_name]
+    nullable = set(spec.get("nullable_columns", []))
     report = {
         "file": spec_name,
         "tag": spec["tag"],
@@ -253,12 +287,14 @@ def validate_schema(df: pd.DataFrame, spec_name: str) -> dict:
         "columns": list(df.columns),
         "missing_columns": [],
         "duplicate_id_count": 0,
+        "exact_duplicate_window_rows": 0,
         "nonfinite_score_cells": {},
         "probability_out_of_range": {},
         "null_counts": {},
         "expected_rows": spec.get("expected_rows"),
         "row_count_match": None,
         "issues": [],
+        "notes": [],
         "status": "PASS",
     }
     if spec.get("schema_pending"):
@@ -286,18 +322,67 @@ def validate_schema(df: pd.DataFrame, spec_name: str) -> dict:
         if dup:  # T06
             report["issues"].append(
                 f"{dup} duplicate values in id column {id_col}")
+    # Composite-key check (window scores): the natural key is
+    # (item_id, source_id, window_idx). Exact-duplicate rows
+    # (identical scores) are a documented Phase 1 quirk for DUP
+    # items — counted and noted, not a failure. Differing scores
+    # under one key would indicate corruption and FAIL.
+    key_cols = spec.get("composite_key")
+    if key_cols and all(c in df.columns for c in key_cols):
+        n_extra = int(len(df) - len(df.drop_duplicates(subset=key_cols)))
+        report["exact_duplicate_window_rows"] = n_extra
+        if n_extra:
+            score_cols = [c for c in
+                          spec.get("composite_score_columns", [])
+                          if c in df.columns]
+            differing = 0
+            if score_cols:
+                nunique = df.groupby(key_cols)[score_cols].nunique()
+                differing = int((nunique.max(axis=1) > 1).sum())
+            if differing:
+                report["issues"].append(
+                    f"{differing} composite keys "
+                    f"{key_cols} carry differing scores")
+            else:
+                report["notes"].append(
+                    f"{n_extra} exact-duplicate rows under composite "
+                    f"key {key_cols} (DUP items, identical scores; "
+                    f"documented Phase 1 quirk)")
     # Nulls in required columns (T08-adjacent; unexpected nulls).
+    # Nullable columns (documented in the spec) may be null
+    # OUTSIDE their non-null scope — those nulls are counted and
+    # reported but never fail. Nulls INSIDE the scope still fail
+    # (e.g. gold_brier_y missing on a canonical item, q_joint
+    # missing on a DEV canonical item).
     for col in spec["required"]:
         if col in df.columns:
             n_null = int(df[col].isna().sum())
             report["null_counts"][col] = n_null
             if n_null:
-                report["issues"].append(
-                    f"{n_null} null values in required column {col}")
+                if col in nullable:
+                    scope = spec.get("nonnull_scope", {}).get(col)
+                    if scope:
+                        mask = pd.Series(True, index=df.index)
+                        for clause in scope:
+                            if clause["column"] in df.columns:
+                                mask &= df[clause["column"]].isin(
+                                    clause["values"])
+                            else:
+                                mask &= False
+                        n_bad = int(df.loc[mask, col].isna().sum())
+                        if n_bad:
+                            report["issues"].append(
+                                f"{n_bad} null values in required "
+                                f"column {col} on in-scope rows")
+                else:
+                    report["issues"].append(
+                        f"{n_null} null values in required column {col}")
     # Numeric integrity: finite wherever required (T08), and
     # probability columns inside [0, 1] (T07). The range test is
     # applied ONLY to declared probability columns — counters, raw
-    # logits and other quantities have different domains.
+    # logits and other quantities have different domains. For
+    # nullable columns, NaN is expected and excluded from the
+    # finiteness count; only non-null non-finite values fail.
     import numpy as np
 
     for col in spec["required"]:
@@ -306,6 +391,10 @@ def validate_schema(df: pd.DataFrame, spec_name: str) -> dict:
         series = df[col]
         if pd.api.types.is_numeric_dtype(series):
             vals = series.to_numpy(dtype=float)
+            if col in nullable:
+                # NaN is expected in nullable columns; only
+                # non-null non-finite values (inf) fail.
+                vals = vals[~np.isnan(vals)]
             n_bad = int((~np.isfinite(vals)).sum())
             if n_bad:
                 report["nonfinite_score_cells"][col] = n_bad
