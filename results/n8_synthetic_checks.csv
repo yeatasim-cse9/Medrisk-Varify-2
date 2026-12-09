@@ -1,0 +1,8 @@
+check_id,status,detail
+SYN-IDENTICAL-POLICIES,PASS,"point=0.0, valid=50/50, unique_diffs=1"
+SYN-KNOWN-TOY,PASS,"n=4 calibration -> reject-all thresholds as expected; pooled U mrv=0.0, simple=0.0"
+SYN-TIED-SCORES,PASS,all-tied scores -> U=0.0 under strict > at lam=1.0
+SYN-UNEQUAL-WEIGHTING,PASS,"weighted pooled U=0.0, unweighted fold-mean U=0.0 (equal here because thresholds reject-all; weighting identity checked in tests)"
+SYN-HIGH-NONS-MAXIMA,PASS,"high non-S maxima -> reject-all thresholds, U=0"
+SYN-CALIBRATION-BOUND,PASS,"uniform-Z failure rate 1/200 = 0.0050 (bound 0.0167, MC SE 0.0050)"
+SYN-BOOTSTRAP-COVERAGE,PASS,"null coverage 50/50 = 1.00 (nominal 0.95, MC SE 0.00); descriptive only"
