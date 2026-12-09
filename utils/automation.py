@@ -210,6 +210,7 @@ _STEP_ROWS = {
     "Plan": "",
     "N0": "TBD",
     "N7": "07_reproducibility_and_stats.py",
+    "N8": "08_crossfit_certification.py",
 }
 
 _CHECKPOINT_TEMPLATE = """# Medrisk-Varify-2 — Live Execution Checkpoint
@@ -292,6 +293,9 @@ def update_checkpoint(step_id: str, status: str, gpu_hrs: float,
             "N7": ("N7 DONE — READY FOR N8 REVIEW",
                    "Review N7 evidence (final report + ledgers + "
                    "gates) before N8 cross-fitted primary H2"),
+            "N8": ("N8 DONE — READY FOR MANUSCRIPT",
+                   "Draft the final Results & Discussion in LaTeX "
+                   "from the verified N8 numbers"),
         }
         if str(status).upper() == "DONE" and step_id in _NEXT_STAGE:
             stage, nxt = _NEXT_STAGE[step_id]
@@ -444,7 +448,12 @@ def test_update_checkpoint() -> bool:
 # ---------------------------------------------------------------------------
 
 _ALLOWED_PREFIXES = ("manifests/", "results/", "figures/", "scripts/",
-                     "utils/", "docs/", "tests/")
+                     "utils/", "docs/", "tests/", "tables/")
+# NOTE (N8 prep, 2026-12-09): "tables/" was added because protocol
+# §11 lists tables/n8_results.tex as a public N8 output. The
+# refusal rules above (data/raw/ never pushed, 50 MB cap) are
+# unchanged; only aggregate LaTeX tables may be pushed from
+# tables/. Regression test: tests/test_n8_integration.py.
 _ALLOWED_FILES = ("CHECKPOINT.md", "README.md",
                    "MASTER_PLAYBOOK.md",
                    "DATA_LICENSING.md", "REPRODUCIBILITY.md",
