@@ -22,6 +22,7 @@
 | N7 | `07_reproducibility_and_stats.py` | [x] DONE | 0.000 | manifests/n7_summary.json | V6 45m22s CPU, 0 GPU-h; selftest 80/80; legacy 40 match / 2 mismatch (joint objectives, documented finding); H1 NOT established; H3a partial; H2 primary NOT_RUN → N8 |
 | N8 | `08_crossfit_certification.py` | [x] DONE | 0.000 | manifests/n8/n8-20261209-091500-v1/n8_summary.json | V7 30m49s CPU, 0 GPU-h; selftest 138 passed / 25 skipped; A81 U_mrv=U_simple=0.037, B61 0.033, paired diff 0.0; H3a SciFact joint p 0.2977 NO, HealthFC 0.0105 YES; Holm PENDING_N8; gates 8 PASS / 0 FAIL / 26 NOT_RUN; 6/6 figures; N8 row added post-run (update_checkpoint found no N8 row — same class as N7 V6) |
 | N9 | `09_root_cause_and_refinement.py` | [x] DONE | 0.000 | results/n9/n9-20261209-123000-v1/ | 28/29 gates PASS; decision proposed DESIGN_REFINEMENT |
+| N11 | `11_mathematical_design_refinement.py` | [ ] PENDING | 0.000 | configs/n11_config.json | N11 mathematical design refinement + prospective calibration, DRAFT — prep only, not locked; synthetic/theoretical only, 0 GPU-h |
 
 ## Verified Run Log
 - 2026-12-08 15:51 UTC: [Day 1] Smoke test PASSED on Kaggle CPU (34.8s, 0 GPU-h): Telegram 200, GitHub repo read 200; user confirmed the Telegram message arrived.
