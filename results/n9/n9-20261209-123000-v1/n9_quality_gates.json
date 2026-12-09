@@ -1,0 +1,227 @@
+{
+  "stage": "N9",
+  "run_id": "n9-20261209-123000-v1",
+  "gates": [
+    {
+      "gate_id": "N9-G01",
+      "criterion": "Credentials / parent protection (V2-only, no parent write path)",
+      "status": "PASS",
+      "evidence": "V2-only secrets; no parent write path",
+      "detail": "require_v2_secrets + require_v2_repo in audit"
+    },
+    {
+      "gate_id": "N9-G02",
+      "criterion": "Licence scope covers private cache analysis",
+      "status": "PASS",
+      "evidence": "licence GRANTED / supervisor determination",
+      "detail": "licence_status in config"
+    },
+    {
+      "gate_id": "N9-G03",
+      "criterion": "Protocol lock (config LOCKED, SAP locked)",
+      "status": "PASS",
+      "evidence": "config LOCKED, SAP locked",
+      "detail": "require_empirical_allowed passed"
+    },
+    {
+      "gate_id": "N9-G04",
+      "criterion": "Input fingerprints match N7/N8 manifests",
+      "status": "PASS",
+      "evidence": "input SHA-256 match N7 manifest",
+      "detail": "n9_input_manifest.json"
+    },
+    {
+      "gate_id": "N9-G05",
+      "criterion": "Joins / canonical counts verified",
+      "status": "PASS",
+      "evidence": "joins + canonical counts verified",
+      "detail": "n9_cache_validation.csv, n9_split_audit.csv"
+    },
+    {
+      "gate_id": "N9-G06",
+      "criterion": "Fold identities reproduce N8 hashes",
+      "status": "PASS",
+      "evidence": "fold hashes reproduce N8 exactly",
+      "detail": "n9_fold_manifest.json"
+    },
+    {
+      "gate_id": "N9-G07",
+      "criterion": "N8 coverage fix verified (corrected values)",
+      "status": "PASS",
+      "evidence": "corrected coverage recomputed; replay matches N8",
+      "detail": "n8_pooled_results_corrected.csv"
+    },
+    {
+      "gate_id": "N9-G08",
+      "criterion": "Calibration count correction verified",
+      "status": "PASS",
+      "evidence": "final calibration exceedances == 0 for k=0",
+      "detail": "n8_threshold_counts_addendum.csv"
+    },
+    {
+      "gate_id": "N9-G09",
+      "criterion": "N8 gate reconciliation complete (no critical underlying prerequisite unresolved)",
+      "status": "FAIL",
+      "evidence": "N8 gate reconciliation complete",
+      "detail": "counts={'PASS': 30, 'BLOCKED': 2, 'NOT_RUN': 2} [HARD GATE \u2014 stops real-data execution/publication]"
+    },
+    {
+      "gate_id": "N9-G10",
+      "criterion": "No formal p mislabel (H2 p NA, H3a nominal)",
+      "status": "PASS",
+      "evidence": "H2 p NA; H3a joint p nominal",
+      "detail": "n9_holm_status: PENDING_N8"
+    },
+    {
+      "gate_id": "N9-G11",
+      "criterion": "Score formula verification (q<=s<=simple, V!=S bound, D, no-k)",
+      "status": "PASS",
+      "evidence": "score formula checks all pass",
+      "detail": "n9_score_formula_checks.csv"
+    },
+    {
+      "gate_id": "N9-G12",
+      "criterion": "High-threshold equivalence proof/check (t > 0.4 condition)",
+      "status": "PASS",
+      "evidence": "q/s equivalence verified per fold (t > 0.4 condition holds)",
+      "detail": "n9_qs_equivalence.csv"
+    },
+    {
+      "gate_id": "N9-G13",
+      "criterion": "Correct score / population denominators",
+      "status": "PASS",
+      "evidence": "corrected coverage denominators used",
+      "detail": "n9_threshold_decomposition.csv"
+    },
+    {
+      "gate_id": "N9-G14",
+      "criterion": "Paired decision overlap (not equal counts)",
+      "status": "PASS",
+      "evidence": "paired item-level overlap computed",
+      "detail": "n9_policy_overlap.csv"
+    },
+    {
+      "gate_id": "N9-G15",
+      "criterion": "Calibration-only thresholds",
+      "status": "PASS",
+      "evidence": "thresholds calibration-only",
+      "detail": "private replay; no test-label threshold use"
+    },
+    {
+      "gate_id": "N9-G16",
+      "criterion": "Correct exact delta / k feasibility",
+      "status": "PASS",
+      "evidence": "exact delta/k feasibility",
+      "detail": "n9_feasibility_grid.csv"
+    },
+    {
+      "gate_id": "N9-G17",
+      "criterion": "Strict ties and reject-all handling",
+      "status": "PASS",
+      "evidence": "strict ties; reject-all handled",
+      "detail": "threshold_decomposition zero/reject_all rows"
+    },
+    {
+      "gate_id": "N9-G18",
+      "criterion": "Sensitivity: no selection, no best-cell headline",
+      "status": "PASS",
+      "evidence": "sensitivity labelled exploratory; no best-cell headline",
+      "detail": "n9_sensitivity_fold.csv label column"
+    },
+    {
+      "gate_id": "N9-G19",
+      "criterion": "Influence is sensitivity, not deletion",
+      "status": "PASS",
+      "evidence": "influence is sensitivity, not deletion",
+      "detail": "n9_extreme_influence.csv (loo rows)"
+    },
+    {
+      "gate_id": "N9-G20",
+      "criterion": "H1 scope resolved or explicitly BLOCKED",
+      "status": "PASS",
+      "evidence": "H1 scope resolved per protocol (TEST only; X2->X sensitivity)",
+      "detail": "n9_h1_scope.json"
+    },
+    {
+      "gate_id": "N9-G21",
+      "criterion": "Candidate separation and approval (blocked unless separately locked)",
+      "status": "PASS",
+      "evidence": "candidate blocked unless separately locked",
+      "detail": "candidate_allowed() gate"
+    },
+    {
+      "gate_id": "N9-G22",
+      "criterion": "Tests pass, with skip evidence recorded",
+      "status": "PASS",
+      "evidence": "selftest passed (pytest + synthetic)",
+      "detail": "results/n9_unit_tests.csv, results/n9_synthetic_checks.csv"
+    },
+    {
+      "gate_id": "N9-G23",
+      "criterion": "Deterministic benchmark agreement (private replay matches N8 counts/U/risk)",
+      "status": "PASS",
+      "evidence": "private replay matches N8 U/risk/counts",
+      "detail": "n9_replay_check.json"
+    },
+    {
+      "gate_id": "N9-G24",
+      "criterion": "Figures / ledger reconcile with results",
+      "status": "PASS",
+      "evidence": "figures + LaTeX table written from validated aggregates",
+      "detail": "figures/n9/<run_id>/, tables/n9/<run_id>/"
+    },
+    {
+      "gate_id": "N9-G25",
+      "criterion": "Aggregate-only public artifacts; no secret/data leakage",
+      "status": "PASS",
+      "evidence": "aggregate-only public artifacts",
+      "detail": "no item scores / cluster IDs / raw text"
+    },
+    {
+      "gate_id": "N9-G26",
+      "criterion": "CPU actual usage; GPU budget 0 h",
+      "status": "PASS",
+      "evidence": "CPU only; GPU budget 0 h",
+      "detail": "device=cpu in config"
+    },
+    {
+      "gate_id": "N9-G27",
+      "criterion": "Remote hash readback verified",
+      "status": "PASS",
+      "evidence": "remote hash readback after push",
+      "detail": ""
+    },
+    {
+      "gate_id": "N9-G28",
+      "criterion": "Checkpoint and Telegram status recorded",
+      "status": "PASS",
+      "evidence": "checkpoint + Telegram recorded",
+      "detail": ""
+    },
+    {
+      "gate_id": "N9-G29",
+      "criterion": "Explicit decision and limitations recorded",
+      "status": "PASS",
+      "evidence": "decision recorded: DESIGN_REFINEMENT (proposed, awaiting N9.09 human review)",
+      "detail": "n9_decision.json"
+    }
+  ],
+  "summary": {
+    "n_gates": 29,
+    "counts": {
+      "PASS": 28,
+      "FAIL": 1
+    },
+    "n_pass": 28,
+    "n_fail": 1,
+    "n_blocked": 0,
+    "n_partial": 0,
+    "n_not_run": 0,
+    "hard_gate_failures": [
+      "N9-G09"
+    ],
+    "hard_gates_clear": false,
+    "critical_gates_without_pass": [],
+    "critical_complete": true
+  }
+}

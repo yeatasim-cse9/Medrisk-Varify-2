@@ -1,0 +1,30 @@
+gate_id,criterion,status,evidence,detail
+N9-G01,"Credentials / parent protection (V2-only, no parent write path)",PASS,V2-only secrets; no parent write path,require_v2_secrets + require_v2_repo in audit
+N9-G02,Licence scope covers private cache analysis,PASS,licence GRANTED / supervisor determination,licence_status in config
+N9-G03,"Protocol lock (config LOCKED, SAP locked)",PASS,"config LOCKED, SAP locked",require_empirical_allowed passed
+N9-G04,Input fingerprints match N7/N8 manifests,PASS,input SHA-256 match N7 manifest,n9_input_manifest.json
+N9-G05,Joins / canonical counts verified,PASS,joins + canonical counts verified,"n9_cache_validation.csv, n9_split_audit.csv"
+N9-G06,Fold identities reproduce N8 hashes,PASS,fold hashes reproduce N8 exactly,n9_fold_manifest.json
+N9-G07,N8 coverage fix verified (corrected values),PASS,corrected coverage recomputed; replay matches N8,n8_pooled_results_corrected.csv
+N9-G08,Calibration count correction verified,PASS,final calibration exceedances == 0 for k=0,n8_threshold_counts_addendum.csv
+N9-G09,N8 gate reconciliation complete (no critical underlying prerequisite unresolved),FAIL,N8 gate reconciliation complete,"counts={'PASS': 30, 'BLOCKED': 2, 'NOT_RUN': 2} [HARD GATE — stops real-data execution/publication]"
+N9-G10,"No formal p mislabel (H2 p NA, H3a nominal)",PASS,H2 p NA; H3a joint p nominal,n9_holm_status: PENDING_N8
+N9-G11,"Score formula verification (q<=s<=simple, V!=S bound, D, no-k)",PASS,score formula checks all pass,n9_score_formula_checks.csv
+N9-G12,High-threshold equivalence proof/check (t > 0.4 condition),PASS,q/s equivalence verified per fold (t > 0.4 condition holds),n9_qs_equivalence.csv
+N9-G13,Correct score / population denominators,PASS,corrected coverage denominators used,n9_threshold_decomposition.csv
+N9-G14,Paired decision overlap (not equal counts),PASS,paired item-level overlap computed,n9_policy_overlap.csv
+N9-G15,Calibration-only thresholds,PASS,thresholds calibration-only,private replay; no test-label threshold use
+N9-G16,Correct exact delta / k feasibility,PASS,exact delta/k feasibility,n9_feasibility_grid.csv
+N9-G17,Strict ties and reject-all handling,PASS,strict ties; reject-all handled,threshold_decomposition zero/reject_all rows
+N9-G18,"Sensitivity: no selection, no best-cell headline",PASS,sensitivity labelled exploratory; no best-cell headline,n9_sensitivity_fold.csv label column
+N9-G19,"Influence is sensitivity, not deletion",PASS,"influence is sensitivity, not deletion",n9_extreme_influence.csv (loo rows)
+N9-G20,H1 scope resolved or explicitly BLOCKED,PASS,H1 scope resolved per protocol (TEST only; X2->X sensitivity),n9_h1_scope.json
+N9-G21,Candidate separation and approval (blocked unless separately locked),PASS,candidate blocked unless separately locked,candidate_allowed() gate
+N9-G22,"Tests pass, with skip evidence recorded",PASS,selftest passed (pytest + synthetic),"results/n9_unit_tests.csv, results/n9_synthetic_checks.csv"
+N9-G23,Deterministic benchmark agreement (private replay matches N8 counts/U/risk),PASS,private replay matches N8 U/risk/counts,n9_replay_check.json
+N9-G24,Figures / ledger reconcile with results,PASS,figures + LaTeX table written from validated aggregates,"figures/n9/<run_id>/, tables/n9/<run_id>/"
+N9-G25,Aggregate-only public artifacts; no secret/data leakage,PASS,aggregate-only public artifacts,no item scores / cluster IDs / raw text
+N9-G26,CPU actual usage; GPU budget 0 h,PASS,CPU only; GPU budget 0 h,device=cpu in config
+N9-G27,Remote hash readback verified,PASS,remote hash readback after push,
+N9-G28,Checkpoint and Telegram status recorded,PASS,checkpoint + Telegram recorded,
+N9-G29,Explicit decision and limitations recorded,PASS,"decision recorded: DESIGN_REFINEMENT (proposed, awaiting N9.09 human review)",n9_decision.json

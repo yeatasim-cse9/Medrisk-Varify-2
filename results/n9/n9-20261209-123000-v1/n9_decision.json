@@ -1,0 +1,14 @@
+{
+  "stage": "N9",
+  "run_id": "n9-20261209-123000-v1",
+  "decision": "DESIGN_REFINEMENT",
+  "rationale": "CRC-only utility exceeds certified utility by 0.3115 (> 0.05 practical effect) and score ordering is better than chance (AUROC 0.874): certification/sample-size bottleneck \u2014 mathematical study (N11) and a fresh calibration plan are warranted. No alpha/delta relaxation to win.",
+  "evidence": {
+    "max_crc_final_gap": 0.3114754098360656,
+    "best_s_vs_nons_auroc": 0.87375,
+    "h1_scope_blocked": false,
+    "qs_identical_at_high_thresholds": true
+  },
+  "candidate_approved": false,
+  "candidate_run_id": null
+}
