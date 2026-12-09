@@ -57,8 +57,10 @@
   (previously crashed on `None` CI endpoints). Both pinned by
   test T63.
 - Verified discrepancies recorded honestly (not papered over):
-  `results/n7_unit_tests.csv` has 79 rows while pytest collects 80
-  N7 tests (recording gap; QG22 reported MISMATCH with a note);
+  the LOCAL `results/n7_unit_tests.csv` was stale (79 rows,
+  pre-R14 stage) — the GitHub copy was verified 2026-12-09 to have
+  80 rows, all passed, and the local copy was refreshed; no
+  recording gap remains (QG22 VERIFIED);
   `docs/N7_FINAL_REPORT.md` has 156 lines, protocol §16 says 157
   (trailing-newline counting difference, same file).
 - Tests: full suite **158 passed, 0 failed, 0 skipped** (80 N7 +
@@ -140,6 +142,25 @@
   (a)/(b)/(c) are open; N00-B was still IN PROGRESS (V3 failed
   Phase D on the askpass permission cause, V4 pending), so N7
   execution remains blocked.
+
+## 2026-12-09 — N8 V1 Kaggle run FAILED at pytest (fixed locally, V2 re-run pending)
+
+- V1 (36.5s CPU) failed during collection: all 7 N8 test files
+  raised `ModuleNotFoundError: No module named 'tests.n8_helpers'`
+  — `tests/` had no `__init__.py`, so the package import failed on
+  Kaggle (Python 3.13) although it worked locally. Same class of
+  failure as N7's R10. Fix: added `tests/__init__.py` (package
+  marker). An earlier browser report misnamed the failing files;
+  the verbatim V1 log names the 7 `test_n8_*.py` files.
+- Lock-conformance fixes found while verifying the fix: the
+  builder's QG22 "79 rows / MISMATCH" claim came from a stale
+  local CSV — GitHub copy verified 80 rows, all passed; corrected
+  in `utils/n8_reporting.py`, `tests/test_n8_inputs.py`
+  (closure test now asserts 80/80 VERIFIED), and this changelog.
+  Two more lock-conformance test fixes: config test now asserts
+  LOCKED (was DRAFT), T15 builds its DRAFT case from a copy.
+- After fixes: full suite 158 passed, selftest PASSED + 7/7
+  synthetic, `results/n8_unit_tests.csv` regenerated (158 rows).
 
 ## 2026-12-09 — N8 LOCKED (protocol + SAP, user approval 10:28 +06)
 
