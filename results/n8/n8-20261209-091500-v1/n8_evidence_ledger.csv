@@ -1,0 +1,5 @@
+claim,artifact,field,sha256,denominator,status
+A81_RETROSPECTIVE mrv pooled U,n8_pooled_results.csv,mean_U,,162,PUBLISHED
+A81_RETROSPECTIVE simple_a_1mb pooled U,n8_pooled_results.csv,mean_U,,162,PUBLISHED
+B61_DEV_DISJOINT_AMENDED mrv pooled U,n8_pooled_results.csv,mean_U,,122,PUBLISHED
+B61_DEV_DISJOINT_AMENDED simple_a_1mb pooled U,n8_pooled_results.csv,mean_U,,122,PUBLISHED

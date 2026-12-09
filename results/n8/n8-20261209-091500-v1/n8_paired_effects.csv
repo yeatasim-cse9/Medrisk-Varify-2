@@ -1,0 +1,3 @@
+design_id,pooled_diff,paired_mean_diff,n_paired_clusters,positive_retention_mrv,positive_retention_simple,fold_diffs
+A81_RETROSPECTIVE,0.0,0.0,81,3,3,"[0.0, 0.0, 0.0]"
+B61_DEV_DISJOINT_AMENDED,0.0,0.0,61,2,2,"[0.0, 0.0, 0.0]"

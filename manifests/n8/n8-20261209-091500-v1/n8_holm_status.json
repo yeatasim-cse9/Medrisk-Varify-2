@@ -1,0 +1,35 @@
+{
+  "stage": "N8",
+  "run_id": "n8-20261209-091500-v1",
+  "holm": {
+    "family": [
+      "H1",
+      "H2",
+      "H3a"
+    ],
+    "components": {
+      "H1": {
+        "p_value": null,
+        "status": "MISSING"
+      },
+      "H2": {
+        "p_value": null,
+        "status": "MISSING"
+      },
+      "H3a": {
+        "p_value": 0.2977,
+        "status": "VALID"
+      }
+    },
+    "eligible_for_joint_adjustment": false,
+    "status": "PENDING_N8",
+    "adjusted_p": null,
+    "missing": [
+      "H1",
+      "H2"
+    ],
+    "note": "final primary Holm family cannot be declared: missing ['H1', 'H2']; fixed-split H2 must not be substituted for the cross-fitted primary H2",
+    "explanation": "PRIMARY_HOLM_PENDING_VALID_INPUTS"
+  },
+  "created_at_utc": "2026-12-09T09:45:53Z"
+}

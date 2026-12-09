@@ -1,0 +1,3 @@
+design_id,method,status,detail
+A81_RETROSPECTIVE,DEV-only power simulation (proposal),BLOCKED_POWER_DESIGN,original DEV power diagnostic not reproduced in N8; no invented power estimate (protocol §6.4)
+B61_DEV_DISJOINT_AMENDED,DEV-only power simulation (proposal),BLOCKED_POWER_DESIGN,original DEV power diagnostic not reproduced in N8; no invented power estimate (protocol §6.4)

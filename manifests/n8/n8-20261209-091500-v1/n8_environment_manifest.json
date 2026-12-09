@@ -1,0 +1,20 @@
+{
+  "stage": "N8",
+  "run_id": "n8-20261209-091500-v1",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "scipy": "1.16.3",
+  "scikit_learn": "1.6.1",
+  "device": "cpu",
+  "gpu_hours": 0.0,
+  "seed": 20261207,
+  "secrets_present": {
+    "GITHUB_TOKEN_V2": true,
+    "GITHUB_REPO_V2": true,
+    "TG_BOT_TOKEN_V2": true,
+    "TG_CHAT_ID_V2": true
+  },
+  "created_at_utc": "2026-12-09T09:45:55Z"
+}

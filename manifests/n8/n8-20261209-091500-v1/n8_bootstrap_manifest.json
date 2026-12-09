@@ -1,0 +1,40 @@
+{
+  "stage": "N8",
+  "run_id": "n8-20261209-091500-v1",
+  "method": "joint_fold_stratified_recalibration_diagnostic",
+  "streams": {
+    "A81_RETROSPECTIVE": "SeedSequence(20261207, n8_A81_RETROSPECTIVE)",
+    "B61_DEV_DISJOINT_AMENDED": "SeedSequence(20261207, n8_B61_DEV_DISJOINT_AMENDED)"
+  },
+  "repetitions": 10000,
+  "legacy_comparison_reps": 2000,
+  "scope": "joint_fold_stratified_recalibration_diagnostic",
+  "diagnostics": [
+    {
+      "design_id": "A81_RETROSPECTIVE",
+      "point_estimate": 0.0,
+      "n_bootstrap": 10000,
+      "n_valid_bootstrap": 10000,
+      "n_undefined_bootstrap": 0,
+      "ci_low": 0.0,
+      "ci_high": 0.14814814814814814,
+      "zero_difference_fraction": 0.547,
+      "status": "valid",
+      "degenerate": false
+    },
+    {
+      "design_id": "B61_DEV_DISJOINT_AMENDED",
+      "point_estimate": 0.0,
+      "n_bootstrap": 10000,
+      "n_valid_bootstrap": 10000,
+      "n_undefined_bootstrap": 0,
+      "ci_low": 0.0,
+      "ci_high": 0.13114754098360656,
+      "zero_difference_fraction": 0.7324,
+      "status": "valid",
+      "degenerate": false
+    }
+  ],
+  "limitations": "Percentile interval is an empirical bootstrap diagnostic, NOT a validated confidence interval for the max-threshold functional. The exact k=0 maximum threshold is nonregular; ordinary empirical bootstrap cannot generate an unobserved larger maximum. If no valid inference can be justified, H2 p=NA and the final Holm inference remains pending.",
+  "created_at_utc": "2026-12-09T09:17:09Z"
+}

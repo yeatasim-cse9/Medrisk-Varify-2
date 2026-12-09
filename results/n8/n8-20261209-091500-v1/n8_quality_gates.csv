@@ -1,0 +1,35 @@
+gate_id,criterion,status,evidence,detail
+N8-G01,N00-B evidence and N7 closure reviewed,NOT_RUN,no evidence recorded in this run,
+N8-G02,Actual V2-only credential/identity isolation verified,NOT_RUN,no evidence recorded in this run,
+N8-G03,Parent source pinned and no authorized write path,NOT_RUN,no evidence recorded in this run,
+N8-G04,Dataset/cache use permission/authority documented,PASS,licence_status=GRANTED,DATA_LICENSING.md
+N8-G05,"N8 protocol, design scope and SAP locked",PASS,protocol_status,LOCKED
+N8-G06,"Input hashes match N7, source provenance recorded",PASS,hashes verified against N7 manifest,n8_input_manifest.json
+N8-G07,"Cache schema, required score domains, joins pass",PASS,schema + join validation,n8_cache_validation.csv
+N8-G08,Canonical 81/810 and DEV/CAL/TEST counts verified,NOT_RUN,no evidence recorded in this run,
+N8-G09,Diagnostics excluded from primary risk/utility,NOT_RUN,no evidence recorded in this run,
+N8-G10,Original policy/comparator selection lineage documented,NOT_RUN,no evidence recorded in this run,
+N8-G11,"A81 overlap explicitly flagged, no false claim",NOT_RUN,no evidence recorded in this run,
+N8-G12,B61 DEV exclusion verified in both roles,NOT_RUN,no evidence recorded in this run,
+N8-G13,Fold registry deterministic and pre-evaluation hash locked,PASS,fold registry hash locked,n8_fold_manifest.json
+N8-G14,"Within-fold roles disjoint, test-once/cal-twice",NOT_RUN,no evidence recorded in this run,
+N8-G15,Correct exact delta allocation and k=0 feasibility,NOT_RUN,no evidence recorded in this run,
+N8-G16,Thresholds calibrated solely from respective calibration folds,NOT_RUN,no evidence recorded in this run,
+N8-G17,"Strict release, tie handling and valid denominators",NOT_RUN,no evidence recorded in this run,
+N8-G18,Shared roles/policy pairing and full counts reconciled,NOT_RUN,no evidence recorded in this run,
+N8-G19,Correct weighted pooled U/risk/coverage,NOT_RUN,no evidence recorded in this run,
+N8-G20,Bootstrap shared across all fold roles and policies,NOT_RUN,no evidence recorded in this run,
+N8-G21,Multiplicity/undefined/degenerate bootstrap checks,NOT_RUN,no evidence recorded in this run,
+N8-G22,Scope of statistical interval/p-values justified or limitation recorded,NOT_RUN,no evidence recorded in this run,
+N8-G23,DEV-only power diagnostic reproduced or blocker declared,NOT_RUN,no evidence recorded in this run,
+N8-G24,H1/H3a provenance and joint endpoint status correct,NOT_RUN,no evidence recorded in this run,
+N8-G25,Holm family never filled with invalid or substitute p-values,NOT_RUN,no evidence recorded in this run,
+N8-G26,No post-hoc parameter/fold/risk-budget selection,NOT_RUN,no evidence recorded in this run,
+N8-G27,Existing and new required software tests pass,PASS,pytest suite + synthetic checks,n8_unit_tests.csv / n8_synthetic_checks.csv
+N8-G28,"Synthetic checks completed, limitations disclosed",NOT_RUN,no evidence recorded in this run,
+N8-G29,Figures/LaTeX/evidence ledger consistent with results,NOT_RUN,no evidence recorded in this run,
+N8-G30,Reviewed aggregate-only public artifacts; no secret/data leakage,PASS,aggregate-only public artifacts,n8_evidence_ledger.csv
+N8-G31,Versioned backup and remote readback verified,NOT_RUN,no evidence recorded in this run,
+N8-G32,Checkpoint synchronization verified; Telegram status recorded,NOT_RUN,no evidence recorded in this run,
+N8-G33,CPU-only and actual zero GPU usage,PASS,CPU-only; GPU budget 0 h,config
+N8-G34,N8 final status distinguishes empirical completion from confirmation,NOT_RUN,no evidence recorded in this run,

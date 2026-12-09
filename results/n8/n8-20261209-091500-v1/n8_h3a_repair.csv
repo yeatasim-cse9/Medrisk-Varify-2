@@ -1,0 +1,3 @@
+dataset,point_estimate,ci_low,ci_high,margin,noninferiority_p,noninferiority_decision,n_clusters,n_bootstrap,retention_point,retention_ci_low,retention_ci_high,retention_U_mrv,retention_U_deberta,retention_p_two_sided,retention_one_sided_p,retention_leg,joint_p,h3a_supported,status
+SciFact,0.113803,0.038736,0.18939,-0.02,0.0002,NON_INFERIOR,173,10000,0.054281,-0.129904,0.21635,0.436544,0.382263,0.5284,0.2977,FAIL,0.2977,NO,REPAIRED
+HealthFC,0.100153,0.02892,0.171445,-0.02,0.0005,NON_INFERIOR,224,10000,0.191176,0.042254,0.380952,0.735294,0.544118,0.0339,0.0105,PASS,0.0105,YES,REPAIRED

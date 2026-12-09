@@ -1,0 +1,259 @@
+{
+  "stage": "N8",
+  "run_id": "n8-20261209-091500-v1",
+  "gates": [
+    {
+      "gate_id": "N8-G01",
+      "criterion": "N00-B evidence and N7 closure reviewed",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G02",
+      "criterion": "Actual V2-only credential/identity isolation verified",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G03",
+      "criterion": "Parent source pinned and no authorized write path",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G04",
+      "criterion": "Dataset/cache use permission/authority documented",
+      "status": "PASS",
+      "evidence": "licence_status=GRANTED",
+      "detail": "DATA_LICENSING.md"
+    },
+    {
+      "gate_id": "N8-G05",
+      "criterion": "N8 protocol, design scope and SAP locked",
+      "status": "PASS",
+      "evidence": "protocol_status",
+      "detail": "LOCKED"
+    },
+    {
+      "gate_id": "N8-G06",
+      "criterion": "Input hashes match N7, source provenance recorded",
+      "status": "PASS",
+      "evidence": "hashes verified against N7 manifest",
+      "detail": "n8_input_manifest.json"
+    },
+    {
+      "gate_id": "N8-G07",
+      "criterion": "Cache schema, required score domains, joins pass",
+      "status": "PASS",
+      "evidence": "schema + join validation",
+      "detail": "n8_cache_validation.csv"
+    },
+    {
+      "gate_id": "N8-G08",
+      "criterion": "Canonical 81/810 and DEV/CAL/TEST counts verified",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G09",
+      "criterion": "Diagnostics excluded from primary risk/utility",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G10",
+      "criterion": "Original policy/comparator selection lineage documented",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G11",
+      "criterion": "A81 overlap explicitly flagged, no false claim",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G12",
+      "criterion": "B61 DEV exclusion verified in both roles",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G13",
+      "criterion": "Fold registry deterministic and pre-evaluation hash locked",
+      "status": "PASS",
+      "evidence": "fold registry hash locked",
+      "detail": "n8_fold_manifest.json"
+    },
+    {
+      "gate_id": "N8-G14",
+      "criterion": "Within-fold roles disjoint, test-once/cal-twice",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G15",
+      "criterion": "Correct exact delta allocation and k=0 feasibility",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G16",
+      "criterion": "Thresholds calibrated solely from respective calibration folds",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G17",
+      "criterion": "Strict release, tie handling and valid denominators",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G18",
+      "criterion": "Shared roles/policy pairing and full counts reconciled",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G19",
+      "criterion": "Correct weighted pooled U/risk/coverage",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G20",
+      "criterion": "Bootstrap shared across all fold roles and policies",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G21",
+      "criterion": "Multiplicity/undefined/degenerate bootstrap checks",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G22",
+      "criterion": "Scope of statistical interval/p-values justified or limitation recorded",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G23",
+      "criterion": "DEV-only power diagnostic reproduced or blocker declared",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G24",
+      "criterion": "H1/H3a provenance and joint endpoint status correct",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G25",
+      "criterion": "Holm family never filled with invalid or substitute p-values",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G26",
+      "criterion": "No post-hoc parameter/fold/risk-budget selection",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G27",
+      "criterion": "Existing and new required software tests pass",
+      "status": "PASS",
+      "evidence": "pytest suite + synthetic checks",
+      "detail": "n8_unit_tests.csv / n8_synthetic_checks.csv"
+    },
+    {
+      "gate_id": "N8-G28",
+      "criterion": "Synthetic checks completed, limitations disclosed",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G29",
+      "criterion": "Figures/LaTeX/evidence ledger consistent with results",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G30",
+      "criterion": "Reviewed aggregate-only public artifacts; no secret/data leakage",
+      "status": "PASS",
+      "evidence": "aggregate-only public artifacts",
+      "detail": "n8_evidence_ledger.csv"
+    },
+    {
+      "gate_id": "N8-G31",
+      "criterion": "Versioned backup and remote readback verified",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G32",
+      "criterion": "Checkpoint synchronization verified; Telegram status recorded",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    },
+    {
+      "gate_id": "N8-G33",
+      "criterion": "CPU-only and actual zero GPU usage",
+      "status": "PASS",
+      "evidence": "CPU-only; GPU budget 0 h",
+      "detail": "config"
+    },
+    {
+      "gate_id": "N8-G34",
+      "criterion": "N8 final status distinguishes empirical completion from confirmation",
+      "status": "NOT_RUN",
+      "evidence": "no evidence recorded in this run",
+      "detail": ""
+    }
+  ],
+  "summary": {
+    "n_gates": 34,
+    "counts": {
+      "NOT_RUN": 26,
+      "PASS": 8
+    },
+    "n_pass": 8,
+    "n_fail": 0,
+    "n_blocked": 0,
+    "n_partial": 0,
+    "n_not_run": 26,
+    "hard_gate_failures": [],
+    "hard_gates_clear": true
+  },
+  "created_at_utc": "2026-12-09T09:45:55Z"
+}
