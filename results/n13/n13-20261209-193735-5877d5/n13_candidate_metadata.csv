@@ -1,0 +1,56 @@
+candidate_id,candidate_name,field,value,source,source_date,evidence_or_unknown
+C1,Zhang et al. arXiv:2611.41125,title,Biomedical Evidence Conflicts: A Dataset and Benchmark for Multi-Source Question Answering,https://arxiv.org/abs/2611.41125v1,2026-11-30,abstract page
+C1,Zhang et al. arXiv:2611.41125,authors,"Jia Zhang, Tengfei Ma, Chengrui Xiang, Xiaofen Ouyang, Jiarui Lu, Daojian Zeng, Xiangxiang Zeng",https://arxiv.org/abs/2611.41125v1,2026-11-30,abstract page
+C1,Zhang et al. arXiv:2611.41125,arxiv_id,arXiv:2611.41125 [cs.CL cs.AI] v1,https://arxiv.org/abs/2611.41125v1,2026-11-30,abstract page
+C1,Zhang et al. arXiv:2611.41125,doi,10.48550/arXiv.2611.41125 (DataCite registration pending),https://arxiv.org/abs/2611.41125v1,2026-11-30,abstract page
+C1,Zhang et al. arXiv:2611.41125,affiliations,"Hunan University; Hunan Normal University",https://arxiv.org/html/2611.41125v1,2026-11-30,full text
+C1,Zhang et al. arXiv:2611.41125,paper_licence,CC BY 4.0 (paper licence on arXiv; NOT a dataset licence),https://arxiv.org/abs/2611.41125v1,2026-11-30,licence icon on abstract page
+C1,Zhang et al. arXiv:2611.41125,count_instances_total,88617 question-evidence instances,https://arxiv.org/html/2611.41125v1,2026-11-30,"Table 3; abstract"
+C1,Zhang et al. arXiv:2611.41125,count_benchmark_questions,3602 verified questions,https://arxiv.org/html/2611.41125v1,2026-11-30,"Table 3; abstract"
+C1,Zhang et al. arXiv:2611.41125,count_pubmed_records,296348 distinct PubMed records (dataset); 13744 (benchmark),https://arxiv.org/html/2611.41125v1,2026-11-30,Table 3
+C1,Zhang et al. arXiv:2611.41125,count_by_state_dataset,"Compatible 32453; Apparent 44769; Substantive 8890; Insufficient 2505",https://arxiv.org/html/2611.41125v1,2026-11-30,Table 3
+C1,Zhang et al. arXiv:2611.41125,count_by_state_benchmark,"Compatible 1440; Apparent 901; Substantive 780; Insufficient 481",https://arxiv.org/html/2611.41125v1,2026-11-30,Table 3
+C1,Zhang et al. arXiv:2611.41125,count_shared_source_groups_benchmark,3487 shared-source groups vs 3602 questions,https://arxiv.org/html/2611.41125v1,2026-11-30,Appendix J uncertainty paragraph
+C1,Zhang et al. arXiv:2611.41125,count_eligible_clusters,UNKNOWN,https://arxiv.org/html/2611.41125v1,2026-11-30,"instances are identified by entity pair and evidence pack; different instances may share a question string; no cluster counts stated"
+C1,Zhang et al. arXiv:2611.41125,label_schema,Four question-level evidence states: Compatible / Apparent conflict / Substantive conflict / Insufficient evidence,https://arxiv.org/html/2611.41125v1,2026-11-30,"Table 1; §3.1"
+C1,Zhang et al. arXiv:2611.41125,label_mapping_to_SCXI,NO DEFENSIBLE MAPPING in public docs (question-level states; not candidate-answer-level S/C/X/I),https://arxiv.org/html/2611.41125v1,2026-11-30,"Table 1; §3.1; candidate answers exist but are not S/C/X/I labelled"
+C1,Zhang et al. arXiv:2611.41125,annotation_method_large_set,"LLM-agent-generated: adapted Biomni A1 agent with DeepSeek-V4.1-Flash backbone",https://arxiv.org/html/2611.41125v1,2026-11-30,§3.1 Evidence-state annotation
+C1,Zhang et al. arXiv:2611.41125,annotation_method_benchmark,"Dual-reviewer verification + LLM-based quality filtering",https://arxiv.org/html/2611.41125v1,2026-11-30,"Abstract; §3.2"
+C1,Zhang et al. arXiv:2611.41125,question_origin,KG-based templates (iKraph graph; entity-type questions),https://arxiv.org/html/2611.41125v1,2026-11-30,"Table 2; §3.1"
+C1,Zhang et al. arXiv:2611.41125,evidence_per_instance,2-4 PubMed abstracts per question; mean 3.82 (dataset) / 3.85 (benchmark),https://arxiv.org/html/2611.41125v1,2026-11-30,"Table 2 note; Table 3"
+C1,Zhang et al. arXiv:2611.41125,dataset_release,NONE FOUND (no repository link in paper; no Hugging Face mention; no data-availability statement),https://arxiv.org/abs/2611.41125v1; https://arxiv.org/html/2611.41125v1; web search 2026-12-10,2026-12-10,"full-text find for 'github' = 0 matches; find for 'Hugging Face' = 0 matches; find for 'publicly released' = 0 matches; web search returns only arXiv page and aggregators"
+C1,Zhang et al. arXiv:2611.41125,dataset_licence,UNKNOWN (no release; paper CC BY 4.0 is not a dataset licence),https://arxiv.org/abs/2611.41125v1,2026-12-10,no dataset licence stated anywhere found
+C1,Zhang et al. arXiv:2611.41125,dataset_url,UNKNOWN (no URL found),web search 2026-12-10,2026-12-10,no Hugging Face dataset or GitHub repo found
+C1,Zhang et al. arXiv:2611.41125,overlap_with_healthcontradict,UNKNOWN (both use PubMed; overlap unassessed from metadata),https://arxiv.org/html/2611.41125v1,2026-12-10,296348 PubMed records; HC sources also PubMed (TREC queries)
+C1,Zhang et al. arXiv:2611.41125,pretraining_exposure,UNKNOWN for evidence text; questions/labels postdate Qwen2.5 (Sep 2024) so benchmark items cannot be memorised by the frozen scorer; underlying PubMed abstracts predate cutoff and are plausibly in pretraining,https://arxiv.org/abs/2611.41125v1,2026-11-30,"submitted 2026-11-30; Qwen2.5 released Sep 2024 (project knowledge); abstracts are PubMed records"
+C1,Zhang et al. arXiv:2611.41125,criterion_1_independent,UNKNOWN,docs/N13_DATASET_FEASIBILITY.md,2026-12-10,overlap unassessed
+C1,Zhang et al. arXiv:2611.41125,criterion_2_labelled,FAIL,docs/N13_DATASET_FEASIBILITY.md,2026-12-10,question-level LLM-generated states; no S/C/X/I mapping
+C1,Zhang et al. arXiv:2611.41125,criterion_3_grouped,UNKNOWN,docs/N13_DATASET_FEASIBILITY.md,2026-12-10,no cluster counts stated
+C1,Zhang et al. arXiv:2611.41125,criterion_4_licensed,FAIL,docs/N13_DATASET_FEASIBILITY.md,2026-12-10,no release; no dataset licence
+C1,Zhang et al. arXiv:2611.41125,criterion_5_large_enough,UNKNOWN,docs/N13_DATASET_FEASIBILITY.md,2026-12-10,no eligible-cluster counts
+C1,Zhang et al. arXiv:2611.41125,criterion_6_domain_defined,POSSIBLE,docs/N13_DATASET_FEASIBILITY.md,2026-12-10,biomedical multi-source QA over PubMed; task differs from candidate-answer verification
+C1,Zhang et al. arXiv:2611.41125,status,CANDIDATE_METADATA_ONLY (not approved),docs/N13_DATASET_FEASIBILITY.md,2026-12-10,re-check if a public release appears
+C2,HealthVer Sarrouti et al. 2021,title,Evidence-based Fact-Checking of Health-related Claims,https://aclanthology.org/2021.findings-emnlp.297/,2021-11-07,paper page
+C2,HealthVer Sarrouti et al. 2021,authors,"Mourad Sarrouti, Asma Ben Abacha, Yassine Mrabet, Dina Demner-Fushman",https://aclanthology.org/2021.findings-emnlp.297/,2021-11-07,paper page
+C2,HealthVer Sarrouti et al. 2021,anthology_id,2021.findings-emnlp.297 (Findings of EMNLP 2021 pp. 3499-3512),https://aclanthology.org/2021.findings-emnlp.297/,2021-11-07,paper page
+C2,HealthVer Sarrouti et al. 2021,repository,https://github.com/sarrouti/healthver,https://github.com/sarrouti/healthver/blob/HEAD/README.md,2021-09,README
+C2,HealthVer Sarrouti et al. 2021,licence,CC BY 4.0 per README; NO LICENSE file in repo (GitHub licence API returns none),https://github.com/sarrouti/healthver/blob/HEAD/README.md; https://api.github.com/repos/sarrouti/HealthVer/license,2026-12-10,"README 'License & Citation'; API licence = null"
+C2,HealthVer Sarrouti et al. 2021,licence_discrepancy_note,Secondary sources variously claim MIT — unsubstantiated; README is authoritative,https://github.com/sarrouti/healthver/blob/HEAD/README.md,2026-12-10,README states CC BY 4.0
+C2,HealthVer Sarrouti et al. 2021,count_pairs_total,14330 evidence-claim pairs,https://github.com/sarrouti/healthver/blob/HEAD/README.md,2021-09,README; paper abstract
+C2,HealthVer Sarrouti et al. 2021,count_eligible_clusters,UNKNOWN (pairs are not clusters; no cluster counts stated),https://github.com/sarrouti/healthver/blob/HEAD/README.md,2026-12-10,pairs structure; data contents not inspected (out of scope)
+C2,HealthVer Sarrouti et al. 2021,label_schema,Three-way claim-level: SUPPORTS / REFUTES / NEUTRAL (manually annotated),https://github.com/sarrouti/healthver/blob/HEAD/README.md,2021-09,README data-creation description
+C2,HealthVer Sarrouti et al. 2021,label_mapping_to_SCXI,FAIL (no conflict state; no candidate answers; no support/attack links; X cannot be produced without new annotation),https://github.com/sarrouti/healthver/blob/HEAD/README.md,2021-09,README; schema is claim-level 3-way
+C2,HealthVer Sarrouti et al. 2021,annotation_method,Manual annotation of claim-evidence relations; claims from search-engine snippets (COVID-19 questions); evidence retrieved/re-ranked with T5,https://github.com/sarrouti/healthver/blob/HEAD/README.md,2021-09,README data-creation description
+C2,HealthVer Sarrouti et al. 2021,unit,evidence-claim PAIR (one claim + one evidence statement per pair as documented),https://github.com/sarrouti/healthver/blob/HEAD/README.md,2021-09,README: 14330 evidence-claim pairs
+C2,HealthVer Sarrouti et al. 2021,grouping_by_claim,UNKNOWN from public docs (whether a claim has multiple evidence documents is not stated; data contents not inspected),https://github.com/sarrouti/healthver/blob/HEAD/README.md,2026-12-10,README/paper abstract do not state multi-evidence grouping
+C2,HealthVer Sarrouti et al. 2021,release_files,"data/healthver_train.csv 4303261 B; data/healthver_dev.csv 804885 B; data/healthver_test.csv 749351 B (file names and sizes only; contents not inspected)",https://api.github.com/repos/sarrouti/HealthVer/git/trees/HEAD?recursive=1,2026-12-10,GitHub API tree listing (metadata only)
+C2,HealthVer Sarrouti et al. 2021,domain,COVID-19 health claims vs scientific articles (real-world claims from fact-checking context),https://github.com/sarrouti/healthver/blob/HEAD/README.md,2021-09,README
+C2,HealthVer Sarrouti et al. 2021,overlap_with_healthcontradict,UNKNOWN (same kind of evidence literature; no overlap analysis in public docs),https://github.com/sarrouti/healthver/blob/HEAD/README.md,2026-12-10,evidence is scientific articles; overlap unassessed
+C2,HealthVer Sarrouti et al. 2021,pretraining_exposure,UNKNOWN (2021 public data widely mirrored; plausibly in Qwen2.5 training; cannot be assessed from metadata),https://github.com/sarrouti/healthver,2021-09,public since 2021; no exposure audit exists
+C2,HealthVer Sarrouti et al. 2021,criterion_1_independent,PARTIAL,docs/N13_DATASET_FEASIBILITY.md,2026-12-10,different population; exposure unassessable
+C2,HealthVer Sarrouti et al. 2021,criterion_2_labelled,FAIL,docs/N13_DATASET_FEASIBILITY.md,2026-12-10,3-way claim-level; no conflict state; no candidate answers
+C2,HealthVer Sarrouti et al. 2021,criterion_3_grouped,FAIL/UNKNOWN,docs/N13_DATASET_FEASIBILITY.md,2026-12-10,pairs not clusters; grouping unstated
+C2,HealthVer Sarrouti et al. 2021,criterion_4_licensed,PASS WITH CAVEAT,docs/N13_DATASET_FEASIBILITY.md,2026-12-10,CC BY 4.0 per README; no LICENSE file; underlying article rights undocumented
+C2,HealthVer Sarrouti et al. 2021,criterion_5_large_enough,UNKNOWN,docs/N13_DATASET_FEASIBILITY.md,2026-12-10,pairs are not clusters; no eligible/supported counts
+C2,HealthVer Sarrouti et al. 2021,criterion_6_domain_defined,POSSIBLE,docs/N13_DATASET_FEASIBILITY.md,2026-12-10,COVID-19 claims definable as a different population; task differs from candidate-answer verification
+C2,HealthVer Sarrouti et al. 2021,status,CANDIDATE_METADATA_ONLY (not approved),docs/N13_DATASET_FEASIBILITY.md,2026-12-10,do not use to enlarge HealthContradict or manufacture conflict labels
