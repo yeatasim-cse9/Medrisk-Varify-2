@@ -429,3 +429,36 @@ def test_t9_35_synthetic_integrated_execution(n9script, tmp_path,
     # staging anything.
     assert automation.git_push_outputs(
         "test", ["data/raw/x.csv"], repo_dir=tmp_path) is False
+
+
+# --- T9-36: T69 audit check is functional, not a string probe ------------
+def test_t9_36_t69_audit_check_is_functional(n9script):
+    """Kaggle V1 false refusal (2026-12-09): run_audit probed for
+    the literal string "inserted new table row" in automation.py,
+    but that phrase never appears contiguously in the source (the
+    log message is split across two f-string literals), so the
+    audit refused even though the T69 fix was present and T69
+    passed. The audit must verify the behaviour instead."""
+    # (a) The functional check passes with the real module.
+    n9script.verify_t69_insertion_fix(automation)
+    # (b) A module whose update_checkpoint never inserts a row is
+    # refused — the check actually detects the missing fix.
+    class _NoInsert:
+        _CHECKPOINT_TEMPLATE = automation._CHECKPOINT_TEMPLATE
+
+        @staticmethod
+        def update_checkpoint(step_id, status, gpu_hrs, artifact,
+                              metric_summary, log_line,
+                              checkpoint_path=None):
+            Path(checkpoint_path).write_text(
+                automation._CHECKPOINT_TEMPLATE.format(
+                    date="2026-12-09"),
+                encoding="utf-8")
+
+    with pytest.raises(n9script.N9Refusal, match="T69 row-insertion"):
+        n9script.verify_t69_insertion_fix(_NoInsert)
+    # (c) Pin the root cause: the literal probe string is absent
+    # from the source, so a string probe can never pass here.
+    auto_src = (REPO_ROOT / "utils" / "automation.py").read_text(
+        encoding="utf-8")
+    assert "inserted new table row" not in auto_src
