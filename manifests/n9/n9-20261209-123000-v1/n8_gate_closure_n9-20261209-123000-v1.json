@@ -1,0 +1,286 @@
+{
+  "stage": "N9",
+  "run_id": "n9-20261209-123000-v1",
+  "n8_run_id": "n8-20261209-091500-v1",
+  "n8_artifact_commit": "cc27978031c78a2f0b8ce8d76ed12d3f3a859a64",
+  "counts": {
+    "PASS": 30,
+    "BLOCKED": 2,
+    "NOT_RUN": 2
+  },
+  "gates": [
+    {
+      "gate_id": "N8-G01",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "manifests/n00b_verification_20261208-164900.json",
+      "detail": "N00-B overall PASS",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G02",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "V2 secrets present (booleans only)",
+      "detail": "all four V2 secrets present in this run",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G03",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "reference clone HEAD verified",
+      "detail": "HEAD 2e4e8ecd32d3 (push DISABLED)",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G04",
+      "original_status": "PASS",
+      "status": "PASS",
+      "evidence": "licence_status=GRANTED",
+      "detail": "carried over from the N8 run",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G05",
+      "original_status": "PASS",
+      "status": "PASS",
+      "evidence": "protocol_status",
+      "detail": "carried over from the N8 run",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G06",
+      "original_status": "PASS",
+      "status": "PASS",
+      "evidence": "hashes verified against N7 manifest",
+      "detail": "carried over from the N8 run",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G07",
+      "original_status": "PASS",
+      "status": "PASS",
+      "evidence": "schema + join validation",
+      "detail": "carried over from the N8 run",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G08",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "n9_cache_validation.csv",
+      "detail": "canonical 81/810 (DEV 20/200, CAL 36/360, TEST 25/250) verified in audit",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G09",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "build_canonical_clusters (S/C/X/I0 only)",
+      "detail": "X2 (134) and DUP (162) excluded from Z and U by construction",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G10",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "docs/N8_FINAL_REPORT.md \u00a72/\u00a74",
+      "detail": "scorer/parameter/comparator selection lineage documented (DEV 20 clusters)",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G11",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "docs/N8_FINAL_REPORT.md \u00a76",
+      "detail": "A81 selection overlap flagged; no unconditional certification claimed",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G12",
+      "original_status": "NOT_RUN",
+      "status": "NOT_RUN",
+      "evidence": "",
+      "detail": "no reconciliation check defined",
+      "residual_limitations": "gate not covered by the N9.02 reconciliation"
+    },
+    {
+      "gate_id": "N8-G13",
+      "original_status": "PASS",
+      "status": "PASS",
+      "evidence": "fold registry hash locked",
+      "detail": "carried over from the N8 run",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G14",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "n9_fold_manifest.json",
+      "detail": "roles disjoint, test-once/cal-twice verified in audit registries",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G15",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "n9 synthetic N9-SYN-FEASIBILITY",
+      "detail": "k=0 needs n>=39 at delta_fold=0.05/3; n=54 k=1 not feasible at 0.05/3 (P=0.02367)",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G16",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "n9_replay_check.json",
+      "detail": "thresholds recomputed from calibration IDs only in private replay",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G17",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "n9_replay_check.json + T9-14",
+      "detail": "strict > release, ties rejected, denominators verified in replay",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G18",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "n9_replay_check.json",
+      "detail": "pooled counts/U/risk match N8 to 1e-9",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G19",
+      "original_status": "NOT_RUN",
+      "status": "BLOCKED",
+      "evidence": "docs/N8_ERRATA.md",
+      "detail": "ACTUAL DEFECT: N8 coverage was acc_s/sup_tot, not total accepted/total items; corrected values in n8_*_corrected.csv \u2014 not an original pass",
+      "residual_limitations": "N8 pooled coverage 0.037037 -> 0.014815 (A81), 0.032787 -> 0.016393 (B61)"
+    },
+    {
+      "gate_id": "N8-G20",
+      "original_status": "NOT_RUN",
+      "status": "NOT_RUN",
+      "evidence": "n8_bootstrap_manifest.json",
+      "detail": "shared-draws evidence not found",
+      "residual_limitations": "bootstrap intervals remain diagnostic only"
+    },
+    {
+      "gate_id": "N8-G21",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "n8_bootstrap_diagnostics.csv",
+      "detail": "10,000 valid / 0 undefined replicates both designs",
+      "residual_limitations": "intervals are diagnostic, not validated CIs"
+    },
+    {
+      "gate_id": "N8-G22",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "docs/N8_FINAL_REPORT.md \u00a76/\u00a79",
+      "detail": "diagnostic-only intervals and H2 p=NA recorded; H3a joint p-values relabelled nominal in N9 \u00a75.3",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G23",
+      "original_status": "NOT_RUN",
+      "status": "BLOCKED",
+      "evidence": "n8_power_diagnostics.csv",
+      "detail": "DEV-only power diagnostic not reproduced; BLOCKED_POWER_DESIGN by design \u2014 no invented estimate",
+      "residual_limitations": "power remains unknown"
+    },
+    {
+      "gate_id": "N8-G24",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "n8_hypothesis_status.csv",
+      "detail": "H1 historical (p 0.4129, NOT_ESTABLISHED); H3a REPAIRED (SciFact NO, HealthFC YES)",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G25",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "n8_holm_status.json",
+      "detail": "Holm PENDING_N8; no invalid or substitute p-values used",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G26",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "configs/n8_config.json",
+      "detail": "allow_test_tuning false; frozen config enforced",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G27",
+      "original_status": "PASS",
+      "status": "PASS",
+      "evidence": "pytest suite + synthetic checks",
+      "detail": "carried over from the N8 run",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G28",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "results/n8_synthetic_checks.csv",
+      "detail": "N8 synthetic 7/7 passed",
+      "residual_limitations": "1/200 exceedance and 50/50 coverage are small descriptive checks, not proofs"
+    },
+    {
+      "gate_id": "N8-G29",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "n8_artifact_manifest.json",
+      "detail": "6 figures + 1 LaTeX table in the 37-file artifact manifest",
+      "residual_limitations": "coverage plots must be regenerated with corrected denominators (N9 figures)"
+    },
+    {
+      "gate_id": "N8-G30",
+      "original_status": "PASS",
+      "status": "PASS",
+      "evidence": "aggregate-only public artifacts",
+      "detail": "carried over from the N8 run",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G31",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "this closure manifest",
+      "detail": "all N8 artifacts fetched from GitHub main and read back against the artifact manifest",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G32",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "CHECKPOINT.md + protocol amendments",
+      "detail": "CHECKPOINT.md has the N8 row (DONE); Telegram delivery confirmed by the user 2026-12-09 16:40 +06",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G33",
+      "original_status": "PASS",
+      "status": "PASS",
+      "evidence": "CPU-only; GPU budget 0 h",
+      "detail": "carried over from the N8 run",
+      "residual_limitations": ""
+    },
+    {
+      "gate_id": "N8-G34",
+      "original_status": "NOT_RUN",
+      "status": "PASS",
+      "evidence": "docs/N8_FINAL_REPORT.md \u00a714",
+      "detail": "final status: empirical COMPLETE, inference LIMITED \u2014 H2 NOT established",
+      "residual_limitations": ""
+    }
+  ],
+  "created_at_utc": "2026-12-09T12:30:24Z"
+}

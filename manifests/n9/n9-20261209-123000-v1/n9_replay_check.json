@@ -1,0 +1,45 @@
+{
+  "stage": "N9",
+  "run_id": "n9-20261209-123000-v1",
+  "replay": {
+    "designs": {
+      "A81_RETROSPECTIVE": {
+        "mrv": {
+          "mean_U": 0.037037037037037035,
+          "risk": 0.012345679012345678,
+          "coverage_corrected": 0.014814814814814815,
+          "coverage_n8_original": 0.037037037037037035,
+          "supported_item_retention": 0.037037037037037035
+        },
+        "simple_a_1mb": {
+          "mean_U": 0.037037037037037035,
+          "risk": 0.012345679012345678,
+          "coverage_corrected": 0.014814814814814815,
+          "coverage_n8_original": 0.037037037037037035,
+          "supported_item_retention": 0.037037037037037035
+        },
+        "fold_match": true
+      },
+      "B61_DEV_DISJOINT_AMENDED": {
+        "mrv": {
+          "mean_U": 0.03278688524590164,
+          "risk": 0.01639344262295082,
+          "coverage_corrected": 0.01639344262295082,
+          "coverage_n8_original": 0.03278688524590164,
+          "supported_item_retention": 0.03278688524590164
+        },
+        "simple_a_1mb": {
+          "mean_U": 0.03278688524590164,
+          "risk": 0.01639344262295082,
+          "coverage_corrected": 0.01639344262295082,
+          "coverage_n8_original": 0.03278688524590164,
+          "supported_item_retention": 0.03278688524590164
+        },
+        "fold_match": true
+      }
+    },
+    "matches": true,
+    "differences": []
+  },
+  "created_at_utc": "2026-12-09T12:30:23Z"
+}
