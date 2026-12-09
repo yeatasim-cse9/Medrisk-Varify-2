@@ -2,10 +2,10 @@
 
 - **Repo:** `https://github.com/yeatasim-cse9/Medrisk-Varify-2`
 - **Parent repo (phase 1, complete):** `https://github.com/yeatasim-cse9/medrisk-verify`
-- **Last Updated:** 2026-12-08 19:51 UTC
+- **Last Updated:** 2026-12-09 09:45 UTC
 - **Total Kaggle GPU-Quota-Hours Used:** 0.000 / 40.0 hr
-- **Current Stage:** N7 DONE — READY FOR N8 REVIEW
-- **Next Action Required:** Review N7 evidence (final report + ledgers + gates) before N8 cross-fitted primary H2
+- **Current Stage:** N8 DONE — READY FOR MANUSCRIPT
+- **Next Action Required:** Draft the final Results & Discussion in LaTeX from the verified N8 numbers
 
 > **Budget note:** the 40 quota-hour cap is shared with phase 1
 > (phase 1 used 4.423 / 40 h). Do not assume a fresh 40 h.
@@ -27,3 +27,4 @@
 - 2026-12-08 16:48 UTC: [N00-B] N00-B DONE: phases A-C PASS on Kaggle CPU, 0 GPU-h
 - 2026-12-08 17:05 UTC: [Plan] N7 protocol + Statistical Analysis Plan LOCKED (percentile 95% CIs; centered (Hall) bootstrap p-values; H3a retention leg CI lower >= 0).
 - 2026-12-08 19:51 UTC: [N7] N7 DONE (run n7-20261208-190717-f6b933, Kaggle V6, 45m22s CPU, 0 GPU-h): audit 5 PASS / 0 FAIL / 2 BLOCKED (N6 schemas pending); legacy 40 match / 2 mismatch / 0 unavailable (joint objectives = genuine Phase 1 discrepancy, documented); H1 diff +0.0441 [-0.063, 0.150] p 0.4129 NOT established; H2 fixed-split 0.0 [0.0, 0.0] diagnostic only, primary NOT_RUN (N8); H3a NI both datasets but retention leg FAIL SciFact / PASS HealthFC (partially supported); Holm family PENDING_N8; quality gates 22 PASS / 0 FAIL / 3 NOT_RUN; 6/6 figures; report docs/N7_FINAL_REPORT.md. Checkpoint sync fixed after V6 (N7 row support added to update_checkpoint; run_full now pushes CHECKPOINT.md).
+- 2026-12-09 09:45 UTC: [N8] N8 n8-20261209-091500-v1 complete
