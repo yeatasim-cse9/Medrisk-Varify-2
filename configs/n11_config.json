@@ -3,7 +3,7 @@
   "allow_gpu": false,
   "allow_parent_write": false,
   "allow_public_item_data": false,
-  "allow_push": false,
+  "allow_push": true,
   "allow_real_data": false,
   "allow_test_tuning": false,
   "alpha": 0.1,
@@ -11,7 +11,7 @@
   "delta_policy": 0.05,
   "destination_repo": "yeatasim-cse9/Medrisk-Varify-2",
   "device": "cpu",
-  "expected_run_id": "n11-20261209-141001-c81564",
+  "expected_run_id": "n11-20261209-170421-996397",
   "feasibility_deltas": [
     0.016666666666666666,
     0.05,
@@ -42,7 +42,7 @@
   ],
   "folds": 3,
   "gpu_budget_hours": 0,
-  "lock_hash": "549c95e62ec5562343f752b5e36028b6619f436dbc488d61cb75a9502e1d3177",
+  "lock_hash": "021ee04de4977d172facd4f2dfecbdee3178cc583006ecf5c794b35fb5dca667",
   "mc_deltas": [
     0.016666666666666666,
     0.05
