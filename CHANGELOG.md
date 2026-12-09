@@ -143,6 +143,21 @@
   Phase D on the askpass permission cause, V4 pending), so N7
   execution remains blocked.
 
+## 2026-12-09 — N8 V2 Kaggle run FAILED at pytest (1 test; fixed locally, V3 re-run pending)
+
+- V2 (46.6s CPU, commit 7b2a4a9) — the `__init__.py` fix worked
+  (imports resolved): 1 failed, 133 passed, 24 skipped. The 24
+  skips are by design: tests needing the local Phase 1 caches skip
+  when they are absent (`tests/n8_helpers.py` — the suite must not
+  download anything; cache validation is the audit step's job).
+- The 1 failure: T56 hard-coded the local venv python
+  `/root/workspace/.n7-venv/bin/python`, absent in the Kaggle
+  container. Fix: T56 now uses `sys.executable` (venv python
+  locally, Kaggle's system python on Kaggle). No other file
+  hard-codes that path.
+- After fixes: full suite 158 passed, selftest PASSED + 7/7
+  synthetic, `results/n8_unit_tests.csv` regenerated (158 rows).
+
 ## 2026-12-09 — N8 V1 Kaggle run FAILED at pytest (fixed locally, V2 re-run pending)
 
 - V1 (36.5s CPU) failed during collection: all 7 N8 test files
