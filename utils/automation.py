@@ -212,6 +212,7 @@ _STEP_ROWS = {
     "N7": "07_reproducibility_and_stats.py",
     "N8": "08_crossfit_certification.py",
     "N9": "09_root_cause_and_refinement.py",
+    "N11": "11_mathematical_design_refinement.py",
 }
 
 _CHECKPOINT_TEMPLATE = """# Medrisk-Varify-2 — Live Execution Checkpoint
@@ -303,6 +304,10 @@ def update_checkpoint(step_id: str, status: str, gpu_hrs: float,
                    "Review the N9 decision (STOP_AND_REPORT / "
                    "DESIGN_REFINEMENT / TARGETED_INFERENCE_REQUIRED) "
                    "before any N10 or candidate work"),
+            "N11": ("N11 SYNTHETIC COMPLETE — REVIEW REQUIRED",
+                    "Review the N11 decision and the prospective "
+                    "calibration plan (D1) before any real-data "
+                    "amendment; no N10 / E10 / candidate auto-run"),
         }
         if str(status).upper() == "DONE" and step_id in _NEXT_STAGE:
             stage, nxt = _NEXT_STAGE[step_id]
