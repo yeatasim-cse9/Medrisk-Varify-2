@@ -1,5 +1,12 @@
 # Medrisk-Varify-2 — Changelog
 
+## 2026-12-09 — N9 DONE — DECISION RECORDED (DESIGN_REFINEMENT proposed; N9.09 review next)
+
+- Kaggle V2 preflight PASSED 2026-12-09 ~18:27 +06 (71.8s, all 6 cells; pytest 185 passed / 33 skipped; selftest PASSED + 7/7 synthetic; dry run VALID; audit "T69 insertion fix verified functionally"; closure corrected coverage A81 0.0148 / B61 0.0164; diagnostics formula 6/6).
+- Kaggle V3 `--full` SUCCEEDED 2026-12-09 18:28–18:33 +06 (98.6s CPU, 0 GPU-h, run `n9-20261209-123000-v1`, execution commit `2de0f41`): selftest 185 passed / 33 skipped, synthetic 7/7; audit + closure + diagnostics all PASS. Gates **28 PASS / 1 FAIL** (sole FAIL N9-G09 — N8 reconciliation 30 PASS / 2 BLOCKED / 2 NOT_RUN, inherited, not an N9 computation) / 0 BLOCKED / 0 NOT_RUN.
+- **Decision proposed: DESIGN_REFINEMENT** (awaiting N9.09 human review): CRC-final gap 0.3115 (> 0.05) and best S-vs-nonS AUROC 0.874 — certification/sample-size bottleneck; candidate NOT approved, candidate_run_id null. Corrected coverage A81 12/810 = 0.014815, B61 10/610 = 0.016393; fold 0 only has positive U (A81 0.111, B61 0.095), folds 1–2 zero; q/s identical at high thresholds; H1/X2 scope NOT blocked (TEST only, 42 X2 rows / 21 clusters; MRV F1 canonical 0.574645, X2-extended 0.585389; DeBERTa 0.530516 / 0.532687).
+- Push verified: 6 commits, repo 91 → 97, HEAD `9c31ae1`; CHECKPOINT "N9 DONE — DECISION RECORDED"; 4/4 figures. Telegram completion notice CONFIRMED received by user 2026-12-09 18:33 +06. Full Part L report `docs/N9_FINAL_REPORT.md` (256 lines) verified against GitHub artifacts and uploaded with this entry. Next: N9.09 review of the DESIGN_REFINEMENT proposal; then N11 mathematical study + fresh calibration plan if confirmed. No candidate replay, no E10.
+
 ## 2026-12-09 — N9 Kaggle V1 preflight FAILED at audit (false refusal; fixed, V2 pending)
 
 - Kaggle notebook `medrisk-verify-2-n9-root-cause` V1 (57.5s, commit `e855754`): cells 1–3 PASSED (clone at `e855754`; pytest 184 passed / 33 skipped; selftest PASSED + 7/7 synthetic; dry run VALID, fingerprint `1185a05556da494f`). Cell 4 `--audit_only` FAILED after verifying all inputs (3 caches hash-verified, join 1,106/1,106, folds match N8 exactly) with: `[N9] REFUSED: utils/automation.py lacks the T69 row-insertion fix`.
