@@ -1,5 +1,12 @@
 # Medrisk-Varify-2 — Changelog
 
+## 2026-12-09 — N9 Kaggle V1 preflight FAILED at audit (false refusal; fixed, V2 pending)
+
+- Kaggle notebook `medrisk-verify-2-n9-root-cause` V1 (57.5s, commit `e855754`): cells 1–3 PASSED (clone at `e855754`; pytest 184 passed / 33 skipped; selftest PASSED + 7/7 synthetic; dry run VALID, fingerprint `1185a05556da494f`). Cell 4 `--audit_only` FAILED after verifying all inputs (3 caches hash-verified, join 1,106/1,106, folds match N8 exactly) with: `[N9] REFUSED: utils/automation.py lacks the T69 row-insertion fix`.
+- Root cause (false refusal, not a missing fix): `run_audit` probed for the literal string `"inserted new table row"` in `utils/automation.py`, but that phrase never appears contiguously in the source — the log message is split across two f-string literals (`"inserted "` + `"new table row for step ..."`). The T69 fix was present the whole time (insertion code + T69 passing); the probe was wrong.
+- Fix: `run_audit` now calls `verify_t69_insertion_fix(automation)`, a functional check — it runs `update_checkpoint` on a temp CHECKPOINT.md with no N9 row and asserts the row is inserted. Regression test T9-36 added (suite now 218): passes with the real module, refuses a fake module that never inserts, and pins the absent literal string as the V1 root cause.
+- Verified locally: `--audit_only` (dummy env secrets, `--no_push --no_telegram`, public cache downloads) passes end-to-end — "T69 insertion fix verified functionally", exit 0; full `--selftest` re-run after the fix (see test CSVs). Config UNCHANGED (fingerprint still `1185a05556da494f`); code-only fix after lock, same as the N8 V5→V6 pattern. Next: upload the fix, re-run Kaggle preflight as V2, then `--full`.
+
 ## 2026-12-09 — N9 LOCKED (prep verified; upload + Kaggle preflight next)
 
 - N9 prep complete and verified locally: full suite **217 passed / 0 failed / 0 skipped** (16m06s; baseline 164 + 53 new N9 tests T9-01–T9-35), selftest PASSED + synthetic 7/7, `--dry_run` VALID, `--full` refuses exit 2 while DRAFT. Files: `configs/n9_config.json`, `scripts/09_root_cause_and_refinement.py` (2,494 lines, all modes), `utils/risk_diagnostics.py`, `utils/policy_refinement.py`, `utils/n9_reporting.py`, 5 N9 test files + helpers, `docs/N9_PROTOCOL.md` (verbatim 328/328 lines + dated amendments), `docs/N9_METRIC_DEFINITIONS.md`, `docs/N9_EXECUTION_GUIDE.md`, `docs/N8_ERRATA.md`, `docs/N9_INFERENCE_LIMITATIONS.md`.
