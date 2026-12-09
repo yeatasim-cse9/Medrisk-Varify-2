@@ -235,12 +235,13 @@ def write_n7_closure_manifest(repo_root, run_id: str, out_path,
             "rerun_at_n8_source_commit": rerun_test_counts,
             "note": ("A rerun verifies the current code, not "
                      "retroactively the exact historical execution. "
-                     "Observed 2026-12-09: the N7 CSV records 79 "
-                     "rows (all passed) while pytest collects 80 N7 "
-                     "tests at the N8 source commit — one test row "
-                     "is missing from the N7 CSV (recording gap, "
-                     "not a test failure). The rerun counts above "
-                     "are the authoritative QG22 check."),
+                     "Observed 2026-12-09: the N7 CSV on GitHub records "
+                     "80 rows (all passed), matching the 80 pytest tests "
+                     "at the N8 source commit. An earlier stale local copy "
+                     "had 79 rows (pre-R14 stage); it was refreshed from "
+                     "the verified GitHub copy. No recording gap remains. "
+                     "The rerun counts above are the authoritative QG22 "
+                     "check."),
         }
     # QG24: N7 result files + remote checkpoint; V6 sync failure.
     checkpoint_path = repo_root / "CHECKPOINT.md"
