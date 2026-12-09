@@ -1,0 +1,9 @@
+check_id,status,detail
+SYN-FEASIBILITY-TABLE,PASS,table matches verified values: True
+SYN-N54-K1-REJECTED,PASS,"B(1;54,.1)=0.02367 > .05/3=0.01667"
+SYN-N46-K1-ACCEPTED,PASS,"B(1;46,.1)=0.04800 <= .05"
+SYN-GATE-BOUND,PASS,"8 corner cases, bound holds: True"
+SYN-D-ZERO-ONE-WAY,PASS,n_unique<2 => D=0; converse counterexample exhibited
+SYN-HOEFFDING-BOUNDS,PASS,"one-sided m>2397 (~2397), two-sided m>2951 (~2952)"
+SYN-BOOTSTRAP-MAX,PASS,"P*(M*=M): n=40 0.6368, n=54 0.6356 (-> 1-1/e = 0.6321)"
+SYN-RANK-INVARIANCE,PASS,"order stats map: True, acceptance identical: True"
