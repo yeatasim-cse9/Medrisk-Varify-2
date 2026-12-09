@@ -256,8 +256,10 @@ def update_checkpoint(step_id: str, status: str, gpu_hrs: float,
     ``status`` is one of DONE / RUNNING / FAILED / PENDING. Returns True
     on success, False on I/O failure. Supports the V2 stage rows
     (Setup, Day 1, N00-B, Plan, N0) as well as the legacy Utils/N0
-    rows; a step with no table row appends the log line only and
-    warns on stderr.
+    rows; a known step with no table row yet gets a new row inserted
+    after the last stage row (N7 V6 / N8 V7 lesson: a missing row
+    used to mean "log appended only"). An unknown step still
+    appends the log line only and warns on stderr.
     """
     path = Path(checkpoint_path) if checkpoint_path else repo_root() / "CHECKPOINT.md"
     try:
@@ -343,8 +345,35 @@ def update_checkpoint(step_id: str, status: str, gpu_hrs: float,
             new_lines.append(line)
         text = "\n".join(new_lines) + "\n"
         if not replaced:
-            print(f"[automation] update_checkpoint: no table row for step "
-                  f"'{step_id}'; log appended only.", file=sys.stderr)
+            if step_id in _STEP_ROWS:
+                # Insert a new row after the last stage-table row, so
+                # a stage whose row was never added to CHECKPOINT.md
+                # (N7 V6, N8 V7) is recorded in the table instead of
+                # only in the log.
+                script_cell = f"`{script}`" if script else ""
+                row = (f"| {step_id} | {script_cell} | {token} | "
+                       f"{float(gpu_hrs):.3f} | {artifact or '—'} | "
+                       f"{metric_summary} |")
+                lines = text.splitlines()
+                insert_at = None
+                for i, line in enumerate(lines):
+                    if _TOTAL_ROW_RE.match(line):
+                        insert_at = i + 1
+                if insert_at is None:
+                    for i, line in enumerate(lines):
+                        if line.startswith("| Stage |"):
+                            insert_at = i + 1
+                            break
+                if insert_at is not None:
+                    lines.insert(insert_at, row)
+                    text = "\n".join(lines) + "\n"
+                    print(f"[automation] update_checkpoint: inserted "
+                          f"new table row for step '{step_id}'.",
+                          file=sys.stderr)
+                    replaced = True
+            if not replaced:
+                print(f"[automation] update_checkpoint: no table row for step "
+                      f"'{step_id}'; log appended only.", file=sys.stderr)
 
         # Total GPU-hours = sum of the table rows.
         total = 0.0
