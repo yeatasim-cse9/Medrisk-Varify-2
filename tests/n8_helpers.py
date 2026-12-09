@@ -48,6 +48,23 @@ def real_cache_frames():
     return prof, e1f
 
 
+def real_e3_frame():
+    """Load the local e3 native-scores cache (read-only reference
+    copy from the N7 work dir), lowercased at the load boundary
+    like the script. Skips when absent — the test suite must not
+    download anything. Used by the H3a repair tests (T64)."""
+    path = LOCAL_CACHE_DIR / "e3_native_scores.parquet"
+    if not path.is_file():
+        pytest.skip("local e3 cache absent "
+                    f"({LOCAL_CACHE_DIR})")
+    import pandas as pd
+
+    e3 = pd.read_parquet(path)
+    e3["split"] = e3["split"].astype(str).str.lower()
+    e3["dataset"] = e3["dataset"].astype(str).str.lower()
+    return e3
+
+
 def synthetic_clusters(n_clusters: int = 12, seed: int = 20261207,
                        splits=None, q_mrv=None, q_simple=None):
     """Build crossfit-format cluster dicts with deterministic
