@@ -309,9 +309,14 @@ def test_t11_60_invalid_gate_status_rejected():
 def _write_smoke_unit_tests_csv(n11script):
     """Run the non-CLI N11 test files in a subprocess (the CLI
     file itself is excluded: running it would recurse into this
-    smoke test) and write results/n11_unit_tests.csv + the
-    synthetic checks CSV, exactly as run_selftest does. This is
-    real pytest evidence, not a fabricated record."""
+    smoke test) and write the unit-test + synthetic-check CSVs to a
+    TEMP directory, exactly as run_selftest does. This is real
+    pytest evidence, not a fabricated record. The files must NOT go
+    to the repo-root results/ directory: that file holds the FULL
+    suite (283 rows, written by run_selftest), and this helper only
+    runs the 46 non-CLI N11 tests — writing here used to clobber
+    the full evidence file with a 46-row subset (seen twice: the
+    first GitHub upload and again after a plain pytest run)."""
     import subprocess
     import sys
     import tempfile
@@ -319,6 +324,7 @@ def _write_smoke_unit_tests_csv(n11script):
 
     from utils import reporting
 
+    out_dir = Path(tempfile.mkdtemp(prefix="n11_smoke_"))
     junit_path = Path(tempfile.gettempdir()) / "n11_smoke_junit.xml"
     rc = subprocess.run(
         [sys.executable, "-m", "pytest",
@@ -345,7 +351,7 @@ def _write_smoke_unit_tests_csv(n11script):
         })
     reporting.write_csv_rows(
         rows, ["test_id", "status", "duration_s"],
-        REPO_ROOT / "results" / "n11_unit_tests.csv")
+        out_dir / "n11_unit_tests.csv")
     sim_rows = []
     for fn in n11script.SYNTHETIC_CHECKS:
         name, ok, detail = fn()
@@ -354,7 +360,7 @@ def _write_smoke_unit_tests_csv(n11script):
                          "detail": detail})
     reporting.write_csv_rows(
         sim_rows, ["check_id", "status", "detail"],
-        REPO_ROOT / "results" / "n11_synthetic_checks.csv")
+        out_dir / "n11_synthetic_checks.csv")
     assert all(r["status"] == "passed" for r in rows)
     assert all(r["status"] == "PASS" for r in sim_rows)
 
