@@ -2,10 +2,10 @@
 
 - **Repo:** `https://github.com/yeatasim-cse9/Medrisk-Varify-2`
 - **Parent repo (phase 1, complete):** `https://github.com/yeatasim-cse9/medrisk-verify`
-- **Last Updated:** 2026-12-09 12:30 UTC
+- **Last Updated:** 2026-12-09 18:29 UTC
 - **Total Kaggle GPU-Quota-Hours Used:** 0.000 / 40.0 hr
-- **Current Stage:** N9 DONE — DECISION RECORDED
-- **Next Action Required:** Review the N9 decision (STOP_AND_REPORT / DESIGN_REFINEMENT / TARGETED_INFERENCE_REQUIRED) before any N10 or candidate work
+- **Current Stage:** N11 SYNTHETIC COMPLETE — REVIEW REQUIRED
+- **Next Action Required:** Human review of the D1 prospective design (fresh-dataset question) before any real-data amendment; no real-data work until a separately approved amendment
 
 > **Budget note:** the 40 quota-hour cap is shared with phase 1
 > (phase 1 used 4.423 / 40 h). Do not assume a fresh 40 h.
@@ -22,7 +22,7 @@
 | N7 | `07_reproducibility_and_stats.py` | [x] DONE | 0.000 | manifests/n7_summary.json | V6 45m22s CPU, 0 GPU-h; selftest 80/80; legacy 40 match / 2 mismatch (joint objectives, documented finding); H1 NOT established; H3a partial; H2 primary NOT_RUN → N8 |
 | N8 | `08_crossfit_certification.py` | [x] DONE | 0.000 | manifests/n8/n8-20261209-091500-v1/n8_summary.json | V7 30m49s CPU, 0 GPU-h; selftest 138 passed / 25 skipped; A81 U_mrv=U_simple=0.037, B61 0.033, paired diff 0.0; H3a SciFact joint p 0.2977 NO, HealthFC 0.0105 YES; Holm PENDING_N8; gates 8 PASS / 0 FAIL / 26 NOT_RUN; 6/6 figures; N8 row added post-run (update_checkpoint found no N8 row — same class as N7 V6) |
 | N9 | `09_root_cause_and_refinement.py` | [x] DONE | 0.000 | results/n9/n9-20261209-123000-v1/ | 28/29 gates PASS; decision proposed DESIGN_REFINEMENT |
-| N11 | `11_mathematical_design_refinement.py` | [ ] PENDING | 0.000 | configs/n11_config.json | N11 mathematical design refinement + prospective calibration, DRAFT — prep only, not locked; synthetic/theoretical only, 0 GPU-h |
+| N11 | `11_mathematical_design_refinement.py` | [x] DONE | 0.000 | docs/N11_FINAL_REPORT.md | N11 SYNTHETIC COMPLETE — REVIEW REQUIRED. V5 491.4s CPU, 0 GPU-h (run n11-20261209-170421-996397, exec commit 754f97f); decision PROSPECTIVE_DESIGN_READY_FOR_REVIEW, gates 26 PASS / 0 FAIL / 1 BLOCKED (G22 fresh-data TBD) / 2 NOT_RUN (G27/G28 publish gates, satisfied in substance by verified push + Telegram + this row — see N11 report §8); 32 aggregate files published (commit 17c5486); synthetic/theoretical only, 0 GPU-h |
 
 ## Verified Run Log
 - 2026-12-08 15:51 UTC: [Day 1] Smoke test PASSED on Kaggle CPU (34.8s, 0 GPU-h): Telegram 200, GitHub repo read 200; user confirmed the Telegram message arrived.
