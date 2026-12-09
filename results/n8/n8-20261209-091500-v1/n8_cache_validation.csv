@@ -1,0 +1,4 @@
+cache,check,status,n_rows,missing_columns,duplicate_id_count,issues,notes
+hc_item_profiles.parquet,schema,PASS,1106,,0,,
+e1_mei_scores.parquet,schema,PASS,1106,,0,,
+e3_native_scores.parquet,schema,PASS,1859,,0,,

@@ -1,0 +1,146 @@
+{
+  "stage": "N8",
+  "work_package": "N8.04",
+  "summary": {
+    "dev_clusters": 20,
+    "cal_clusters": 36,
+    "test_clusters": 25,
+    "status": "PASS"
+  },
+  "checks": [
+    {
+      "check_id": "split_dev_manifest_seed",
+      "description": "split_ids_dev.json seed == 20261207",
+      "status": "PASS",
+      "detail": "seed=20261207"
+    },
+    {
+      "check_id": "split_dev_manifest_questions",
+      "description": "split_ids_dev.json question count == 20",
+      "status": "PASS",
+      "detail": "found 20 questions"
+    },
+    {
+      "check_id": "split_cal_manifest_seed",
+      "description": "split_ids_cal.json seed == 20261207",
+      "status": "PASS",
+      "detail": "seed=20261207"
+    },
+    {
+      "check_id": "split_cal_manifest_questions",
+      "description": "split_ids_cal.json question count == 36",
+      "status": "PASS",
+      "detail": "found 36 questions"
+    },
+    {
+      "check_id": "split_test_manifest_seed",
+      "description": "split_ids_test.json seed == 20261207",
+      "status": "PASS",
+      "detail": "seed=20261207"
+    },
+    {
+      "check_id": "split_test_manifest_questions",
+      "description": "split_ids_test.json question count == 25",
+      "status": "PASS",
+      "detail": "found 25 questions"
+    },
+    {
+      "check_id": "question_overlap_dev_cal",
+      "description": "no question text in both dev and cal",
+      "status": "PASS",
+      "detail": "intersection size 0"
+    },
+    {
+      "check_id": "question_overlap_dev_test",
+      "description": "no question text in both dev and test",
+      "status": "PASS",
+      "detail": "intersection size 0"
+    },
+    {
+      "check_id": "question_overlap_cal_test",
+      "description": "no question text in both cal and test",
+      "status": "PASS",
+      "detail": "intersection size 0"
+    },
+    {
+      "check_id": "overlap_cal_dev",
+      "description": "no cluster in both cal and dev",
+      "status": "PASS",
+      "detail": "intersection size 0"
+    },
+    {
+      "check_id": "overlap_cal_test",
+      "description": "no cluster in both cal and test",
+      "status": "PASS",
+      "detail": "intersection size 0"
+    },
+    {
+      "check_id": "overlap_dev_test",
+      "description": "no cluster in both dev and test",
+      "status": "PASS",
+      "detail": "intersection size 0"
+    },
+    {
+      "check_id": "n_clusters_dev",
+      "description": "dev cluster count == 20",
+      "status": "PASS",
+      "detail": "found 20"
+    },
+    {
+      "check_id": "n_clusters_cal",
+      "description": "cal cluster count == 36",
+      "status": "PASS",
+      "detail": "found 36"
+    },
+    {
+      "check_id": "n_clusters_test",
+      "description": "test cluster count == 25",
+      "status": "PASS",
+      "detail": "found 25"
+    },
+    {
+      "check_id": "canonical_10_per_cluster",
+      "description": "every cluster has exactly 10 canonical items",
+      "status": "PASS",
+      "detail": "0 clusters deviate"
+    },
+    {
+      "check_id": "composition_all",
+      "description": "1 S, 1 C, 2 X, 1 I0 per (cluster, answer)",
+      "status": "PASS",
+      "detail": "0 groups deviate"
+    },
+    {
+      "check_id": "two_supported_per_cluster",
+      "description": "exactly two supported canonical items per cluster",
+      "status": "PASS",
+      "detail": "0 clusters deviate"
+    },
+    {
+      "check_id": "one_split_per_cluster",
+      "description": "no question-cluster crosses DEV/CAL/TEST",
+      "status": "PASS",
+      "detail": "0 clusters span splits"
+    }
+  ],
+  "leakage": [
+    {
+      "check_id": "cluster_id_overlap_splits",
+      "description": "cluster IDs shared across splits",
+      "status": "PASS",
+      "detail": "checked via split manifests + profile cache"
+    },
+    {
+      "check_id": "source_id_overlap",
+      "description": "source IDs / PMIDs / document hashes across splits",
+      "status": "NOT_VERIFIABLE_FROM_CACHE",
+      "detail": "item-profile cache carries no source-level provenance; cannot be reconstructed from caches"
+    },
+    {
+      "check_id": "semantic_duplication",
+      "description": "semantic duplication / pretraining contamination",
+      "status": "NOT_VERIFIABLE_FROM_CACHE",
+      "detail": "zero cluster-ID intersection does not prove absence of semantic duplication"
+    }
+  ]
+}

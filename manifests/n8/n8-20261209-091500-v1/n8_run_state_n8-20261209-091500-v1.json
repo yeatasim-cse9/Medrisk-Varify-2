@@ -1,0 +1,14 @@
+{
+  "stage": "N8",
+  "run_id": "n8-20261209-091500-v1",
+  "config_fingerprint": "6f7f59ed6a13ba85f63ff4f5ec587dc1949aef2a037465ca70da7d108a063c8c",
+  "script_sha256": "ea4e00a5e50323483c45160b2d1ae31264acf5612407849f6b5ed7c66c2502bf",
+  "source_commit": "2e4e8ecd32d33333fb8a0577b509a2ab4e760519",
+  "work_dir": "/kaggle/working/mrv_n8_private/n8-20261209-091500-v1",
+  "packages_done": [
+    "N8.01",
+    "N8.03",
+    "N8.04"
+  ],
+  "updated_at_utc": "2026-12-09T09:16:31Z"
+}

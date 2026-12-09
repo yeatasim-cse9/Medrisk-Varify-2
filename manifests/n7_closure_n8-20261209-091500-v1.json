@@ -1,0 +1,90 @@
+{
+  "stage": "N8",
+  "work_package": "N8.01",
+  "run_id": "n8-20261209-091500-v1",
+  "n7_run_id": "n7-20261208-190717-f6b933",
+  "n7_final_report_lines": 156,
+  "n7_final_report_lines_note": "Protocol \u00a716 says 157 lines; the file has 156 lines (trailing-newline counting difference, same file).",
+  "v2_commit_sha_at_n7": "3cde2b6b7848a2f42b1a6dadec36bd1dcd4a2101",
+  "v2_tree_sha_at_n7": "2f0caab749ce5a6f6bef7ef14b610ef89f8ad5dd",
+  "provenance_correction": "Protocol \u00a71.1 mislabelled 3cde2b6b78... as a tree SHA; it is the commit SHA of 3cde2b6. The true tree SHA is 2f0caab749ce5a6f6bef7ef14b610ef89f8ad5dd. Both are recorded correctly here.",
+  "original_n7_quality_gates": {
+    "path": "manifests/n7_quality_gates.json",
+    "sha256": "952ee3568d5ddee1472bf4ec095fb2cf7942b2afba53d743c01d5097511159cf",
+    "n_pass": 22,
+    "n_fail": 0,
+    "n_not_run": 3,
+    "preserved_byte_for_byte": true,
+    "original_statuses": {
+      "QG01": "NOT_RUN",
+      "QG02": "PASS",
+      "QG03": "PASS",
+      "QG04": "PASS",
+      "QG05": "PASS",
+      "QG06": "PASS",
+      "QG07": "PASS",
+      "QG08": "PASS",
+      "QG09": "PASS",
+      "QG10": "PASS",
+      "QG11": "PASS",
+      "QG12": "PASS",
+      "QG13": "PASS",
+      "QG14": "PASS",
+      "QG15": "PASS",
+      "QG16": "PASS",
+      "QG17": "PASS",
+      "QG18": "PASS",
+      "QG19": "PASS",
+      "QG20": "PASS",
+      "QG21": "PASS",
+      "QG22": "NOT_RUN",
+      "QG23": "PASS",
+      "QG24": "NOT_RUN",
+      "QG25": "PASS"
+    }
+  },
+  "qg01_n00b_verification": {
+    "status": "VERIFIED",
+    "overall": "PASS",
+    "phases": {
+      "E": true,
+      "A": true,
+      "B": true,
+      "C": true,
+      "D": true
+    },
+    "sha256": "1849176f4d975438bd10c452a1a12b3deaadb62e3b786d3b041170d34baeab85",
+    "evidence": "manifests/n00b_verification_20261208-164900.json"
+  },
+  "qg22_unit_test_rerun": {
+    "status": "VERIFIED",
+    "n_rows": 80,
+    "n_passed": 80,
+    "n_failed": 0,
+    "n_skipped": 0,
+    "sha256": "f86304e354f8ec7199cabbefa9e89627cb1210e8737476c8098f029977224c43",
+    "rerun_at_n8_source_commit": {
+      "passed": 138,
+      "failed": 0,
+      "skipped": 25
+    },
+    "note": "A rerun verifies the current code, not retroactively the exact historical execution. Observed 2026-12-09: the N7 CSV on GitHub records 80 rows (all passed), matching the 80 pytest tests at the N8 source commit. An earlier stale local copy had 79 rows (pre-R14 stage); it was refreshed from the verified GitHub copy. No recording gap remains. The rerun counts above are the authoritative QG22 check."
+  },
+  "qg24_backup_readback_checkpoint": {
+    "status": "VERIFIED",
+    "checkpoint_contains_n7_done": true,
+    "checkpoint_sha256": "eb3c606ebe8d320fde75074e69c602ccf7952789b651685389f9999f6c6e6606",
+    "v6_checkpoint_sync_failure": "V6 run_full update_checkpoint had no table row for step 'N7' and run_full never pushed CHECKPOINT.md; repaired afterwards by adding N7 row support to update_checkpoint, pushing CHECKPOINT.md from run_full, and reconciling/uploading the remote checkpoint (N7 [x] DONE).",
+    "release_backup": "NO immutable N7 release backup exists; do not invent one. This sub-gate is UNRESOLVED \u2014 use an approved aggregate-only backup or mark it unresolved.",
+    "release_backup_status": "UNRESOLVED"
+  },
+  "qg13_clarification": "PARTIAL_REPRODUCTION: 40 matches / 2 disclosed mismatches (joint paired objectives). The original gate record is immutable; this clarification lives in the closure narrative only.",
+  "qg04_clarification": "No public redistribution and permission for use are different issues. Permission/authority status: GRANTED. Public availability is not authorization to use or redistribute.",
+  "h2_interval_discrepancy": "Original N5 nominal H2 interval [-0.24, 0.24] at 2,000 reps vs N7 legacy-mode [-0.08, 0.08] at 10,000 reps vs N7 corrected paired [0, 0] (degenerate bootstrap diagnostic, not an equivalence interval). N7 CSVs report positive MRV retention in about 9% of resamples (0.0896-0.0914 across the four fixed-split rows) even though paired differences are zero; do not claim every bootstrap policy rejected every item.",
+  "h3a_interpretation_correction": "H3a SciFact PRIMARY criterion NOT established (retention leg FAIL); HealthFC extended nominal criterion met. The summary p=0.0002 is the F1 non-inferiority component only, NOT a valid combined p-value; do not reuse it as a joint p-value. Joint p = max(valid component p-values) (intersection-union), never min.",
+  "h1_scope_note": "N7 H1 primary analysis is canonical-only (S/C/X); the proposal assigns X2 a role. No post hoc pooling or new primary test selection.",
+  "telegram_status": "UNVERIFIED",
+  "telegram_note": "N7 completion Telegram delivery: V6 log had no confirmation line; user confirmed receipt 2026-12-09 10:28 +06. Recorded here as reported, not assumed.",
+  "n6_blocked_caches_carried_forward": "m1_7b_scores.parquet and n6_scores.parquet remain BLOCKED_SCHEMA_PENDING; not an E8 dependency.",
+  "licence_status": "GRANTED"
+}

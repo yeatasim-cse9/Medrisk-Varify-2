@@ -1,0 +1,84 @@
+{
+  "stage": "N8",
+  "run_id": "n8-20261209-091500-v1",
+  "expected_hashes": {
+    "hc_item_profiles.parquet": "e61efb9ecbdd9e371fb58cece8c35417f3880dc16e19e5347fe3f0e7451e532f",
+    "e1_mei_scores.parquet": "4f1b096a4ec1ebe763246acdb1dfd2243472b09147f00a616e499c606a857494",
+    "e3_native_scores.parquet": "2eb70fe785dde9c0e1b2f7b3fdcb4bbd1941f8afc4575403f4678ca2f7cae4dd"
+  },
+  "acquisition": {
+    "hc_item_profiles.parquet": {
+      "tag": "n2-profile-cache",
+      "asset_id": 849517570,
+      "size_bytes": 53995,
+      "expected_size_bytes": 53995,
+      "size_match": true,
+      "sha256": "e61efb9ecbdd9e371fb58cece8c35417f3880dc16e19e5347fe3f0e7451e532f",
+      "n_rows": 1106
+    },
+    "e1_mei_scores.parquet": {
+      "tag": "n3-baselines-cache",
+      "asset_id": 849932344,
+      "size_bytes": 43891,
+      "expected_size_bytes": 43891,
+      "size_match": true,
+      "sha256": "4f1b096a4ec1ebe763246acdb1dfd2243472b09147f00a616e499c606a857494",
+      "n_rows": 1106
+    },
+    "e3_native_scores.parquet": {
+      "tag": "n3-baselines-cache",
+      "asset_id": 849932424,
+      "size_bytes": 228050,
+      "expected_size_bytes": 228050,
+      "size_match": true,
+      "sha256": "2eb70fe785dde9c0e1b2f7b3fdcb4bbd1941f8afc4575403f4678ca2f7cae4dd",
+      "n_rows": 1859
+    }
+  },
+  "cross_cache_join": {
+    "n_rows_profiles": 1106,
+    "n_rows_e1": 1106,
+    "n_join_left_only": 0,
+    "n_join_right_only": 0,
+    "n_join_overlap": 1106,
+    "mismatch_cluster_id": 0,
+    "mismatch_split": 0,
+    "mismatch_condition": 0,
+    "mismatch_group": 0,
+    "mismatch_polarity_suffix": 0,
+    "max_abs_diff_score_mrv_q": 0.0,
+    "max_abs_diff_score_simple_q_simple": 0.0,
+    "max_abs_diff_q_simple_formula": 9.489799999984339e-07,
+    "join_tolerance": 5e-07,
+    "qsimple_formula_tolerance": 1e-06,
+    "join_ok": true,
+    "canonical_clusters": {
+      "dev": {
+        "n_clusters": 20,
+        "n_items": 200,
+        "n_s": 40,
+        "n_non_s": 160
+      },
+      "cal": {
+        "n_clusters": 36,
+        "n_items": 360,
+        "n_s": 72,
+        "n_non_s": 288
+      },
+      "test": {
+        "n_clusters": 25,
+        "n_items": 250,
+        "n_s": 50,
+        "n_non_s": 200
+      }
+    },
+    "n_clusters": 81,
+    "n_canonical_items": 810
+  },
+  "schema_validation": "n8_cache_validation.csv",
+  "licence_status": "GRANTED",
+  "licence_evidence_ref": "DATA_LICENSING.md",
+  "e3_loaded": true,
+  "e3_note": "H3a repair approved (locked SAP decision (d)); e3 loaded and hash-verified",
+  "created_at_utc": "2026-12-09T09:16:31Z"
+}
