@@ -118,11 +118,14 @@ def test_t56_dry_run_no_real_data_or_writes(tmp_path):
             REPO_ROOT / "figures", REPO_ROOT / "tables",
             REPO_ROOT / "configs", REPO_ROOT / "docs"]
     before = _snapshot_tree(dirs)
-    venv_py = str(Path.home() / "workspace" / ".n7-venv" / "bin"
-                  / "python")
+    # sys.executable: the interpreter running pytest — the local venv
+    # python on the VM, Kaggle's system python on Kaggle. (A hard-coded
+    # /root/workspace/.n7-venv/bin/python broke Kaggle V2: that path
+    # does not exist in the Kaggle container.)
     proc = subprocess.run(
-        [venv_py, str(REPO_ROOT / "scripts"
-                      / "08_crossfit_certification.py"), "--dry_run"],
+        [sys.executable, str(REPO_ROOT / "scripts"
+                             / "08_crossfit_certification.py"),
+         "--dry_run"],
         capture_output=True, text=True, cwd=REPO_ROOT)
     assert proc.returncode == 0
     assert proc.stderr == ""
