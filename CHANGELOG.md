@@ -1,5 +1,41 @@
 # Medrisk-Varify-2 — Changelog
 
+## 2026-12-09 — N8 V5 --full FAILED at run_execute (fixed locally, V6 re-run pending)
+
+- V5 (73.9s CPU) failed at the very start of `run_execute` with
+  `UnboundLocalError`: `boot` is the `utils.bootstrap` module, but
+  `run_execute` rebound the local name `boot` to the bootstrap
+  result dict, so the first `boot.make_rng(...)` raised. Already
+  fixed before this entry by renaming the local to `boot_result`
+  (verified in place). The bug survived all local testing because
+  NO test ever called `run_execute`.
+- Second V5 issue: the audit and freeze push attempts failed with
+  "git pull --rebase failed: You have unstaged changes" (non-fatal
+  in V5, but the final push would fail the same way). Root cause:
+  `run_full` runs the selftest FIRST, which rewrites
+  `results/n8_unit_tests.csv` and
+  `results/n8_synthetic_checks.csv`, and neither file was in the
+  audit push list NOR the final push list — the tree stayed dirty
+  at every push. Fix: both files added to the audit push list in
+  `run_audit` AND the final push list in `run_full`; verified
+  allowed with the real `_is_push_allowed` (both under
+  `results/`). `git_push_outputs` itself and the allow-list are
+  unchanged.
+- Regression tests: T67 calls `run_execute` end-to-end on fully
+  synthetic frames (81 clusters x 10 items, 20/36/25 splits; no
+  network, no local caches; 30 bootstrap reps, ~4 s) and asserts
+  fold/pooled/bootstrap rows for both designs with real
+  point_estimate/ci_low/ci_high. Proven to catch the V5 bug: run
+  against a temp copy with the old `boot =` assignment restored,
+  it raises the exact V5 `UnboundLocalError` (temp copy deleted
+  afterwards). H3a repair is BLOCKED in T67 (no e3 in synthetic
+  frames — accepted limitation). T68 pins the push-list fix
+  (both CSVs allowed by `_is_push_allowed` and present in both
+  `run_audit` and `run_full` source).
+- After fixes: full suite 163 passed (161 + T67 + T68),
+  selftest PASSED + 7/7 synthetic, `results/n8_unit_tests.csv`
+  regenerated (163 rows).
+
 ## 2026-12-09 — N8 H3a repair implemented (locked SAP decision (d))
 
 - The builder's N8 script did NOT implement the locked H3a repair:
