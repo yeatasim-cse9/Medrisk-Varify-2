@@ -2,10 +2,10 @@
 
 - **Repo:** `https://github.com/yeatasim-cse9/Medrisk-Varify-2`
 - **Parent repo (phase 1, complete):** `https://github.com/yeatasim-cse9/medrisk-verify`
-- **Last Updated:** 2026-12-09 09:45 UTC
+- **Last Updated:** 2026-12-09 12:30 UTC
 - **Total Kaggle GPU-Quota-Hours Used:** 0.000 / 40.0 hr
-- **Current Stage:** N8 DONE — READY FOR MANUSCRIPT
-- **Next Action Required:** Draft the final Results & Discussion in LaTeX from the verified N8 numbers
+- **Current Stage:** N9 DONE — DECISION RECORDED
+- **Next Action Required:** Review the N9 decision (STOP_AND_REPORT / DESIGN_REFINEMENT / TARGETED_INFERENCE_REQUIRED) before any N10 or candidate work
 
 > **Budget note:** the 40 quota-hour cap is shared with phase 1
 > (phase 1 used 4.423 / 40 h). Do not assume a fresh 40 h.
@@ -21,7 +21,7 @@
 | N0 | TBD | [ ] PENDING | 0.000 | — | First experiment script |
 | N7 | `07_reproducibility_and_stats.py` | [x] DONE | 0.000 | manifests/n7_summary.json | V6 45m22s CPU, 0 GPU-h; selftest 80/80; legacy 40 match / 2 mismatch (joint objectives, documented finding); H1 NOT established; H3a partial; H2 primary NOT_RUN → N8 |
 | N8 | `08_crossfit_certification.py` | [x] DONE | 0.000 | manifests/n8/n8-20261209-091500-v1/n8_summary.json | V7 30m49s CPU, 0 GPU-h; selftest 138 passed / 25 skipped; A81 U_mrv=U_simple=0.037, B61 0.033, paired diff 0.0; H3a SciFact joint p 0.2977 NO, HealthFC 0.0105 YES; Holm PENDING_N8; gates 8 PASS / 0 FAIL / 26 NOT_RUN; 6/6 figures; N8 row added post-run (update_checkpoint found no N8 row — same class as N7 V6) |
-| N9 | `09_root_cause_and_refinement.py` | [ ] PENDING | 0.000 | configs/n9_config.json | N9 root-cause analysis + targeted refinement, DRAFT — prep only, not locked |
+| N9 | `09_root_cause_and_refinement.py` | [x] DONE | 0.000 | results/n9/n9-20261209-123000-v1/ | 28/29 gates PASS; decision proposed DESIGN_REFINEMENT |
 
 ## Verified Run Log
 - 2026-12-08 15:51 UTC: [Day 1] Smoke test PASSED on Kaggle CPU (34.8s, 0 GPU-h): Telegram 200, GitHub repo read 200; user confirmed the Telegram message arrived.
@@ -30,3 +30,4 @@
 - 2026-12-08 17:05 UTC: [Plan] N7 protocol + Statistical Analysis Plan LOCKED (percentile 95% CIs; centered (Hall) bootstrap p-values; H3a retention leg CI lower >= 0).
 - 2026-12-08 19:51 UTC: [N7] N7 DONE (run n7-20261208-190717-f6b933, Kaggle V6, 45m22s CPU, 0 GPU-h): audit 5 PASS / 0 FAIL / 2 BLOCKED (N6 schemas pending); legacy 40 match / 2 mismatch / 0 unavailable (joint objectives = genuine Phase 1 discrepancy, documented); H1 diff +0.0441 [-0.063, 0.150] p 0.4129 NOT established; H2 fixed-split 0.0 [0.0, 0.0] diagnostic only, primary NOT_RUN (N8); H3a NI both datasets but retention leg FAIL SciFact / PASS HealthFC (partially supported); Holm family PENDING_N8; quality gates 22 PASS / 0 FAIL / 3 NOT_RUN; 6/6 figures; report docs/N7_FINAL_REPORT.md. Checkpoint sync fixed after V6 (N7 row support added to update_checkpoint; run_full now pushes CHECKPOINT.md).
 - 2026-12-09 09:45 UTC: [N8] N8 n8-20261209-091500-v1 complete
+- 2026-12-09 12:30 UTC: [N9] N9 n9-20261209-123000-v1 complete
