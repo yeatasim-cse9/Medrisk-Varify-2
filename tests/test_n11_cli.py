@@ -56,6 +56,11 @@ def draft_cfg(n11script):
     cfg["protocol_status"] = "DRAFT_PENDING_APPROVAL"
     cfg["expected_run_id"] = ""
     cfg["lock_hash"] = ""
+    # The canonical DRAFT config (protocol §11) has allow_push=false
+    # "until explicit authorized output". The repo config may carry
+    # allow_push=true after a publication re-lock; the DRAFT-behaviour
+    # tests must not inherit that flag.
+    cfg["allow_push"] = False
     return cfg
 
 
