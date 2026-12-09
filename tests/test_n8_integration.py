@@ -1,4 +1,4 @@
-"""N8 integration / safety tests (protocol §9, T54–T63).
+"""N8 integration / safety tests (protocol §9, T54–T68).
 
 T54 wrong destination aborts; T55 no fallback to old secrets;
 T56 dry run performs no real data evaluation / remote writes;
@@ -7,7 +7,10 @@ private data blocked from public outputs; T59 resume hash
 mismatch refuses reuse; T60 failed gate never yields PASS; T61
 readback hash checked, remote checkpoint updated only after
 artifacts; T62 Telegram failures logged with redaction; T63
-figures/tables reflect actual metrics and undefined states.
+figures/tables reflect actual metrics and undefined states;
+T67 run_execute end-to-end on synthetic frames (Kaggle V5
+UnboundLocalError regression); T68 selftest records in both
+push lists (Kaggle V5 dirty-tree rebase failure).
 """
 
 import csv
@@ -363,3 +366,113 @@ def test_t63_figures_tables_reflect_actual_metrics(tmp_path):
     made2, skipped2 = n8rep.write_figures_n8({}, tmp_path / "empty")
     assert made2 == []
     assert len(skipped2) == 6
+
+
+# T67: run_execute end-to-end regression. Kaggle V5 --full failed
+# after 73.9 s at the very start of run_execute with
+# UnboundLocalError: `boot` is the utils.bootstrap module, but
+# run_execute rebound the local name `boot` to the bootstrap
+# result dict, so the first `boot.make_rng(...)` raised. No test
+# ever called run_execute, so nothing caught it. This test calls
+# run_execute on fully synthetic frames (no network, no local
+# caches) with a small bootstrap count so it runs in seconds on
+# Kaggle too; it fails on the pre-fix code (verified against a
+# temp copy with the old `boot =` assignment restored).
+def test_t67_run_execute_end_to_end_synthetic(monkeypatch, tmp_path):
+    import numpy as np
+    import pandas as pd
+
+    # Synthetic profiles frame: 81 clusters x 10 canonical items
+    # (810 rows), splits 20 dev / 36 cal / 25 test, so both
+    # designs build registries with the real fold sizes
+    # (A81 27/27/27, B61 21/20/20).
+    rng = np.random.default_rng(20261207)
+    rows = []
+    for i in range(81):
+        split = "dev" if i < 20 else ("cal" if i < 56 else "test")
+        for pol in ("yes", "no"):
+            for cond in ("S", "C", "X", "X", "I0"):
+                rows.append({
+                    "cluster_id": f"T67-{i:03d}",
+                    "item_id": f"t67:{i}:{pol}:{cond}",
+                    "condition": cond,
+                    "split": split,
+                    "group": "General",
+                    "proposed_answer": pol,
+                    "q": float(rng.random()),
+                    "q_simple": float(rng.random()),
+                })
+    profiles = pd.DataFrame(rows)
+    # _load_caches is stubbed: no network, no local caches. e3 is
+    # deliberately absent, so the H3a repair must report BLOCKED
+    # (accepted limitation of this synthetic test).
+    monkeypatch.setattr(
+        SCRIPT, "_load_caches",
+        lambda work_dir, cfg: (
+            {"hc_item_profiles.parquet": profiles,
+             "e1_mei_scores.parquet": pd.DataFrame()}, {}))
+    clusters = xf.build_canonical_clusters(profiles)
+    assert len(clusters) == 81
+    work_dir = tmp_path / "work"
+    private_dir = work_dir / "private"
+    private_dir.mkdir(parents=True)
+    manifest_rows = []
+    for design_id in ("A81_RETROSPECTIVE",
+                      "B61_DEV_DISJOINT_AMENDED"):
+        reg = xf.build_fold_registry(clusters, design_id, 20261207)
+        (private_dir / f"fold_registry_{design_id}.json").write_text(
+            json.dumps(reg), encoding="utf-8")
+        manifest_rows.append({"design_id": design_id,
+                              "registry_hash": reg["registry_hash"]})
+    dirs = {k: tmp_path / k for k in
+            ("manifests", "results", "figures", "tables")}
+    for d in dirs.values():
+        d.mkdir(parents=True)
+    (dirs["manifests"] / "n8_fold_manifest.json").write_text(
+        json.dumps({"stage": "N8", "run_id": "test-t67",
+                    "fold_registries": manifest_rows}),
+        encoding="utf-8")
+    cfg = _locked_cfg()
+    cfg["bootstrap_diagnostic_reps"] = 30  # seconds, not minutes
+    result = SCRIPT.run_execute(cfg, "test-t67", work_dir, dirs)
+    # 2 designs x 3 folds x 2 policies; 2 designs x 2 policies.
+    assert len(result["fold_rows"]) == 12
+    assert len(result["pooled_rows"]) == 4
+    assert {r["design_id"] for r in result["fold_rows"]} == {
+        "A81_RETROSPECTIVE", "B61_DEV_DISJOINT_AMENDED"}
+    # The V5 failure was UnboundLocalError at the first use of
+    # boot.make_rng inside the per-design loop; these rows only
+    # exist if that line (and the joint bootstrap) executed.
+    assert len(result["bootstrap_rows"]) == 2
+    for row in result["bootstrap_rows"]:
+        assert row["point_estimate"] is not None
+        assert row["ci_low"] is not None
+        assert row["ci_high"] is not None
+        assert row["n_bootstrap"] == 30
+        assert row["status"] == "valid"
+    assert result["h3a"]["status"] == "BLOCKED"  # no e3 here
+    for name in ("n8_fold_results.csv", "n8_pooled_results.csv",
+                 "n8_bootstrap_diagnostics.csv",
+                 "n8_hypothesis_status.csv", "n8_h3a_repair.csv"):
+        assert (dirs["results"] / name).is_file()
+
+
+# T68: selftest records are in both push lists. Kaggle V5: the
+# audit and freeze push attempts failed with "git pull --rebase
+# failed: You have unstaged changes" because run_selftest
+# rewrites results/n8_unit_tests.csv and
+# results/n8_synthetic_checks.csv, and neither push list included
+# them — the tree stayed dirty at every push.
+def test_t68_selftest_records_in_push_lists(monkeypatch):
+    import inspect
+
+    monkeypatch.chdir(REPO_ROOT)
+    for name in ("results/n8_unit_tests.csv",
+                 "results/n8_synthetic_checks.csv"):
+        assert (REPO_ROOT / name).is_file()
+        ok, reason = automation._is_push_allowed(Path(name))
+        assert ok, reason
+    for fn in (SCRIPT.run_audit, SCRIPT.run_full):
+        src = inspect.getsource(fn)
+        assert "results/n8_unit_tests.csv" in src
+        assert "results/n8_synthetic_checks.csv" in src
