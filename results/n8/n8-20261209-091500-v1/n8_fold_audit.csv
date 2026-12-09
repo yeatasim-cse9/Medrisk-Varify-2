@@ -1,0 +1,3 @@
+design_id,n_clusters,fold_sizes,registry_hash,fold_registry_private_path,seed,total_original_dev
+A81_RETROSPECTIVE,81,"[27, 27, 27]",fc929f2722d16c5263b6fc9e88b260c8e8e5b8a4475c395e77fbd2e47b57c6d0,/kaggle/working/mrv_n8_private/n8-20261209-091500-v1/private/fold_registry_A81_RETROSPECTIVE.json,20261207,20
+B61_DEV_DISJOINT_AMENDED,61,"[21, 20, 20]",959c3abe5d57cd3af43c15d163b6604014d928c8499ee0178d58a5219be1e26f,/kaggle/working/mrv_n8_private/n8-20261209-091500-v1/private/fold_registry_B61_DEV_DISJOINT_AMENDED.json,20261207,0

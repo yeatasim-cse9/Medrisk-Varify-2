@@ -6,9 +6,27 @@
   "source_commit": "2e4e8ecd32d33333fb8a0577b509a2ab4e760519",
   "work_dir": "/kaggle/working/mrv_n8_private/n8-20261209-091500-v1",
   "packages_done": [
-    "N8.01",
-    "N8.03",
-    "N8.04"
+    "N8.05"
   ],
-  "updated_at_utc": "2026-12-09T09:16:31Z"
+  "updated_at_utc": "2026-12-09T09:16:34Z",
+  "fold_registries": [
+    {
+      "design_id": "A81_RETROSPECTIVE",
+      "n_clusters": 81,
+      "fold_sizes": "[27, 27, 27]",
+      "registry_hash": "fc929f2722d16c5263b6fc9e88b260c8e8e5b8a4475c395e77fbd2e47b57c6d0",
+      "fold_registry_private_path": "/kaggle/working/mrv_n8_private/n8-20261209-091500-v1/private/fold_registry_A81_RETROSPECTIVE.json",
+      "seed": 20261207,
+      "total_original_dev": 20
+    },
+    {
+      "design_id": "B61_DEV_DISJOINT_AMENDED",
+      "n_clusters": 61,
+      "fold_sizes": "[21, 20, 20]",
+      "registry_hash": "959c3abe5d57cd3af43c15d163b6604014d928c8499ee0178d58a5219be1e26f",
+      "fold_registry_private_path": "/kaggle/working/mrv_n8_private/n8-20261209-091500-v1/private/fold_registry_B61_DEV_DISJOINT_AMENDED.json",
+      "seed": 20261207,
+      "total_original_dev": 0
+    }
+  ]
 }
