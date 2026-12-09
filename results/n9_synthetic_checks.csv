@@ -1,0 +1,8 @@
+check_id,status,detail
+N9-SYN-COVERAGE-DISTINCT,PASS,coverage=0.1750 retention=0.5000 mean_U=0.5833 (must be three distinct values)
+N9-SYN-QS-EQUIV,PASS,q/s acceptance identical above 0.4; V!=S scores never exceed 0.4 (200 synthetic items)
+N9-SYN-FEASIBILITY,PASS,"min n per k: {0: 39, 1: 58, 2: 75, 3: 91} (expected {0: 39, 1: 58, 2: 75, 3: 91})"
+N9-SYN-CAL-COUNTS,PASS,k=0 crc_exceed=4 final_exceed=0 cert_exceed=0
+N9-SYN-FOLD-HASH,PASS,make_folds deterministic for seed 20261207; seed change changes folds
+N9-SYN-CANDIDATE-BLOCKED,PASS,candidate_allowed(DRAFT config) is False
+N9-SYN-H2-NA,PASS,H2 p NA; Holm PRIMARY_HOLM_PENDING_VALID_INPUTS
