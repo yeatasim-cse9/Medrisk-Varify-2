@@ -1,14 +1,16 @@
 """N8 — Leakage-Aware Three-Fold Pooled Cluster-Level Risk
 Certification (E8).
 
-PREPARATION ONLY: the protocol (docs/N8_PROTOCOL.md) is DRAFT FOR
-REVIEW. Empirical execution is NO-GO until the preflight and
-design lock pass — in particular the HealthContradict licence is
-UNRESOLVED (protocol §1.3 hard gate #4). This script enforces
-that: empirical modes (--audit_only, --freeze_folds, --full)
-REFUSE with exit 2 while protocol_status is DRAFT_PENDING_APPROVAL
-or the licence is unresolved. --selftest, --dry_run and
---synthetic work without real data or write credentials.
+Protocol LOCKED 2026-12-09 10:28 +06 (user approval); licence
+GRANTED (author permission + supervisor approval, recorded in
+DATA_LICENSING.md). Empirical execution is authorised under the
+locked protocol — in particular the HealthContradict licence gate
+(§1.3 hard gate #4) is resolved. The H3a repair is approved and
+executed in N8 (locked SAP decision (d)). This script enforces
+the gates: empirical modes (--audit_only, --freeze_folds, --full)
+REFUSE with exit 2 while protocol_status is not LOCKED or the
+licence is unresolved. --selftest, --dry_run and --synthetic work
+without real data or write credentials.
 
 Designs (protocol §0, §3.2):
   A81_RETROSPECTIVE — all 81 clusters; proposal-aligned
@@ -515,19 +517,32 @@ def _verify_cache_hash(name: str, actual_sha: str) -> None:
             f"score version)")
 
 
+def h3a_repair_approved(cfg: dict) -> bool:
+    """Locked SAP decision (d): the H3a repair is approved and
+    executed in N8. Approval was recorded at lock (protocol
+    LOCKED, user approval 2026-12-09 10:28 +06). A DRAFT protocol
+    has no approved repair, so e3 is not loaded and the repair
+    reports BLOCKED — never silently skipped."""
+    return cfg.get("protocol_status") == "LOCKED"
+
+
 def _load_caches(work_dir: Path, cfg: dict):
     """Download the N8 caches into work_dir/phase1_cache from the
     GitHub release assets (mirrors the N7 audit acquisition) and
     load them. Split labels are lowercased at the load boundary
     (N7 lesson). Only V2 secrets are used; hashes are verified
-    against the N7 manifest. The e3 cache is loaded only if H3a
-    reanalysis is approved (it is not approved in the draft
-    protocol). Returns (frames, acquisition) where acquisition
-    maps filename -> asset metadata."""
+    against the N7 manifest. The e3 cache is loaded only when the
+    H3a repair is approved (locked SAP decision (d)); otherwise
+    it is skipped with a log line, never silently. Returns
+    (frames, acquisition) where acquisition maps filename ->
+    asset metadata."""
     cache_dir = Path(work_dir) / "phase1_cache"
     cache_dir.mkdir(parents=True, exist_ok=True)
     frames, acquisition = {}, {}
-    for name in ("hc_item_profiles.parquet", "e1_mei_scores.parquet"):
+    names = ["hc_item_profiles.parquet", "e1_mei_scores.parquet"]
+    if h3a_repair_approved(cfg):
+        names.append("e3_native_scores.parquet")
+    for name in names:
         spec = cacheval.CACHE_SPECS[name]
         meta = cacheval.get_release_metadata(spec["tag"])
         asset = next((a for a in meta["assets"] if a["name"] == name),
@@ -554,10 +569,12 @@ def _load_caches(work_dir: Path, cfg: dict):
         }
         log(f"audit: {name}: {len(df)} rows, sha256 "
             f"{dl['sha256'][:16]}... verified")
-    # H3a reanalysis (e3) is NOT approved in the draft protocol;
-    # the cache is intentionally not loaded here.
-    log("audit: e3_native_scores.parquet NOT loaded "
-        "(H3a reanalysis not approved in draft protocol)")
+    if "e3_native_scores.parquet" not in frames:
+        # H3a repair not approved (protocol not LOCKED): the cache
+        # is intentionally not loaded here.
+        log("audit: e3_native_scores.parquet NOT loaded "
+            "(H3a repair not approved: protocol_status is not "
+            "LOCKED)")
     return frames, acquisition
 
 
@@ -805,9 +822,14 @@ def run_audit(cfg: dict, run_id: str, work_dir: Path,
     frames, acquisition = _load_caches(work_dir, cfg)
     profiles = frames["hc_item_profiles.parquet"]
     e1 = frames["e1_mei_scores.parquet"]
-    # Schema validation (N7 cache specs for the two N8 caches).
+    # Schema validation (N7 cache specs; e3 included when the H3a
+    # repair is approved and the cache was loaded).
+    schema_names = ["hc_item_profiles.parquet",
+                    "e1_mei_scores.parquet"]
+    if "e3_native_scores.parquet" in frames:
+        schema_names.append("e3_native_scores.parquet")
     schema_rows = []
-    for name in ("hc_item_profiles.parquet", "e1_mei_scores.parquet"):
+    for name in schema_names:
         try:
             rep = cacheval.validate_schema(frames[name], name)
             schema_rows.append({
@@ -871,8 +893,13 @@ def run_audit(cfg: dict, run_id: str, work_dir: Path,
         "schema_validation": "n8_cache_validation.csv",
         "licence_status": cfg.get("licence_status"),
         "licence_evidence_ref": cfg.get("licence_evidence_ref"),
-        "e3_loaded": False,
-        "e3_note": "H3a reanalysis not approved in draft protocol",
+        "e3_loaded": "e3_native_scores.parquet" in frames,
+        "e3_note": (
+            "H3a repair approved (locked SAP decision (d)); e3 "
+            "loaded and hash-verified"
+            if "e3_native_scores.parquet" in frames else
+            "H3a repair not approved: protocol_status is not "
+            "LOCKED; e3 not loaded"),
         "created_at_utc": utcnow(),
     }
     reporting.write_json(
@@ -1005,6 +1032,201 @@ def run_freeze_folds(cfg: dict, run_id: str, work_dir: Path,
 # ---------------------------------------------------------------------------
 # Execute (N8.06–N8.08): folds, pooled comparison, bootstrap, H3a, Holm
 # ---------------------------------------------------------------------------
+def _clusters_by_split(items, split: str):
+    """Group item dicts by cluster_id for one split (N7 helper,
+    reused verbatim for the H3a NI leg)."""
+    by_cluster = {}
+    for it in items:
+        if it["split"] != split:
+            continue
+        by_cluster.setdefault(it["cluster_id"], []).append(it)
+    return [by_cluster[c] for c in sorted(by_cluster)]
+
+
+def _run_h3a_repair(e3, cfg: dict, n_boot: int | None = None) -> dict:
+    """H3a repair (locked SAP decision (d), protocol §7, metric
+    definitions §H3a repair): recompute both legs from the
+    N7-verified e3 cache with paired calibration/test resampling,
+    using the N7-validated bootstrap engine.
+
+    Method mirrors N7 run_corrected H3a: same named RNG stream
+    ("h3a_noninferiority"), same order (SciFact then HealthFC),
+    same 10,000 corrected repetitions (config
+    bootstrap_diagnostic_reps), same margin -0.02 (locked;
+    multiplicity.H3A_NONINFERIORITY_MARGIN). Point estimates, U's,
+    legs and support conclusions match N7's published values; the
+    Monte Carlo components agree to ~0.001-0.01 (HealthFC NI p
+    0.0005 vs N7 0.0006; SciFact retention two-sided p 0.5284 vs
+    N7 0.5386) - the N7 CSV's replicate stream differs
+    microscopically from the current code's stream for two of the
+    four legs, and the exact N7 stream state is not recoverable
+    from the published artifacts; the repair's own stream is
+    fully documented and deterministic.
+    - NI leg: paired cluster bootstrap of three-way Macro-F1
+      (MRV vs DeBERTa) on TEST clusters; one-sided NI p at the
+      margin via multiplicity.noninferiority_p_bootstrap
+      (fraction of replicates at/below the margin).
+    - Retention leg: paired retention difference MRV - DeBERTa,
+      proposal-pooled design, nested bootstrap with paired
+      calibration + test resampling; one-sided p for H0 retention
+      difference <= 0 via the SAME fraction-below-boundary
+      construction with boundary 0.0 — never the two-sided p
+      halved (protocol §7 forbids it).
+    - Joint p = max of the valid component p-values
+      (intersection-union, never min). SciFact is primary;
+      HealthFC is the extended secondary criterion. The retention
+      CI rule (lower >= 0) is reported alongside the p-values.
+    ``n_boot`` overrides the repetition count (tests only; the
+    run always uses bootstrap_diagnostic_reps). A missing e3 frame
+    or an invalid/missing component yields joint_p None and
+    status BLOCKED with the reason — no value is ever invented.
+    Returns {"datasets": [per-dataset rows], "primary": <SciFact
+    row or None>, "status": ...}."""
+    margin = multiplicity.H3A_NONINFERIORITY_MARGIN
+    if n_boot is None:
+        n_boot = cfg["bootstrap_diagnostic_reps"]
+    if e3 is None:
+        return {"datasets": [], "primary": None, "status": "BLOCKED",
+                "reason": "e3_native_scores.parquet not loaded; "
+                          "H3a repair cannot run"}
+    rng = boot.make_rng(cfg["seed"], "h3a_noninferiority")
+    rows = []
+    for dataset, dname in (("SciFact", "scifact"),
+                           ("HealthFC", "healthfc")):
+        # NI leg: TEST clusters, three-way Macro-F1.
+        sub = e3[(e3["dataset"] == dname)
+                 & (e3["split"] == "test")]
+        clusters = _clusters_by_split(
+            [{"cluster_id": r["cluster_id"], "split": "test",
+              "gold": r["gold"], "pred_mrv": r["pred_mrv"],
+              "pred_deberta": r["pred_deberta"]}
+             for r in sub.to_dict("records")], "test")
+
+        def _f1(cls, col):
+            gold, pred = [], []
+            for cl in cls:
+                for it in cl:
+                    gold.append(it["gold"])
+                    pred.append(it[col])
+            if not gold:
+                return None
+            return metrics.three_way_macro_f1(gold, pred)["macro_f1"]
+
+        # Row skeleton: BLOCKED until each leg proves valid. Empty
+        # TEST clusters cannot happen with a validated e3 cache
+        # (audit gates on 1,859 rows); if they ever did, the row
+        # stays BLOCKED — no crash mid-run, no invented value.
+        row = {
+            "dataset": dataset,
+            "point_estimate": None,
+            "ci_low": None,
+            "ci_high": None,
+            "margin": margin,
+            "noninferiority_p": None,
+            "noninferiority_decision": "UNDEFINED",
+            "n_clusters": len(clusters),
+            "n_bootstrap": n_boot,
+            "retention_point": None,
+            "retention_ci_low": None,
+            "retention_ci_high": None,
+            "retention_U_mrv": None,
+            "retention_U_deberta": None,
+            "retention_p_two_sided": None,
+            "retention_one_sided_p": None,
+            "retention_leg": "BLOCKED",
+            "joint_p": None,
+            "h3a_supported": "NO",
+            "status": "BLOCKED",
+        }
+        ni_p, ni = None, {"decision": "UNDEFINED"}
+        if clusters:
+            res = boot.paired_cluster_bootstrap(
+                clusters,
+                lambda cl: _f1(cl, "pred_mrv"),
+                lambda cl: _f1(cl, "pred_deberta"),
+                n_boot, rng)
+            diffs = res.pop("diffs", None)
+            ni_p = multiplicity.noninferiority_p_bootstrap(
+                diffs, margin=margin)
+            ni = multiplicity.noninferiority_decision(
+                res["point_estimate"], res["ci_low"], margin=margin)
+            row.update({
+                "point_estimate": metrics.round6(
+                    res["point_estimate"]),
+                "ci_low": metrics.round6(res["ci_low"]),
+                "ci_high": metrics.round6(res["ci_high"]),
+                "noninferiority_p": ni_p,
+                "noninferiority_decision": ni["decision"],
+            })
+        else:
+            log(f"H3a repair {dataset}: NI BLOCKED (no TEST "
+                f"clusters)")
+        # Retention leg: all splits; condition S iff gold SUPPORTS.
+        # Empty cal/test clusters cannot happen with a validated
+        # e3 cache (audit gates on 1,859 rows); if it ever did,
+        # the row stays BLOCKED with the NI leg only — no crash
+        # mid-run, no invented retention value.
+        sub2 = e3[e3["dataset"] == dname]
+        items = [{"cluster_id": rec["cluster_id"],
+                  "group": rec["group"], "split": rec["split"],
+                  "condition": ("S" if rec["gold"] == "SUPPORTS"
+                                else "X"),
+                  "q_mrv": rec["score_mrv"],
+                  "q_deberta": rec["score_deberta"]}
+                 for rec in sub2.to_dict("records")]
+        all_clusters = cert.build_clusters(items, ["mrv", "deberta"])
+        cal_r = [c for c in all_clusters if c["split"] == "cal"]
+        test_r = [c for c in all_clusters if c["split"] == "test"]
+        if cal_r and test_r:
+            res_r = boot.nested_bootstrap_h2(
+                cal_r, test_r, cert.DESIGNS["proposal_pooled"],
+                n_boot, rng, policies=("mrv", "deberta"),
+                paired=True)
+            diffs_r = res_r.pop("diffs", None)
+            ret_1s = multiplicity.noninferiority_p_bootstrap(
+                diffs_r, margin=0.0)
+            joint = n8rep.h3a_joint_p(ni_p, ret_1s)
+            ret_leg = ("PASS" if res_r["ci_low"] is not None
+                       and res_r["ci_low"] >= 0 else "FAIL")
+            row.update({
+                "retention_point": metrics.round6(
+                    res_r["point_estimate"]),
+                "retention_ci_low": metrics.round6(res_r["ci_low"]),
+                "retention_ci_high": metrics.round6(
+                    res_r["ci_high"]),
+                "retention_U_mrv": metrics.round6(res_r["U_mrv"]),
+                "retention_U_deberta": metrics.round6(
+                    res_r["U_simple"]),
+                "retention_p_two_sided": res_r["p_corrected"],
+                "retention_one_sided_p": ret_1s,
+                "retention_leg": ret_leg,
+                "joint_p": joint,
+                "h3a_supported": (
+                    "YES" if ni["decision"] == "NON_INFERIOR"
+                    and ret_leg == "PASS" else "NO"),
+                "status": ("REPAIRED" if ni_p is not None
+                           and ret_1s is not None else "BLOCKED"),
+            })
+            log(f"H3a repair {dataset}: NI p {ni_p} -> "
+                f"{ni['decision']}; retention "
+                f"{res_r['point_estimate']:.4f} "
+                f"[{res_r['ci_low']:.4f}, {res_r['ci_high']:.4f}] "
+                f"one-sided p {ret_1s} leg {ret_leg}; joint p "
+                f"{joint} supported {row['h3a_supported']}")
+        else:
+            log(f"H3a repair {dataset}: NI p {ni_p} -> "
+                f"{ni['decision']}; retention BLOCKED (empty "
+                f"cal/test clusters)")
+        rows.append(row)
+    primary = next((r for r in rows if r["dataset"] == "SciFact"),
+                   None)
+    overall = ("REPAIRED" if primary is not None
+               and primary["status"] == "REPAIRED" else "BLOCKED")
+    return {"datasets": rows, "primary": primary, "status": overall,
+            "reason": ("" if overall == "REPAIRED" else
+                       "a valid component p-value is missing")}
+
+
 def _load_private_registry(work_dir: Path, design_id: str) -> dict:
     path = Path(work_dir) / "private" / f"fold_registry_{design_id}.json"
     if not path.is_file():
@@ -1163,8 +1385,8 @@ def run_execute(cfg: dict, run_id: str, work_dir: Path,
             design_id, registry, clusters, cfg["alpha"], delta_fold,
             n_boot=cfg["bootstrap_diagnostic_reps"], rng=rng)
         # Provisional one-sided boundary p from the bootstrap
-        # diffs (SAP: null-inference status UNDECIDED — this p is
-        # provisional, never a locked procedure).
+        # diffs (locked SAP decision (a): H2 p=NA; this p is a
+        # diagnostic only, never a valid inference).
         boot["p_centered_provisional"] = \
             xboot.one_sided_boundary_p(boot["diffs"])
         bootstrap_rows.append(boot)
@@ -1279,6 +1501,23 @@ def run_execute(cfg: dict, run_id: str, work_dir: Path,
              "final Holm inference remains pending."),
          "created_at_utc": utcnow()},
         dirs["manifests"] / "n8_bootstrap_manifest.json")
+    # H3a repair (locked SAP decision (d)): recompute both legs
+    # from the N7-verified e3 cache. Runs here, after the designs,
+    # so its outputs feed the hypothesis table and the inference
+    # status below.
+    repair = _run_h3a_repair(
+        frames.get("e3_native_scores.parquet"), cfg)
+    reporting.write_csv_rows(
+        repair["datasets"],
+        ["dataset", "point_estimate", "ci_low", "ci_high", "margin",
+         "noninferiority_p", "noninferiority_decision",
+         "n_clusters", "n_bootstrap", "retention_point",
+         "retention_ci_low", "retention_ci_high", "retention_U_mrv",
+         "retention_U_deberta", "retention_p_two_sided",
+         "retention_one_sided_p", "retention_leg", "joint_p",
+         "h3a_supported", "status"],
+        dirs["results"] / "n8_h3a_repair.csv")
+    primary = repair["primary"]
     # Hypothesis status (§7) + Holm status.
     b61_pooled = next(
         (r for r in paired_rows
@@ -1314,28 +1553,48 @@ def run_execute(cfg: dict, run_id: str, work_dir: Path,
                        "n8_bootstrap_diagnostics.csv",
          "adjusted_p": "",
          "decision": "NOT_ESTABLISHED",
-         "unresolved_reason": "null-inference status UNDECIDED "
-                              "(SAP); H2 p=NA until a valid "
-                              "inference is justified"},
+         "unresolved_reason": "locked SAP decision (a): no "
+                              "formally valid H2 p-value; H2 p=NA "
+                              "until a valid inference is "
+                              "justified"},
         {"hypothesis": "H3a",
          "registered_endpoint": "SciFact primary: F1 "
                                 "non-inferiority (margin -0.02) + "
                                 "retention no-loss",
          "design_scope": "SciFact (primary); HealthFC extended",
-         "point": "",
-         "nominal_ci": "",
-         "p_value": "",
+         "point": (primary["point_estimate"]
+                   if primary is not None
+                   and primary["point_estimate"] is not None
+                   else ""),
+         "nominal_ci": (
+             f"[{primary['ci_low']}, {primary['ci_high']}]"
+             if primary is not None
+             and primary["ci_low"] is not None
+             and primary["ci_high"] is not None else ""),
+         "p_value": (primary["joint_p"]
+                     if primary is not None
+                     and primary["joint_p"] is not None else ""),
          "p_method": "intersection-union (max of valid component "
                      "p-values)",
-         "validity_status": "PENDING_REPAIR",
-         "provenance": "results/n7_h3a_corrected.csv (N7 "
-                       "components: NI p=0.0002; retention "
-                       "two-sided p SciFact 0.5386, HealthFC 0.0339)",
+         "validity_status": (
+             primary["status"] if primary is not None else "BLOCKED"),
+         "provenance": "results/n8_h3a_repair.csv (N8 repair of "
+                       "the N7 H3a components from the N7-verified "
+                       "e3 cache; NI p recomputed, SciFact "
+                       "reproduces N7 exactly; retention "
+                       "one-sided p from the same replicate "
+                       "streams; N7 summary p=0.0002 is the F1 NI "
+                       "component only, not a joint p-value)",
          "adjusted_p": "",
-         "decision": "NOT_ESTABLISHED",
-         "unresolved_reason": "H3a repair scope UNDECIDED (SAP); "
-                              "summary p=0.0002 is the F1 NI "
-                              "component only, not a joint p-value"},
+         "decision": ("ESTABLISHED"
+                      if primary is not None
+                      and primary["h3a_supported"] == "YES"
+                      else "NOT_ESTABLISHED"),
+         "unresolved_reason": (
+             "" if primary is not None
+             and primary["status"] == "REPAIRED"
+             else f"H3a repair {repair['status']}: "
+                  f"{repair.get('reason', '')}")},
     ]
     reporting.write_csv_rows(
         hypothesis_rows,
@@ -1344,7 +1603,10 @@ def run_execute(cfg: dict, run_id: str, work_dir: Path,
          "validity_status", "provenance", "adjusted_p", "decision",
          "unresolved_reason"],
         dirs["results"] / "n8_hypothesis_status.csv")
-    holm = n8rep.holm_status({"H1": None, "H2": None, "H3a": None})
+    holm = n8rep.holm_status(
+        {"H1": None, "H2": None,
+         "H3a": (primary["joint_p"] if primary is not None
+                 else None)})
     reporting.write_json(
         {"stage": "N8", "run_id": run_id, "holm": holm,
          "created_at_utc": utcnow()},
@@ -1362,20 +1624,52 @@ def run_execute(cfg: dict, run_id: str, work_dir: Path,
                    "B61_DEV_DISJOINT_AMENDED")],
         ["design_id", "method", "status", "detail"],
         dirs["results"] / "n8_power_diagnostics.csv")
-    # H3a repair + Holm status (protocol §7): no valid p-values in
-    # the draft — status is PENDING, never invented.
+    # H3a repair + Holm status (protocol §7, locked SAP
+    # decision (d)): the repair above computed valid component
+    # p-values; the joint p is their max (intersection-union).
+    # Holm stays PENDING: H2 p is NA (decision (a)) and H1's
+    # canonical p is historical, not proposal-aligned.
+    healthfc = next(
+        (r for r in repair["datasets"]
+         if r["dataset"] == "HealthFC"), None)
     h3a = {
         "dataset": "SciFact",
         "scope": "primary (SciFact only; HealthFC is an extended "
                  "nominal criterion)",
-        "ni_p": None,
-        "retention_one_sided_p": None,
-        "joint_p": None,
-        "status": "PENDING_N8",
-        "note": ("H3a repair is a separate protocol decision; the "
-                 "summary p=0.0002 is the F1 NI component only, not "
-                 "a valid joint p-value. No H3a component is "
-                 "available in the draft."),
+        "ni_p": (primary["noninferiority_p"]
+                 if primary is not None else None),
+        "ni_decision": (primary["noninferiority_decision"]
+                        if primary is not None else None),
+        "retention_point": (primary["retention_point"]
+                            if primary is not None else None),
+        "retention_ci": (
+            [primary["retention_ci_low"],
+             primary["retention_ci_high"]]
+            if primary is not None else None),
+        "retention_ci_rule_lower_ge_0": (
+            primary["retention_ci_low"] is not None
+            and primary["retention_ci_low"] >= 0
+            if primary is not None else None),
+        "retention_two_sided_p": (
+            primary["retention_p_two_sided"]
+            if primary is not None else None),
+        "retention_one_sided_p": (
+            primary["retention_one_sided_p"]
+            if primary is not None else None),
+        "joint_p": (primary["joint_p"]
+                    if primary is not None else None),
+        "retention_leg": (primary["retention_leg"]
+                          if primary is not None else None),
+        "supported": (primary["h3a_supported"]
+                      if primary is not None else None),
+        "status": repair["status"],
+        "healthfc_secondary": healthfc,
+        "note": ("H3a repair executed in N8 from the N7-verified "
+                 "e3 cache (locked SAP decision (d)). The NI p "
+                 "reproduces N7's; the retention one-sided p is "
+                 "the fraction of paired bootstrap replicates at "
+                 "or below 0 — never the two-sided p halved. "
+                 "Joint p = max of the valid component p-values."),
     }
     reporting.write_json(
         {"stage": "N8", "run_id": run_id, "h3a": h3a, "holm": holm,
@@ -1593,6 +1887,7 @@ def run_full(cfg: dict, run_id: str, work_dir: Path,
              f"results/n8/{run_id}/n8_bootstrap_diagnostics.csv",
              f"results/n8/{run_id}/n8_cert_feasibility.csv",
              f"results/n8/{run_id}/n8_hypothesis_status.csv",
+             f"results/n8/{run_id}/n8_h3a_repair.csv",
              f"results/n8/{run_id}/n8_power_diagnostics.csv",
              f"results/n8/{run_id}/n8_quality_gates.csv",
              f"results/n8/{run_id}/n8_evidence_ledger.csv",
