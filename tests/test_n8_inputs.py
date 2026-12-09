@@ -32,10 +32,10 @@ def _load_config():
 
 
 # --- Supporting: config validation (protocol §3.3) -------------------
-def test_config_valid_draft_granted():
+def test_config_valid_locked_granted():
     cfg = _load_config()
     assert SCRIPT.validate_config(cfg) == []
-    assert cfg["protocol_status"] == "DRAFT_PENDING_APPROVAL"
+    assert cfg["protocol_status"] == "LOCKED"
     assert cfg["licence_status"] == "GRANTED"
     assert cfg["licence_evidence_ref"] == "DATA_LICENSING.md"
     assert cfg["stage"] == "N8" and cfg["experiment"] == "E8"
@@ -254,9 +254,13 @@ def test_t14_b61_no_dev_either_role():
 # T15: unapproved licensing/protocol blocks empirical runs.
 def test_t15_unapproved_blocks_empirical():
     cfg = _load_config()
-    # DRAFT protocol blocks even with a granted licence.
+    # DRAFT protocol blocks even with a granted licence. Build the
+    # DRAFT case from a copy: the shipped config is LOCKED after the
+    # 2026-12-09 lock, so the live config no longer exercises it.
+    draft = copy.deepcopy(cfg)
+    draft["protocol_status"] = "DRAFT_PENDING_APPROVAL"
     with pytest.raises(SCRIPT.N8Refusal):
-        SCRIPT.require_empirical_allowed(cfg, "full")
+        SCRIPT.require_empirical_allowed(draft, "full")
     # LOCKED protocol with an unresolved licence also blocks.
     locked_unresolved = copy.deepcopy(cfg)
     locked_unresolved["protocol_status"] = "LOCKED"
@@ -284,12 +288,14 @@ def test_closure_preserves_original_gates(tmp_path):
     assert closure["original_n7_quality_gates"][
         "preserved_byte_for_byte"] is True
     assert closure["qg01_n00b_verification"]["status"] == "VERIFIED"
-    # Observed 2026-12-09: the N7 CSV has 79 rows (all passed),
-    # not 80 — a recording gap, recorded honestly as MISMATCH.
-    assert closure["qg22_unit_test_rerun"]["n_rows"] == 79
-    assert closure["qg22_unit_test_rerun"]["n_passed"] == 79
-    assert closure["qg22_unit_test_rerun"]["status"] == "MISMATCH"
-    assert "79" in closure["qg22_unit_test_rerun"]["note"]
+    # Verified 2026-12-09: the N7 CSV on GitHub records 80 rows (all
+    # passed), matching the 80 pytest tests. An earlier stale local
+    # copy had 79 rows; it was refreshed from the verified GitHub
+    # copy, so there is no recording gap.
+    assert closure["qg22_unit_test_rerun"]["n_rows"] == 80
+    assert closure["qg22_unit_test_rerun"]["n_passed"] == 80
+    assert closure["qg22_unit_test_rerun"]["status"] == "VERIFIED"
+    assert "80" in closure["qg22_unit_test_rerun"]["note"]
     assert closure["qg22_unit_test_rerun"][
         "rerun_at_n8_source_commit"] == {"passed": 80, "failed": 0,
                                          "skipped": 0}
