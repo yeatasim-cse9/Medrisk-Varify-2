@@ -108,3 +108,14 @@ Required outputs: `results/n8_fold_results.csv` (12 rows, §5.3 columns), `resul
 ## Lock record
 
 Locked 2026-12-09 (prep verified 10:54 +06; user approval 10:28 +06). Input hashes (N7-verified): `hc_item_profiles.parquet` SHA-256 `e61efb9ecbdd9e371fb58cece8c35417f3880dc16e19e5347fe3f0e7451e532f`; `e1_mei_scores.parquet` `4f1b096a4ec1ebe763246acdb1dfd2243472b09147f00a616e499c606a857494`; `e3_native_scores.parquet` (H3a repair only) `2eb70fe785dde9c0e1b2f7b3fdcb4bbd1941f8afc4575403f4678ca2f7cae4dd`. V2 commit at lock: the prep+lock upload commits (recorded in CHANGELOG after upload); pre-upload HEAD `3cde2b6b7848a2f42b1a6dadec36bd1dcd4a2101` (tree `2f0caab749ce5a6f6bef7ef14b610ef89f8ad5dd` — the protocol's §1.1 "tree SHA" was in fact this commit SHA; corrected at preparation). Dated amendment acknowledging A81/B61, previous exposure, conditional guarantee and inferential limitations: `PROTOCOL_AMENDMENTS.md` 2026-12-09 entry. Configuration fingerprint (SHA-256, from `--dry_run` after the lock edit): `6f7f59ed6a13ba85` (full value printed by the script; dry run reports config VALID, modes AVAILABLE).
+
+## Dated amendment — N9 (2026-12-09, LOCKED 17:41 +06)
+
+N9 (root-cause analysis + targeted policy refinement, module E9) amends this plan without rewriting it. N9 reuses the N8 designs (A81 retrospective, B61 main amended), folds, and frozen policies; it adds only diagnostics and a decision gate — no new formal inference. Key N9 statistical positions (full text: `docs/N9_PROTOCOL.md` Amendment 7, `docs/N9_METRIC_DEFINITIONS.md`, `docs/N9_INFERENCE_LIMITATIONS.md`):
+
+- **Coverage correction (N8 erratum):** N8's published "coverage" was supported-item retention (`acc_s / sup_tot`). Correct all-item coverage is `total_accepted / total_items`: pooled A81 12/810 = 0.0148148148, B61 10/610 = 0.0163934426; fold-0 A81 12/270, B61 10/210. Corrected values live under `results/n9/`; N8 historical files are immutable (`docs/N8_ERRATA.md`).
+- **Calibration counts:** N8's `cal_any_error_count` is CRC exceedances (A81 = 4, B61 = 3 every fold/policy). N9 reports `_crc` / `_final` / `_cert` counts separately.
+- **H2 formal p stays NA; Holm stays PENDING.** Joint-fold bootstrap intervals are diagnostic only ("empirical bootstrap diagnostic interval").
+- **H3a joint p-values are nominal/approximate** (uncentered percentile-tail from `noninferiority_p_bootstrap`): SciFact 0.2977 NOT supported, HealthFC 0.0105 supported. Point estimates and nominal intervals are preserved; no new Holm result.
+- **Candidate:** none registered (`candidate_amendment_sha: ""`); replay blocked until a separate amendment lock. N9 ends at the N9.09 decision (STOP_AND_REPORT / DESIGN_REFINEMENT / TARGETED_INFERENCE_REQUIRED).
+- N9 locked config fingerprint `1185a05556da494f`; approved protocol SHA-256 `e55ac09bff518b90036acb7c2a16e85600c9748a6b37ab5b14f0cbd5e3d4cf88`.
