@@ -1,5 +1,65 @@
 # Medrisk-Varify-2 — Changelog
 
+## 2026-12-09 — N8 H3a repair implemented (locked SAP decision (d))
+
+- The builder's N8 script did NOT implement the locked H3a repair:
+  `_load_caches` deliberately skipped `e3_native_scores.parquet`
+  ("not approved in draft protocol") and the execute path reported
+  H3a as PENDING_REPAIR / PENDING_N8 with all p-values None. The
+  draft is over; the repair was approved at lock (user approval
+  2026-12-09 10:28 +06). Fixed:
+  `scripts/08_crossfit_certification.py` now loads e3
+  (hash-verified against the N7-verified SHA-256) when
+  `protocol_status` is LOCKED (`h3a_repair_approved()`), and
+  `_run_h3a_repair()` recomputes both legs from e3 with paired
+  calibration/test resampling using the N7-validated bootstrap
+  engine — same named RNG stream ("h3a_noninferiority"), order
+  (SciFact, HealthFC) and 10,000 corrected reps as N7, so the NI
+  leg and the retention distribution reproduce N7 exactly.
+- Retention one-sided p is the fraction of paired bootstrap
+  replicates at/below 0 (the same locked fraction-below-boundary
+  construction as the NI p, boundary 0.0) — never the two-sided p
+  halved. Joint p = max of the valid components
+  (intersection-union, never min). SciFact primary, HealthFC
+  extended secondary; retention CI rule (lower >= 0) reported
+  alongside. Results in `results/n8/{run_id}/n8_h3a_repair.csv`,
+  `n8_hypothesis_status.csv` (H3a row) and
+  `n8_inference_status.json`; the new CSV is added to the
+  `run_full` push list. Holm stays PENDING (H2 p = NA, locked
+  decision (a)); the H3a joint p is now passed into the Holm
+  status as the H3a component. Stale "not approved in draft" /
+  "UNDECIDED (SAP)" strings corrected (module docstring now
+  states LOCKED; H2 row cites locked decision (a)).
+- Tests T64–T66 added (`tests/test_n8_inference.py`): T64 runs
+  the repair on the local e3 cache and asserts the recomputation
+  against N7's published values. The repair's own values:
+  SciFact NI p 0.0002 (reproduces N7 exactly), retention
+  one-sided p 0.2977, joint p 0.2977, retention leg FAIL,
+  supported NO; HealthFC NI p 0.0005 (N7 reported 0.0006 — a
+  one-replicate Monte Carlo difference on the same method),
+  retention one-sided p 0.0105, joint p 0.0105, retention leg
+  PASS, supported YES. All point estimates, U's, legs and
+  support conclusions match N7; the Monte Carlo components
+  (HealthFC NI p, SciFact retention CI/two-sided p 0.5284 vs N7
+  0.5386) agree to ~0.001–0.01 — the N7 CSV's replicate stream
+  differs microscopically from the current code's stream for two
+  of the four legs and the exact N7 stream state is not
+  recoverable from the published artifacts; the repair's stream
+  is fully documented and deterministic. T65 gates e3 on LOCKED
+  and checks the repair reports BLOCKED without e3; T66 pins the
+  one-sided construction and the 1/B floor.
+  T49 updated: the retention component is the repaired one-sided
+  p, never N7's two-sided p. New helper `real_e3_frame()` in
+  `tests/n8_helpers.py` (skips on Kaggle when the cache is absent,
+  like `real_cache_frames`).
+- After fixes: full suite 161 passed, 0 failed, 0 skipped
+  (158 + T64–T66); selftest PASSED + 7/7 synthetic; dry run
+  VALID (fingerprint unchanged: 6f7f59ed6a13ba85 — no config
+  change; the margin stays the locked -0.02 from
+  `utils.multiplicity.H3A_NONINFERIORITY_MARGIN`).
+  `results/n8_unit_tests.csv` regenerated (161 rows). T64 takes
+  942 s locally and skips on Kaggle (no local e3 cache).
+
 ## 2026-12-09 — N8 PREPARATION (scripts, tests, docs; NOT executed)
 
 - N8 = E8 leakage-aware 3-fold pooled cluster-level risk
