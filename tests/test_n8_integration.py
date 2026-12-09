@@ -476,3 +476,29 @@ def test_t68_selftest_records_in_push_lists(monkeypatch):
         src = inspect.getsource(fn)
         assert "results/n8_unit_tests.csv" in src
         assert "results/n8_synthetic_checks.csv" in src
+
+
+# T69: update_checkpoint inserts a table row for a known step that
+# has no row yet (N7 V6 / N8 V7: the run warned "no table row" and
+# appended only a log line, so the stage table never showed the
+# step DONE). An unknown step still gets log-only treatment.
+def test_t69_update_checkpoint_inserts_missing_row(tmp_path):
+    ckpt = tmp_path / "CHECKPOINT.md"
+    ckpt.write_text(automation._CHECKPOINT_TEMPLATE.format(
+        date="2026-12-09"), encoding="utf-8")
+    assert "| N8 |" not in ckpt.read_text()
+    automation.update_checkpoint(
+        "N8", "DONE", 0.0, "manifests/n8/test.json", "test note",
+        "test log", checkpoint_path=ckpt)
+    text = ckpt.read_text()
+    row = next(l for l in text.splitlines() if l.startswith("| N8 |"))
+    assert "[x] DONE" in row
+    assert "manifests/n8/test.json" in row
+    assert "test note" in row
+    # Unknown step: no row inserted, log line only.
+    automation.update_checkpoint(
+        "N99", "DONE", 0.0, "x.json", "note", "log",
+        checkpoint_path=ckpt)
+    assert not any(l.startswith("| N99 |")
+                   for l in ckpt.read_text().splitlines())
+    assert "[N99] log" in ckpt.read_text()
