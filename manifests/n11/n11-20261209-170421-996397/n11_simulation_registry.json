@@ -1,0 +1,93 @@
+{
+  "stage": "N11",
+  "run_id": "n11-20261209-170421-996397",
+  "seed": 20261207,
+  "scenarios": {
+    "identical": {
+      "gamma": 0.0,
+      "epsilon": 0.0,
+      "h_coef": 0.7,
+      "contamination_p": 0.0,
+      "contamination_value": 0.98,
+      "round_decimals": null,
+      "shift_mu_n": 0.0,
+      "description": "identical policies (gamma=0, epsilon=0)"
+    },
+    "improved_ordering": {
+      "gamma": 0.4,
+      "epsilon": 0.05,
+      "h_coef": 0.7,
+      "contamination_p": 0.0,
+      "contamination_value": 0.98,
+      "round_decimals": null,
+      "shift_mu_n": 0.0,
+      "description": "improved ordering (gamma=.4, epsilon=.05)"
+    },
+    "adverse_cost": {
+      "gamma": 0.2,
+      "epsilon": 0.5,
+      "h_coef": 0.7,
+      "contamination_p": 0.0,
+      "contamination_value": 0.98,
+      "round_decimals": null,
+      "shift_mu_n": 0.0,
+      "description": "adverse support cost (gamma=.2, epsilon=.5)"
+    },
+    "tail_contamination": {
+      "gamma": 0.4,
+      "epsilon": 0.05,
+      "h_coef": 0.7,
+      "contamination_p": 0.02,
+      "contamination_value": 0.98,
+      "round_decimals": null,
+      "shift_mu_n": 0.0,
+      "description": "rare non-S high-tail contamination (Bernoulli .02 per cluster -> one non-S score .98 under both policies)"
+    },
+    "tie_saturation": {
+      "gamma": 0.4,
+      "epsilon": 0.05,
+      "h_coef": 0.7,
+      "contamination_p": 0.0,
+      "contamination_value": 0.98,
+      "round_decimals": 1,
+      "shift_mu_n": 0.0,
+      "description": "tie/saturation (all scores rounded to 1 decimal)"
+    },
+    "strong_dependence": {
+      "gamma": 0.4,
+      "epsilon": 0.05,
+      "h_coef": 1.5,
+      "contamination_p": 0.0,
+      "contamination_value": 0.98,
+      "round_decimals": null,
+      "shift_mu_n": 0.0,
+      "description": "within-cluster dependence (shared H stronger, 1.5)"
+    },
+    "distribution_shift": {
+      "gamma": 0.4,
+      "epsilon": 0.05,
+      "h_coef": 0.7,
+      "contamination_p": 0.0,
+      "contamination_value": 0.98,
+      "round_decimals": null,
+      "shift_mu_n": 1.0,
+      "description": "distribution shift (test mu_N + 1, deliberately outside the guarantee)"
+    }
+  },
+  "streams": {
+    "mc_uniform": "n11_mc_uniform",
+    "mc_nonuniform": "n11_mc_nonuniform",
+    "utility": "n11_util_<design>_<scenario>_<n>",
+    "bootstrap_max": "n11_bootstrap_max",
+    "prospective_power": "n11_prospective_power"
+  },
+  "counts": {
+    "mc_reps_uniform": 20000,
+    "mc_reps_nonuniform": 5000,
+    "utility_trials": 2000,
+    "utility_n_test": 1000,
+    "power_trials": 10000
+  },
+  "created_at_utc": "2026-12-09T18:29:23Z",
+  "note": "Synthetic only. No synthetic parameter was fitted to A81/B61 outputs."
+}

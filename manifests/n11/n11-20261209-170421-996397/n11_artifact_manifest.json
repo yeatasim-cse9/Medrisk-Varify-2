@@ -1,0 +1,159 @@
+{
+  "stage": "N11",
+  "run_id": "n11-20261209-170421-996397",
+  "config_fingerprint": "9ef0b3053c95de685313c41e6413432c2b3a421803ef6dc39cca936943ee7140",
+  "created_at_utc": "2026-12-09T18:29:23Z",
+  "files": [
+    {
+      "path": "manifests/n11/n11-20261209-170421-996397/n11_config_manifest.json",
+      "sha256": "22111fdd9e0c61e3d2caae67c130f878c85344e2a1e7221dc6f3e5dad2aecfb0",
+      "bytes": 2721
+    },
+    {
+      "path": "manifests/n11/n11-20261209-170421-996397/n11_decision.json",
+      "sha256": "22594f3e9c3a92b8b5d6525d72315c7c83f0aa6fca5a68c2dca8055cece70cc9",
+      "bytes": 1160
+    },
+    {
+      "path": "manifests/n11/n11-20261209-170421-996397/n11_environment_manifest.json",
+      "sha256": "88ddd95837b4cf114af16a6b9255ba78727e23019c585af8fd9fc23f758d0836",
+      "bytes": 389
+    },
+    {
+      "path": "manifests/n11/n11-20261209-170421-996397/n11_simulation_registry.json",
+      "sha256": "f206005878209d161bf4bc3e7e1e3785b1754fae6b0e2de6fdaefe61d59f4680",
+      "bytes": 2705
+    },
+    {
+      "path": "manifests/n11/n11-20261209-170421-996397/n11_summary.json",
+      "sha256": "dce2cceed4a7c0221247fcf429578365f5f2d80e7cc5fb6da50230faaf66ed9c",
+      "bytes": 812
+    },
+    {
+      "path": "manifests/n11/n11-20261209-170421-996397/n9_review_closure.json",
+      "sha256": "646c5018c4f15ab3834ba93f8640c6018227da964c72bbfa180ff920234d82dd",
+      "bytes": 3872
+    },
+    {
+      "path": "results/n11/n11-20261209-170421-996397/n11_bootstrap_max_diagnostics.csv",
+      "sha256": "7dddbfb07bea9a8ca3c32f1011c216d6ddbfc4e82c07e7eca189d83f1d0678b5",
+      "bytes": 1284
+    },
+    {
+      "path": "results/n11/n11-20261209-170421-996397/n11_certification_mc.csv",
+      "sha256": "2ad8b64e15c2d5e074087efee736b08ccf635b8b12174503f0de2fa54a9b4566",
+      "bytes": 4280
+    },
+    {
+      "path": "results/n11/n11-20261209-170421-996397/n11_certification_regression.csv",
+      "sha256": "ce8522bf1b339d01f18fac1980d7bab0bd7824da1ce90c256396e993a549c384",
+      "bytes": 6748
+    },
+    {
+      "path": "results/n11/n11-20261209-170421-996397/n11_counterexamples.csv",
+      "sha256": "a9e17f4982f7d178d8f9d3b1f9c4eb48b67e8538bf7d12e58721a992f40841dd",
+      "bytes": 2111
+    },
+    {
+      "path": "results/n11/n11-20261209-170421-996397/n11_design_comparison.csv",
+      "sha256": "408508c1d8e3e8f3e00ddc59fe4b6504c41a42697ca859016baab01adcc8479f",
+      "bytes": 1298
+    },
+    {
+      "path": "results/n11/n11-20261209-170421-996397/n11_evidence_ledger.csv",
+      "sha256": "810a82ae5a790e6e4fb527ac5264f7bf13ce5d11f7cab716204d4551beba4f8e",
+      "bytes": 1546
+    },
+    {
+      "path": "results/n11/n11-20261209-170421-996397/n11_feasibility.csv",
+      "sha256": "450aa0d99ab5f352cf2deb4b0db05cb109f10cdd1073f469db5b2fbd2a1e59bf",
+      "bytes": 137
+    },
+    {
+      "path": "results/n11/n11-20261209-170421-996397/n11_feasibility_bounds.csv",
+      "sha256": "0076be8c2713d69dd32a5f3a5a3a149ae34d54d36bb70a7c7d6e018d63155de5",
+      "bytes": 1246
+    },
+    {
+      "path": "results/n11/n11-20261209-170421-996397/n11_gate_bound_checks.csv",
+      "sha256": "ae111a5f3024b40a1d0f3e456fc86b2a517a0d5d22dff27df8e79c18c950bdd2",
+      "bytes": 239
+    },
+    {
+      "path": "results/n11/n11-20261209-170421-996397/n11_gate_closure.csv",
+      "sha256": "d9850f5fc734a4931b8618f91fa28fca941f8da50a7d3c8c9967a6a6644e8012",
+      "bytes": 1448
+    },
+    {
+      "path": "results/n11/n11-20261209-170421-996397/n11_joint_budget_comparison.csv",
+      "sha256": "19aae72e8b8e194b13ecd8ef3678506cc6972313572b8b2188ccacf9bcd8f0d0",
+      "bytes": 221
+    },
+    {
+      "path": "results/n11/n11-20261209-170421-996397/n11_orderstat_exact_checks.csv",
+      "sha256": "1fd0b71d66515a03e21d3c33faf1afe47b8c8b2a1b249f944256be2c61f3c63a",
+      "bytes": 1463
+    },
+    {
+      "path": "results/n11/n11-20261209-170421-996397/n11_prospective_power.csv",
+      "sha256": "c695aad0d204dc5a4dcf05158854897f4a150b59d3d95486395c5ee7fc0ab19d",
+      "bytes": 19083
+    },
+    {
+      "path": "results/n11/n11-20261209-170421-996397/n11_quality_gates.csv",
+      "sha256": "d0ced208ee87914c57a15e98adb71bcd8056257b7f3e86baa24d27185fbacc65",
+      "bytes": 4791
+    },
+    {
+      "path": "results/n11/n11-20261209-170421-996397/n11_quality_gates.json",
+      "sha256": "ea0fd40a578a9e2cffe65c267c8c8b421d7a27d495b75943495af9547bcbcf04",
+      "bytes": 8402
+    },
+    {
+      "path": "results/n11/n11-20261209-170421-996397/n11_tail_stress.csv",
+      "sha256": "e0710ea7eef24a080e991bbedf80ab12a8a09b74f3697a770a937e7e1f30b21b",
+      "bytes": 20627
+    },
+    {
+      "path": "results/n11/n11-20261209-170421-996397/n11_utility_simulation.csv",
+      "sha256": "985131d152cbe21d1b21709598caabeb14c31ac5e0541514721b59a688854ab9",
+      "bytes": 36323
+    },
+    {
+      "path": "figures/n11/n11-20261209-170421-996397/fig_n11_01_min_n_vs_k.pdf",
+      "sha256": "d52b654b862c8caf5fabc9723d6fe23186de3c4f3590e2a07e5dce5d946c01a0",
+      "bytes": 16411
+    },
+    {
+      "path": "figures/n11/n11-20261209-170421-996397/fig_n11_02_sim_vs_exact.pdf",
+      "sha256": "c775e02159a2eef59f40340f467f1cbea02f0e09a3b0ab5cd84b91e7f1fa2d06",
+      "bytes": 17729
+    },
+    {
+      "path": "figures/n11/n11-20261209-170421-996397/fig_n11_03_risk_utility.pdf",
+      "sha256": "c1c232eb918c7a4d083f4393300940004600d9246e4013ec3204c5e13ce99934",
+      "bytes": 16268
+    },
+    {
+      "path": "figures/n11/n11-20261209-170421-996397/fig_n11_04_bootstrap_max.pdf",
+      "sha256": "7d47864d5f11aa2c6b7dca1b07508c41e03257f20be43d386e0ea999be923238",
+      "bytes": 16626
+    },
+    {
+      "path": "figures/n11/n11-20261209-170421-996397/fig_n11_05_power_curves.pdf",
+      "sha256": "80f4d634a14f45d1ee716db1fa5e47b4f402718e493df6c18d7eb64a65bf8d97",
+      "bytes": 17200
+    },
+    {
+      "path": "tables/n11/n11-20261209-170421-996397/n11_feasibility.tex",
+      "sha256": "a8c4c555468acb58886bbe48aa816e7eaf0366ea36582cab139f16324216d51d",
+      "bytes": 382
+    },
+    {
+      "path": "tables/n11/n11-20261209-170421-996397/n11_power.tex",
+      "sha256": "1fea708e5a0ee7c7772a4597e73595ba121fa1d386a0bbe1cf2835c3d54bf0fd",
+      "bytes": 4293
+    }
+  ],
+  "note": "Aggregate-only outputs. No cluster ID lists, no item-level scores, no credentials."
+}

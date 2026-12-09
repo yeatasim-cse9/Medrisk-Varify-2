@@ -1,0 +1,11 @@
+a,b,verdict,bound_holds,s_le_0.4
+0.4,0.4,I,True,True
+0.9,0.1,S,True,
+0.1,0.9,C,True,True
+0.7,0.7,X,True,True
+0.39,0.2,I,True,True
+0.0,0.0,I,True,True
+1.0,0.0,S,True,
+0.0,1.0,C,True,True
+0.5,0.5,I,True,True
+0.35,0.85,C,True,True

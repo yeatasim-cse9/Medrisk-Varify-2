@@ -1,0 +1,30 @@
+gate_id,criterion,status,evidence,detail
+N11-G01,Correct V2 identity and parent read-only isolation,PASS,V2 identity: destination_repo pinned; V2-only secrets (no Phase 1 fallback in utils/automation.py),
+N11-G02,"N11 approval, config lock, synthetic-only scope",PASS,"protocol LOCKED, fingerprint 9ef0b3053c95de68; synthetic-only scope; allow_real_data=false, allow_gpu=false, allow_candidate=false",
+N11-G03,Historical source and report hashes pinned,PASS,"hashes pinned: V2 HEAD 5aef817, N9 exec 2de0f41, N8 artifact cc27978, N9 config fingerprint 1185a05556da494f",
+N11-G04,No real data / candidate / GPU or new annotations in synthetic run,PASS,synthetic run only; real-data mode refuses unconditionally; gpu_budget_hours=0; no candidate,
+N11-G05,Four N8 residual gates classified using exact evidence,PASS,n9_review_closure.json,G12/G19/G20/G23 + N9-G09 classified; historical statuses preserved
+N11-G06,N9-G09 historical failure retained; no false closure,PASS,N9-G09 recorded HISTORICAL_FAIL in the closure manifest; never forced PASS,
+N11-G07,N9 errata and denominators reconciled,PASS,corrected coverage verified against the published N9 corrected pooled CSV,"A81 12/810 = 0.014815, B61 10/610 = 0.016393"
+N11-G08,Primary risk and budget unchanged,PASS,"alpha 0.10, delta_policy 0.05, delta_family 0.10 unchanged from protocol §5",
+N11-G09,IID/exchangeability assumptions and eligible denominator explicit,PASS,IID/exchangeability assumptions stated in utils/n11_theory.py; eligible denominator = clusters with >= 1 non-S item,
+N11-G10,Theorem A proof and tight continuous boundary checked,PASS,n11_feasibility.csv,feasibility table matches verified values; min-n boundaries tight
+N11-G11,Strict tie / reject-all proof and tests,PASS,n11_gate_bound_checks.csv,strict tie / reject-all cases checked
+N11-G12,Expected CRC vs high-prob guarantee distinction,PASS,CRC expected-loss vs high-probability guarantee distinction documented in docs/N11_MATHEMATICAL_PROOFS.md,
+N11-G13,Rank invariance and gate bound proof correct,PASS,rank invariance + gate bound checks,Theorems C and D verified by cases
+N11-G14,Exact binomial table independently verified,PASS,n11_orderstat_exact_checks.csv,binomial CDF cross-checked by an independent recurrence to 1e-12
+N11-G15,"Family allocation valid, alternative contract labelled",PASS,n11_joint_budget_comparison.csv,family budgets D0–D3 arithmetically valid
+N11-G16,No unapproved candidate or best-fold selection,PASS,no candidate run; allow_candidate=false; candidate_approved=false in the decision record,
+N11-G17,Synthetic RNG registry / paired draws reproducible,PASS,named RNG streams via SeedSequence (utils/n11_simulation.named_stream); paired draws share latent H,
+N11-G18,"MC precision, uncertainty and true risk method reported",PASS,n11_certification_mc.csv,Bonferroni-adjusted Clopper-Pearson MC intervals; true risk analytic
+N11-G19,Dependence / shift / tail counterexamples explicit,PASS,n11_counterexamples.csv,dependence / shift / tail counterexamples explicit
+N11-G20,Bootstrap nonregularity diagnostic not formal inference,PASS,n11_bootstrap_max_diagnostics.csv,"bootstrap-max recorded as a diagnostic, not formal inference"
+N11-G21,D1 prospective power design and valid conditional inference,PASS,n11_prospective_power.csv,"Hoeffding conditional inference; power at the boundary is ~0.5, never promised >= 0.8"
+N11-G22,Fresh data feasibility verified or BLOCKED explicitly,BLOCKED,no dataset verdict in this synthetic-only run,fresh-data feasibility: dataset verdict TO BE DETERMINED by the run's metadata / literature checks; D1 criteria are defined in docs/N11_PROSPECTIVE_CALIBRATION_PLAN.md
+N11-G23,H1/H2/H3a and Holm no invalid substitution,PASS,H1/H2/H3a and Holm: no invalid substitution; H2 p=NA retained; Holm PRIMARY_HOLM_PENDING_VALID_INPUTS,
+N11-G24,Regression tests and end-to-end smoke,PASS,results/n11_unit_tests.csv,full local suite + synthetic checks
+N11-G25,"Actual CPU runtime, 0 GPU h",PASS,"CPU only, 0 GPU-h; runtime recorded in the run state",
+N11-G26,Public artifacts aggregate-only; no credentials or restricted data,PASS,public artifacts aggregate-only; fold-registry public view strips ID lists (utils/n11_theory.fold_registry_public_view); no credentials in outputs,
+N11-G27,Versioned artifact hash/readback (if approved upload),NOT_RUN,no approved upload in --full_synthetic,versioned artifact hash/readback happens only under --publish_verified
+N11-G28,Checkpoint row insertion and Telegram status (if approved),NOT_RUN,no approved push/Telegram in --full_synthetic,checkpoint row + Telegram happen only under --publish_verified
+N11-G29,"Clear final decision, scientific limitations and stop criterion",PASS,decision record written with human_review_required=true,

@@ -1,0 +1,5 @@
+method,per_policy_delta,per_fold_delta,family_total,k_at_n54,k_at_n40,feasible_n54_k1
+D0,0.05,0.016666666666666666,0.1,0,0,False
+D1,0.05,,0.1,1,0,True
+D2,,0.03333333333333333,0.1,1,0,True
+D3,0.05,0.025,0.05,1,0,True

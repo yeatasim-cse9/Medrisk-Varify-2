@@ -1,0 +1,6 @@
+method,role,per_policy_delta,per_fold_delta,family_total,feasible_k1_at_n54,feasible_k1_at_n40,notes
+D0,"reference: registered three-fold, separate per-policy thresholds",0.05,0.016666666666666666,0.1,False,False,"6 events, union <= .10; per-policy across folds <= .05; A81 retrospective, B61 amended"
+D1,"RECOMMENDED prospective amendment: one frozen independent calibration set, one untouched test set, two separate policies",0.05,,0.1,True,False,"no per-fold multiplicity (one fixed deployed pair); feasibility n>=46 for k>=1, preferred >=76 for k>=3; do NOT split seen B61"
+D2,"theory-only comparator: joint envelope, common threshold",0.1,0.03333333333333333,0.1,True,False,"at joint delta .10/3 the per-policy across-folds bound is only .10, NOT .05; cannot replace D0/D1 if per-policy .05 is mandatory"
+D3,arithmetic only: deterministic unequal allocation,0.05,0.025,0.05,True,False,"e.g. A81 (.025,.0125,.0125); B61 n40/41 cannot k=1 even at .05; not recommended for empirical replay now"
+D4,"literature: Learn-then-Test (Angelopoulos et al., arXiv:2110.01052) — NOT an invented algorithm",,,,,,"fixed-candidate exact lower-tail p = B(K; n, alpha); family-wise correction before choosing certified candidates; mathematical demonstration only unless a separate protocol is approved"

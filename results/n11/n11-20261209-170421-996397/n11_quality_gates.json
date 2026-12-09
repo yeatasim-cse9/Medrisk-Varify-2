@@ -1,0 +1,226 @@
+{
+  "stage": "N11",
+  "run_id": "n11-20261209-170421-996397",
+  "gates": [
+    {
+      "gate_id": "N11-G01",
+      "criterion": "Correct V2 identity and parent read-only isolation",
+      "status": "PASS",
+      "evidence": "V2 identity: destination_repo pinned; V2-only secrets (no Phase 1 fallback in utils/automation.py)",
+      "detail": ""
+    },
+    {
+      "gate_id": "N11-G02",
+      "criterion": "N11 approval, config lock, synthetic-only scope",
+      "status": "PASS",
+      "evidence": "protocol LOCKED, fingerprint 9ef0b3053c95de68; synthetic-only scope; allow_real_data=false, allow_gpu=false, allow_candidate=false",
+      "detail": ""
+    },
+    {
+      "gate_id": "N11-G03",
+      "criterion": "Historical source and report hashes pinned",
+      "status": "PASS",
+      "evidence": "hashes pinned: V2 HEAD 5aef817, N9 exec 2de0f41, N8 artifact cc27978, N9 config fingerprint 1185a05556da494f",
+      "detail": ""
+    },
+    {
+      "gate_id": "N11-G04",
+      "criterion": "No real data / candidate / GPU or new annotations in synthetic run",
+      "status": "PASS",
+      "evidence": "synthetic run only; real-data mode refuses unconditionally; gpu_budget_hours=0; no candidate",
+      "detail": ""
+    },
+    {
+      "gate_id": "N11-G05",
+      "criterion": "Four N8 residual gates classified using exact evidence",
+      "status": "PASS",
+      "evidence": "n9_review_closure.json",
+      "detail": "G12/G19/G20/G23 + N9-G09 classified; historical statuses preserved"
+    },
+    {
+      "gate_id": "N11-G06",
+      "criterion": "N9-G09 historical failure retained; no false closure",
+      "status": "PASS",
+      "evidence": "N9-G09 recorded HISTORICAL_FAIL in the closure manifest; never forced PASS",
+      "detail": ""
+    },
+    {
+      "gate_id": "N11-G07",
+      "criterion": "N9 errata and denominators reconciled",
+      "status": "PASS",
+      "evidence": "corrected coverage verified against the published N9 corrected pooled CSV",
+      "detail": "A81 12/810 = 0.014815, B61 10/610 = 0.016393"
+    },
+    {
+      "gate_id": "N11-G08",
+      "criterion": "Primary risk and budget unchanged",
+      "status": "PASS",
+      "evidence": "alpha 0.10, delta_policy 0.05, delta_family 0.10 unchanged from protocol \u00a75",
+      "detail": ""
+    },
+    {
+      "gate_id": "N11-G09",
+      "criterion": "IID/exchangeability assumptions and eligible denominator explicit",
+      "status": "PASS",
+      "evidence": "IID/exchangeability assumptions stated in utils/n11_theory.py; eligible denominator = clusters with >= 1 non-S item",
+      "detail": ""
+    },
+    {
+      "gate_id": "N11-G10",
+      "criterion": "Theorem A proof and tight continuous boundary checked",
+      "status": "PASS",
+      "evidence": "n11_feasibility.csv",
+      "detail": "feasibility table matches verified values; min-n boundaries tight"
+    },
+    {
+      "gate_id": "N11-G11",
+      "criterion": "Strict tie / reject-all proof and tests",
+      "status": "PASS",
+      "evidence": "n11_gate_bound_checks.csv",
+      "detail": "strict tie / reject-all cases checked"
+    },
+    {
+      "gate_id": "N11-G12",
+      "criterion": "Expected CRC vs high-prob guarantee distinction",
+      "status": "PASS",
+      "evidence": "CRC expected-loss vs high-probability guarantee distinction documented in docs/N11_MATHEMATICAL_PROOFS.md",
+      "detail": ""
+    },
+    {
+      "gate_id": "N11-G13",
+      "criterion": "Rank invariance and gate bound proof correct",
+      "status": "PASS",
+      "evidence": "rank invariance + gate bound checks",
+      "detail": "Theorems C and D verified by cases"
+    },
+    {
+      "gate_id": "N11-G14",
+      "criterion": "Exact binomial table independently verified",
+      "status": "PASS",
+      "evidence": "n11_orderstat_exact_checks.csv",
+      "detail": "binomial CDF cross-checked by an independent recurrence to 1e-12"
+    },
+    {
+      "gate_id": "N11-G15",
+      "criterion": "Family allocation valid, alternative contract labelled",
+      "status": "PASS",
+      "evidence": "n11_joint_budget_comparison.csv",
+      "detail": "family budgets D0\u2013D3 arithmetically valid"
+    },
+    {
+      "gate_id": "N11-G16",
+      "criterion": "No unapproved candidate or best-fold selection",
+      "status": "PASS",
+      "evidence": "no candidate run; allow_candidate=false; candidate_approved=false in the decision record",
+      "detail": ""
+    },
+    {
+      "gate_id": "N11-G17",
+      "criterion": "Synthetic RNG registry / paired draws reproducible",
+      "status": "PASS",
+      "evidence": "named RNG streams via SeedSequence (utils/n11_simulation.named_stream); paired draws share latent H",
+      "detail": ""
+    },
+    {
+      "gate_id": "N11-G18",
+      "criterion": "MC precision, uncertainty and true risk method reported",
+      "status": "PASS",
+      "evidence": "n11_certification_mc.csv",
+      "detail": "Bonferroni-adjusted Clopper-Pearson MC intervals; true risk analytic"
+    },
+    {
+      "gate_id": "N11-G19",
+      "criterion": "Dependence / shift / tail counterexamples explicit",
+      "status": "PASS",
+      "evidence": "n11_counterexamples.csv",
+      "detail": "dependence / shift / tail counterexamples explicit"
+    },
+    {
+      "gate_id": "N11-G20",
+      "criterion": "Bootstrap nonregularity diagnostic not formal inference",
+      "status": "PASS",
+      "evidence": "n11_bootstrap_max_diagnostics.csv",
+      "detail": "bootstrap-max recorded as a diagnostic, not formal inference"
+    },
+    {
+      "gate_id": "N11-G21",
+      "criterion": "D1 prospective power design and valid conditional inference",
+      "status": "PASS",
+      "evidence": "n11_prospective_power.csv",
+      "detail": "Hoeffding conditional inference; power at the boundary is ~0.5, never promised >= 0.8"
+    },
+    {
+      "gate_id": "N11-G22",
+      "criterion": "Fresh data feasibility verified or BLOCKED explicitly",
+      "status": "BLOCKED",
+      "evidence": "no dataset verdict in this synthetic-only run",
+      "detail": "fresh-data feasibility: dataset verdict TO BE DETERMINED by the run's metadata / literature checks; D1 criteria are defined in docs/N11_PROSPECTIVE_CALIBRATION_PLAN.md"
+    },
+    {
+      "gate_id": "N11-G23",
+      "criterion": "H1/H2/H3a and Holm no invalid substitution",
+      "status": "PASS",
+      "evidence": "H1/H2/H3a and Holm: no invalid substitution; H2 p=NA retained; Holm PRIMARY_HOLM_PENDING_VALID_INPUTS",
+      "detail": ""
+    },
+    {
+      "gate_id": "N11-G24",
+      "criterion": "Regression tests and end-to-end smoke",
+      "status": "PASS",
+      "evidence": "results/n11_unit_tests.csv",
+      "detail": "full local suite + synthetic checks"
+    },
+    {
+      "gate_id": "N11-G25",
+      "criterion": "Actual CPU runtime, 0 GPU h",
+      "status": "PASS",
+      "evidence": "CPU only, 0 GPU-h; runtime recorded in the run state",
+      "detail": ""
+    },
+    {
+      "gate_id": "N11-G26",
+      "criterion": "Public artifacts aggregate-only; no credentials or restricted data",
+      "status": "PASS",
+      "evidence": "public artifacts aggregate-only; fold-registry public view strips ID lists (utils/n11_theory.fold_registry_public_view); no credentials in outputs",
+      "detail": ""
+    },
+    {
+      "gate_id": "N11-G27",
+      "criterion": "Versioned artifact hash/readback (if approved upload)",
+      "status": "NOT_RUN",
+      "evidence": "no approved upload in --full_synthetic",
+      "detail": "versioned artifact hash/readback happens only under --publish_verified"
+    },
+    {
+      "gate_id": "N11-G28",
+      "criterion": "Checkpoint row insertion and Telegram status (if approved)",
+      "status": "NOT_RUN",
+      "evidence": "no approved push/Telegram in --full_synthetic",
+      "detail": "checkpoint row + Telegram happen only under --publish_verified"
+    },
+    {
+      "gate_id": "N11-G29",
+      "criterion": "Clear final decision, scientific limitations and stop criterion",
+      "status": "PASS",
+      "evidence": "decision record written with human_review_required=true",
+      "detail": ""
+    }
+  ],
+  "summary": {
+    "n_gates": 29,
+    "counts": {
+      "PASS": 26,
+      "BLOCKED": 1,
+      "NOT_RUN": 2
+    },
+    "n_pass": 26,
+    "n_fail": 0,
+    "n_blocked": 1,
+    "n_partial": 0,
+    "n_not_run": 2,
+    "hard_gate_failures": [],
+    "hard_gates_clear": true,
+    "critical_gates_without_pass": [],
+    "critical_complete": true
+  }
+}

@@ -1,0 +1,11 @@
+output,gate_id,evidence,detail
+manifests/n11/<run_id>/n9_review_closure.json,N11-G05,N8 residual gates classified; historical statuses preserved,"G12 CHECK_DEFINED_PRIVATE, G19 HISTORICAL_BLOCKED_VERIFIED_CORRECTION, G20 CODE_VERIFIED_TRACE_NOT_AVAILABLE, G23 HISTORICAL_BLOCKED, N9-G09 HISTORICAL_FAIL"
+results/n11/<run_id>/n11_feasibility.csv,N11-G10,exact feasibility table k=0..5,matches verified values (T11-02)
+results/n11/<run_id>/n11_orderstat_exact_checks.csv,N11-G14,binomial CDF cross-checked by independent recurrence to 1e-12,"n grid x deltas, exact k, prev-n-fails"
+results/n11/<run_id>/n11_certification_mc.csv,N11-G18,"distribution-free MC checks, Bonferroni Clopper-Pearson intervals","uniform 20,000 reps; nonuniform 5,000 reps"
+results/n11/<run_id>/n11_utility_simulation.csv,N11-G19,"paired utility simulation, 7 scenarios","D0 balanced cross-fit + D1 frozen pair; simulated, not a medical result"
+results/n11/<run_id>/n11_bootstrap_max_diagnostics.csv,N11-G20,bootstrap-max diagnostic,"P*(M*=M) ~ 0.632; diagnostic, not formal inference"
+results/n11/<run_id>/n11_counterexamples.csv,N11-G19,counterexamples CE-01..CE-06,analytic / synthetic only
+results/n11/<run_id>/n11_prospective_power.csv,N11-G21,prospective power design (§9),"Hoeffding criteria; power at the boundary is ~0.5, never promised >= 0.8"
+manifests/n11/<run_id>/n11_decision.json,N11-G29,decision record with human_review_required,one of the five §14 decisions
+results/n11_unit_tests.csv,N11-G24,full local pytest suite,N7 + N8 + N9 + N11 tests

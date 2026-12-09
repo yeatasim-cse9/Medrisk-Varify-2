@@ -1,0 +1,72 @@
+{
+  "stage": "N11",
+  "run_id": "n11-20261209-170421-996397",
+  "n8_run_id": "n8-20261209-091500-v1",
+  "n9_run_id": "n9-20261209-123000-v1",
+  "n9_execution_commit": "2de0f41c9a9549e3b2bf9361c7d9a3936d100d82",
+  "created_at_utc": "2026-12-09T18:23:24Z",
+  "fetch_error": "HTTP 404 for manifests/n9/n9-20261209-123000-v1/n8_gate_closure_n9-20261209-123000-v1.json",
+  "gates": {
+    "N8-G12": {
+      "n9_closure_status": "NOT_RUN",
+      "n9_closure_detail": "no reconciliation check defined",
+      "n11_classification": "CHECK_DEFINED_PRIVATE",
+      "note": "N11 defines the private B61/DEV intersection check (counts/hashes only in public evidence); the check itself runs at execution against the pinned N9 fold manifest.",
+      "n11_check": {
+        "check_defined": true,
+        "manifest_counts": null,
+        "counts_match_n9_report": null,
+        "note": "N9 closure manifest could not be fetched; counts NOT_VERIFIABLE in this run."
+      }
+    },
+    "N8-G19": {
+      "n9_closure_status": "BLOCKED",
+      "n9_closure_detail": "historical coverage defect, corrected values in n8_*_corrected",
+      "n11_classification": "HISTORICAL_BLOCKED_VERIFIED_CORRECTION",
+      "note": "Original defect is historical BLOCKED; the corrected denominator is VERIFIED_CORRECTION with replay and N9 CSV references. Never pretend the N8 run was correct.",
+      "n11_check": {
+        "corrected_coverage_present": null,
+        "note": "N9 closure manifest could not be fetched; corrected coverage NOT_VERIFIABLE in this run."
+      }
+    },
+    "N8-G20": {
+      "n9_closure_status": "NOT_RUN",
+      "n9_closure_detail": "shared-draws evidence not found",
+      "n11_classification": "CODE_VERIFIED_TRACE_NOT_AVAILABLE",
+      "note": "Implementation verification (synthetic trace through the pinned crossfit_bootstrap code) is distinct from a historical per-replicate execution trace (not recorded). If the trace is insufficient, keep historical NOT_RUN and do not upgrade bootstrap diagnostic intervals to CIs.",
+      "n11_check": {
+        "shared_draws_proven": true,
+        "integers_calls": 60,
+        "expected_integers_calls": 60,
+        "n_valid_bootstrap": 20,
+        "identical_policies_zero_diff": true,
+        "note": "Implementation verification on synthetic data. The historical N8 per-replicate execution trace was not recorded; the historical gate status therefore stays NOT_RUN."
+      }
+    },
+    "N8-G23": {
+      "n9_closure_status": "BLOCKED",
+      "n9_closure_detail": "BLOCKED_POWER_DESIGN by design",
+      "n11_classification": "HISTORICAL_BLOCKED",
+      "note": "Historical DEV-only power stays blocked. N11 synthetic prospective planning is not a reproduction and cannot retroactively establish power.",
+      "n11_check": {
+        "power_design_exists": true,
+        "design_reference": "N11.08 prospective power design (scripts/11_mathematical_design_refinement.py::run_prospective_power)",
+        "note": "Historical G23 stays BLOCKED (blocked by design in N8, not by error). N11.08 is the forward design; it does not retroactively unblock the historical gate."
+      }
+    },
+    "N9-G09": {
+      "n9_closure_status": "FAIL",
+      "n9_closure_detail": "N8 reconciliation 30 PASS / 2 BLOCKED / 2 NOT_RUN",
+      "n11_classification": "HISTORICAL_FAIL",
+      "note": "Never force PASS. A new stage-specific authorization record may permit synthetic-only work with the limitations acknowledged; real-data work remains NO-GO until a separately approved amendment addresses prerequisites.",
+      "n11_check": {
+        "status": "HISTORICAL_FAIL",
+        "note": "N9-G09 stays HISTORICAL_FAIL. It is never forced PASS. N11 does not re-decide N9-G09."
+      }
+    }
+  },
+  "summary": {
+    "historical": "30 PASS / 2 BLOCKED / 2 NOT_RUN (N9 closure manifest)",
+    "n9_g09": "HISTORICAL_FAIL \u2014 never forced PASS"
+  }
+}

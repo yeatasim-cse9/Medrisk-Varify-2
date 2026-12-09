@@ -1,0 +1,35 @@
+{
+  "stage": "N11",
+  "run_id": "n11-20261209-170421-996397",
+  "decision": "PROSPECTIVE_DESIGN_READY_FOR_REVIEW",
+  "rationale": "proofs and design locked, fresh-data feasibility and power plan established; no empirical run yet",
+  "evidence": {
+    "proofs_complete": true,
+    "fresh_calibration_blocked": false,
+    "tail_refinement_justified": false,
+    "hard_invariant_failed": false,
+    "dataset_verdict": "TO_BE_DETERMINED",
+    "dataset_verdict_note": "No real-data access in this synthetic-only run; the D1 design is complete and ready for review, and the review must settle the fresh-dataset question before any real-data amendment.",
+    "gates_summary": {
+      "n_gates": 29,
+      "counts": {
+        "PASS": 26,
+        "BLOCKED": 1,
+        "NOT_RUN": 2
+      },
+      "n_pass": 26,
+      "n_fail": 0,
+      "n_blocked": 1,
+      "n_partial": 0,
+      "n_not_run": 2,
+      "hard_gate_failures": [],
+      "hard_gates_clear": true,
+      "critical_gates_without_pass": [],
+      "critical_complete": true
+    }
+  },
+  "candidate_approved": false,
+  "candidate_run_id": null,
+  "real_data_authorized": false,
+  "human_review_required": true
+}
