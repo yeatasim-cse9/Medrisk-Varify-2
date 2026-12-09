@@ -1,0 +1,5 @@
+design_id,policy,n_pairs,n_success,success_rate,n_s_released,success_given_s_released,denominator_s_released,undefined
+A81_RETROSPECTIVE,mrv,324,8,0.024691358024691357,6,0.6666666666666666,12,False
+A81_RETROSPECTIVE,simple_a_1mb,324,8,0.024691358024691357,6,0.6666666666666666,12,False
+B61_DEV_DISJOINT_AMENDED,mrv,244,4,0.01639344262295082,4,0.5,8,False
+B61_DEV_DISJOINT_AMENDED,simple_a_1mb,244,4,0.01639344262295082,4,0.5,8,False

@@ -1,0 +1,37 @@
+{
+  "stage": "N9",
+  "run_id": "n9-20261209-123000-v1",
+  "h1_x2": {
+    "scope": "TEST only; S/C/canonical X; X2->X optional; I0 and DUP excluded",
+    "n_test_rows": 342,
+    "x2": {
+      "n_x2_total": 42,
+      "n_clusters_with_x2": 21,
+      "by_polarity": {
+        "yes": 21,
+        "no": 21
+      },
+      "population": [
+        "test"
+      ]
+    },
+    "x2_n_clusters_with_x2": 21,
+    "mrv": {
+      "binary_macro_f1_canonical": 0.574645,
+      "binary_macro_f1_x2_extended": 0.585389,
+      "n_canonical": 200,
+      "n_x2_extended": 242
+    },
+    "deberta": {
+      "binary_macro_f1_canonical": 0.530516,
+      "binary_macro_f1_x2_extended": 0.532687,
+      "n_canonical": 200,
+      "n_x2_extended": 242
+    },
+    "x2_verdict_distribution_mrv": {
+      "X": 24,
+      "S": 18
+    }
+  },
+  "created_at_utc": "2026-12-09T12:30:27Z"
+}

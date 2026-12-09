@@ -1,0 +1,7 @@
+id,name,passed,n_checked,n_failed,max_abs_error
+a,q_le_s_le_simple_le_1,True,810,0,9.489799999984339e-07
+b,nons_verdict_implies_s_le_tau0,True,402,0,0.0
+c,q_gate,True,810,0,0.0
+d,D_zero_iff_single_source,True,810,0,0.0
+e,no_k_inactive,True,810,0,9.489799999984339e-07
+f,q_simple_formula,True,810,0,9.489799999984339e-07

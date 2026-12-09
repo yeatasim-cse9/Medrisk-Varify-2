@@ -1,0 +1,7 @@
+design_id,fold_id,q_policy,s_policy,lambda_crc_q,lambda_crc_s,lambda_final_q,lambda_final_s,crc_equal,final_equal,acceptance_agrees_above_0.4,t_gt_0.4_condition_holds
+A81_RETROSPECTIVE,0,mrv,continuous_s,0.704363,0.704363,0.821432,0.821432,True,True,True,True
+A81_RETROSPECTIVE,1,mrv,continuous_s,0.682557,0.682557,0.96097,0.96097,True,True,True,True
+A81_RETROSPECTIVE,2,mrv,continuous_s,0.704363,0.704363,0.96097,0.96097,True,True,True,True
+B61_DEV_DISJOINT_AMENDED,0,mrv,continuous_s,0.704363,0.704363,0.821432,0.821432,True,True,True,True
+B61_DEV_DISJOINT_AMENDED,1,mrv,continuous_s,0.704363,0.704363,0.96097,0.96097,True,True,True,True
+B61_DEV_DISJOINT_AMENDED,2,mrv,continuous_s,0.643975,0.643975,0.96097,0.96097,True,True,True,True

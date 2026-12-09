@@ -1,0 +1,7 @@
+design_id,policy_a,policy_b,n_clusters,n_accepted_a,n_accepted_b,n_overlap,symmetric_difference_size,overlap_S,overlap_nonS,jaccard,exact_tie_cases
+A81_RETROSPECTIVE,mrv,simple_a_1mb,81,12,12,12,0,6,6,1.0,0
+A81_RETROSPECTIVE,mrv,continuous_s,81,12,12,12,0,6,6,1.0,0
+A81_RETROSPECTIVE,mrv,a_gated,81,12,16,8,12,2,6,0.4,0
+B61_DEV_DISJOINT_AMENDED,mrv,simple_a_1mb,61,10,10,10,0,4,6,1.0,0
+B61_DEV_DISJOINT_AMENDED,mrv,continuous_s,61,10,10,10,0,4,6,1.0,0
+B61_DEV_DISJOINT_AMENDED,mrv,a_gated,61,10,10,8,4,2,6,0.6666666666666666,0
