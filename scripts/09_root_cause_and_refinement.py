@@ -896,6 +896,34 @@ def _load_workdir_caches(work_dir: Path):
     return frames
 
 
+def verify_t69_insertion_fix(auto_mod) -> None:
+    """Functional check that utils/automation.py carries the T69
+    row-insertion fix (N7 V6 / N8 V7 lesson): calling
+    update_checkpoint for a known step with no table row must
+    insert the row instead of appending only a log line. Raises
+    N9Refusal when no row is inserted.
+
+    This MUST be a functional check, not a string probe. The
+    original probe looked for the literal "inserted new table
+    row" in automation.py — but that phrase never appears
+    contiguously in the source (the log message is split across
+    two f-string literals), so the probe false-refused on Kaggle
+    V1 even though the fix was present and T69 passed."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        ck = Path(td) / "CHECKPOINT.md"
+        ck.write_text(auto_mod._CHECKPOINT_TEMPLATE.format(
+            date="2026-12-09"), encoding="utf-8")
+        auto_mod.update_checkpoint(
+            "N9", "PENDING", 0.0, "configs/n9_config.json",
+            "audit probe", "audit probe", checkpoint_path=ck)
+        if "| N9 |" not in ck.read_text(encoding="utf-8"):
+            raise N9Refusal(
+                "utils/automation.py lacks the T69 row-insertion "
+                "fix (functional check: update_checkpoint did not "
+                "insert a missing N9 row)")
+
+
 def run_audit(cfg: dict, run_id: str, work_dir: Path,
               no_push: bool = False,
               rerun_test_counts: dict | None = None) -> int:
@@ -939,18 +967,16 @@ def run_audit(cfg: dict, run_id: str, work_dir: Path,
         log(f"audit: {design_id} folds={reg['fold_sizes']} "
             f"hash={reg['registry_hash'][:16]}... DEV="
             f"{reg['total_original_dev']} (matches N8)")
-    # N8 checkpoint row + T69 insertion test (protocol §4.2).
+    # N8 checkpoint row + T69 insertion test (protocol §4.2):
+    # functional check, not a string probe (see
+    # verify_t69_insertion_fix).
     ckpt = (REPO_ROOT / "CHECKPOINT.md").read_text(encoding="utf-8")
     if "| N8 |" not in ckpt:
         raise N9Refusal("CHECKPOINT.md has no N8 row; the N8 "
                         "checkpoint fix was not uploaded")
-    auto_src = (REPO_ROOT / "utils" / "automation.py").read_text(
-        encoding="utf-8")
-    if "inserted new table row" not in auto_src:
-        raise N9Refusal("utils/automation.py lacks the T69 row-"
-                        "insertion fix")
-    log("audit: N8 checkpoint row present; T69 insertion code "
-        "present")
+    verify_t69_insertion_fix(automation)
+    log("audit: N8 checkpoint row present; T69 insertion fix "
+        "verified functionally")
     dirs = run_dir(cfg, run_id)
     for d in dirs.values():
         d.mkdir(parents=True, exist_ok=True)
