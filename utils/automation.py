@@ -638,6 +638,24 @@ def git_push_outputs(commit_msg: str, paths, repo_dir=None) -> bool:
             print(f"[automation] git commit failed: "
                   f"{_redact(commit.stderr[:500])}", file=sys.stderr)
             return False
+        # The commit above covers only the publish paths. The caller
+        # may have left other tracked files modified (e.g. the N11
+        # selftest rewrites results/n11_unit_tests.csv at the repo
+        # root, which is NOT in the publish set). `git pull --rebase`
+        # refuses any dirty tree, so stash remaining tracked
+        # modifications, rebase + push, then restore them. The stash
+        # holds only the caller's non-publish files; the push itself
+        # still contains exactly the allow-listed paths.
+        stashed = False
+        dirty = run("git", "status", "--porcelain")
+        if dirty.stdout.strip():
+            st = run("git", "stash", "push", "-m",
+                     "git_push_outputs: hold non-publish changes")
+            stashed = st.returncode == 0
+            if not stashed:
+                print("[automation] git stash failed; aborting push "
+                      "to keep the tree intact.", file=sys.stderr)
+                return False
         # Sync: rebase the just-made local commit onto the remote
         # tip so the push below cannot fail with "fetch first".
         # On failure, abort the rebase so the repo is left clean
@@ -645,14 +663,25 @@ def git_push_outputs(commit_msg: str, paths, repo_dir=None) -> bool:
         pull = run("git", "pull", "--rebase", remote_url, branch_name)
         if pull.returncode != 0:
             run("git", "rebase", "--abort")
+            if stashed:
+                run("git", "stash", "pop")
             print(f"[automation] git pull --rebase failed, aborting push: "
                   f"{_redact(pull.stderr[:500])}", file=sys.stderr)
             return False
         push = run("git", "push", remote_url, f"HEAD:{branch_name}")
         if push.returncode != 0:
+            if stashed:
+                run("git", "stash", "pop")
             print(f"[automation] git push failed: "
                   f"{_redact(push.stderr[:500])}", file=sys.stderr)
             return False
+        if stashed:
+            pop = run("git", "stash", "pop")
+            if pop.returncode != 0:
+                print("[automation] WARNING: push succeeded but "
+                      "`git stash pop` failed; the caller's "
+                      "non-publish changes are held in the stash "
+                      "(see `git stash list`).", file=sys.stderr)
         return True
     except Exception as exc:
         print(f"[automation] git_push_outputs failed: {_redact(exc)}",
