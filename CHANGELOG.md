@@ -1,5 +1,92 @@
 # Medrisk-Varify-2 — Changelog
 
+## 2026-12-09 — N8 PREPARATION (scripts, tests, docs; NOT executed)
+
+- N8 = E8 leakage-aware 3-fold pooled cluster-level risk
+  certification; CPU-only, 0 GPU-h, seed 20261207; frozen Phase 1
+  source commit `2e4e8ecd32d33333fb8a0577b509a2ab4e760519`.
+  Two designs registered in advance: A81 (all 81 clusters, 54 cal /
+  27 test per fold, retrospective — original 20 DEV clusters that
+  selected the scorer/parameters/comparator are inside the
+  evaluation population) and B61 (36 CAL + 25 TEST only, 40/21,
+  41/20, 41/20 per fold, DEV excluded from both roles; recommended
+  main amended analysis, PROPOSED pending user approval). No
+  unconditional certification claim from either; no H2_ESTABLISHED
+  solely from A81/B61.
+- New: `configs/n8_config.json` (protocol §3.3 config exactly, plus
+  two added fields `licence_status` and `licence_evidence_ref`,
+  documented in the SAP/amendment; protocol_status
+  DRAFT_PENDING_APPROVAL), `scripts/08_crossfit_certification.py`
+  (CLI: --selftest, --dry_run, --audit_only, --freeze_folds,
+  --synthetic, --full, --resume, --no_push, --no_telegram,
+  --config, --run_id, --work_dir), `utils/crossfit.py`
+  (design registry, `make_folds` §3.2, CRC + exact order-statistic
+  certification, fold execution, pooled comparison, polarity
+  diagnostics), `utils/crossfit_bootstrap.py` (joint-fold
+  stratified recalibration diagnostic, 10,000 reps + first-2,000
+  comparison, SeedSequence streams, shared draws across policies
+  AND roles, undefined reps counted not filtered),
+  `utils/n8_reporting.py` (gates N8-G01..G34, N7 closure manifest
+  writer, hypothesis/Holm status, evidence ledger, LaTeX table,
+  figures fig_n8_01..06).
+- Math verified at preparation: binomial feasibility table (§4.3)
+  exact via scipy; k=0 needs n≥39 at δ_fold=0.05/3 (n=36/38 NOT
+  feasible); CRC needs n≥9 at α=0.1; k=0 needs n≥29 at δ=0.05.
+  A81 cal n=54, B61 cal n=40/41 — all k=0 feasible.
+- Licence: `licence_status` GRANTED in the DRAFT config — author
+  permission (Boya Zhang, user-reported 2026-12-09 10:36 +06) +
+  supervisor approval (Dr. Tania Islam, user-reported 2026-12-09
+  10:34 +06); user instructed 2026-12-09 10:37 +06 to simply record
+  that ALL approvals are in place, no further evidence requested;
+  evidence ref `DATA_LICENSING.md`. Empirical execution is STILL
+  BLOCKED because `protocol_status` remains DRAFT_PENDING_APPROVAL.
+- Provenance correction: protocol §1.1 mislabels
+  `3cde2b6b7848a2f42b1a6dadec36bd1dcd4a2101` as a tree SHA; it IS
+  the commit SHA of `3cde2b6` (verified via GitHub API); true tree
+  SHA is `2f0caab749ce5a6f6bef7ef14b610ef89f8ad5dd`. Both recorded
+  correctly in the N8 source manifest and N7 closure manifest.
+- Shared-module fixes (with regression tests): `utils/automation.py`
+  — N8 added to `_STEP_ROWS`/`_NEXT_STAGE`, `"tables/"` added to
+  `_ALLOWED_PREFIXES` (protocol §11 lists `tables/n8_results.tex`
+  as public; `data/raw/` refusal and 50 MB cap unchanged);
+  `utils/n8_reporting.py` — `write_figures_n8` fig_n8_02 accepts
+  both `lam_*` and `lambda_*` fold-row keys (the script's §5.3 rows
+  use `lambda_*`; the helper previously raised KeyError and skipped
+  the figure), and fig_n8_03 plots point estimates without error
+  bars when the bootstrap diagnostic interval is undefined
+  (previously crashed on `None` CI endpoints). Both pinned by
+  test T63.
+- Verified discrepancies recorded honestly (not papered over):
+  `results/n7_unit_tests.csv` has 79 rows while pytest collects 80
+  N7 tests (recording gap; QG22 reported MISMATCH with a note);
+  `docs/N7_FINAL_REPORT.md` has 156 lines, protocol §16 says 157
+  (trailing-newline counting difference, same file).
+- Tests: full suite **158 passed, 0 failed, 0 skipped** (80 N7 +
+  78 N8) in ~12 s; script `--selftest` 158 passed + 7/7 synthetic
+  checks; `--synthetic` 7/7 PASS (calibration-bound failure rate
+  1/200 = 0.0050 vs bound 0.0167; bootstrap null coverage 50/50 =
+  1.00, descriptive only); `--dry_run` exit 0; `--full` and
+  `--audit_only` exit 2 with BLOCKED message (DRAFT).
+- Docs: `docs/N8_PROTOCOL.md`, `docs/N8_EXECUTION_GUIDE.md`,
+  `docs/N8_METRIC_DEFINITIONS.md`,
+  `docs/N8_STATISTICAL_ANALYSIS_PLAN.md` (open decisions recorded
+  as UNDECIDED: null-inference status, interval interpretation,
+  missing-replicate rule, H3a repair scope, multiplicity method,
+  power diagnostic, selection overlap; licensing status GRANTED
+  per the recorded approvals; A81-retrospective + B61-main-amended
+  recommendation PROPOSED, pending user approval).
+  `EXPERIMENT_REGISTRY.md`, `MASTER_PLAYBOOK.md`,
+  `PROTOCOL_AMENDMENTS.md` updated with N8 references.
+- Safety: the script REFUSES --audit_only, --freeze_folds, --full
+  and --resume while protocol_status is DRAFT or the licence is
+  unresolved (verified: exit 2 with a clear refusal); only
+  --selftest, --dry_run and --synthetic work while DRAFT. V2 secrets
+  only; the Phase 1 reference clone has pushes DISABLED; caches
+  live in a private work dir; public outputs are aggregate-only
+  (cluster IDs hashed in the selection lineage; no item-level data).
+- `docs/N8_FINAL_REPORT.md` is NOT part of preparation — populated
+  from the protocol §15 template only after the run.
+
 ## 2026-12-08 — N7 PREPARATION (scripts, tests, docs; NOT executed)
 
 - N7 = E6 independent reproduction of Phase 1 + E7 corrected
@@ -53,6 +140,29 @@
   (a)/(b)/(c) are open; N00-B was still IN PROGRESS (V3 failed
   Phase D on the askpass permission cause, V4 pending), so N7
   execution remains blocked.
+
+## 2026-12-09 — N8 LOCKED (protocol + SAP, user approval 10:28 +06)
+
+- N8 preparation verified independently: 158 tests pass (80 N7 +
+  78 N8), selftest 158 + 7/7 synthetic, --dry_run exit 0
+  (config VALID), --full/--audit_only refuse with exit 2 while
+  DRAFT. Two real figure bugs found by new tests and fixed
+  (fig_n8_02 lam_/lambda_ key mismatch; fig_n8_03 crash on
+  undefined bootstrap CI).
+- Protocol + SAP LOCKED: A81 retrospective + B61 main amended
+  (user-approved); H2 formal p-value NA (joint-fold bootstrap is
+  a diagnostic only — 50-dataset synthetic coverage does not
+  establish validity); diagnostic intervals only; undefined
+  replicates counted, never excluded; H3a repair approved
+  (SciFact primary, joint p = max); Holm p-values only, no
+  adjusted CIs, family PENDING (H2 p NA); DEV-only power
+  diagnostic attempted with BLOCKED fallback. Licence GRANTED
+  (author + supervisor approvals, user-reported).
+- Corrections recorded at lock: protocol §1.1 "tree SHA"
+  3cde2b6b78... is the commit SHA; true tree SHA 2f0caab749...;
+  local n7_unit_tests.csv was stale (79 rows, pre-R14) — GitHub
+  copy verified 80 rows, all passed; local copy refreshed.
+- Config fingerprint after lock: 6f7f59ed6a13ba85.
 
 ## 2026-12-09 — N7 DONE (Kaggle V6 full run, 45m22s CPU, 0 GPU-h)
 

@@ -12,7 +12,7 @@ with no methods, configs, or results attached.
 | N00-C | Research topic, literature gap and mathematical design | CPU | PENDING — topic PROPOSED (see below), not locked |
 | N00-D | Protocol and statistical analysis plan lock | CPU | PENDING — blocked on N00-C |
 | N7 | Independent reproducibility audit + statistical correction (E6/E7) | CPU, 0 GPU-h | IN PREPARATION — scripts, modules, tests and docs built 2026-12-08; protocol DRAFT_PENDING_APPROVAL; execution BLOCKED until N00-B DONE + N00-C/N00-D lock |
-| N8 | TBD — pending phase-2 topic decision | TBD | PENDING — NOT LOCKED |
+| N8 | Leakage-aware 3-fold pooled cluster-level risk certification (E8): A81 retrospective + B61 main amended, frozen MRV vs simple a(1-b), α=0.10, δ_fold=0.05/3, joint-fold bootstrap diagnostic | CPU, 0 GPU-h | IN PREPARATION — scripts, modules, tests and docs built 2026-12-09; protocol DRAFT_PENDING_APPROVAL; execution BLOCKED until preflight + design lock pass |
 | N9 | TBD — pending phase-2 topic decision | TBD | PENDING — NOT LOCKED |
 | N10 | TBD — pending phase-2 topic decision | TBD | PENDING — NOT LOCKED |
 | N11 | TBD — pending phase-2 topic decision | TBD | PENDING — NOT LOCKED |
@@ -46,6 +46,24 @@ with no methods, configs, or results attached.
   modes while `protocol_status` is DRAFT_PENDING_APPROVAL, and
   N00-B was still IN PROGRESS at preparation time. N8–N15 remain
   placeholders with no methods, configs, or results.
+- N8 preparation (2026-12-09): the N8 protocol was received
+  (DRAFT FOR REVIEW) and the preparation work built —
+  `scripts/08_crossfit_certification.py`,
+  `utils/crossfit.py`, `utils/crossfit_bootstrap.py`,
+  `utils/n8_reporting.py`, `tests/` (T01–T63 + §6.3 synthetic
+  diagnostics), `configs/n8_config.json`,
+  `docs/N8_PROTOCOL.md`, `docs/N8_EXECUTION_GUIDE.md`,
+  `docs/N8_METRIC_DEFINITIONS.md`,
+  `docs/N8_STATISTICAL_ANALYSIS_PLAN.md`. Preparation is
+  explicitly allowed by the N8 protocol (conditional GO);
+  EXECUTION is still blocked: the script refuses all empirical
+  modes while `protocol_status` is DRAFT_PENDING_APPROVAL
+  (verified: exit 2 with a clear refusal), and the design lock
+  is pending. Licence status is GRANTED (author permission +
+  supervisor approval, recorded 2026-12-09; evidence
+  `DATA_LICENSING.md`) — the licence no longer blocks; the
+  design lock does. N9–N15 remain placeholders with no methods,
+  configs, or results.
 - Each stage, once defined, gets: predefined scientific objective,
   implementation tests, success criteria, failure criteria, and
   required artifacts — before it runs.

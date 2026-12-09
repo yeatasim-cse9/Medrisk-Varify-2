@@ -62,7 +62,8 @@
 | N00-C — research topic, literature gap and mathematical design | PENDING — proposed topic recorded below, not locked |
 | N00-D — protocol and statistical analysis plan lock | PENDING — blocked on N00-C |
 | N7 — reproducibility audit + statistical correction (E6/E7) | IN PREPARATION — scripts, modules, tests, docs built; protocol DRAFT_PENDING_APPROVAL; execution BLOCKED until N00-B + N00-C/N00-D lock |
-| N8–N15 | PENDING — topic TBD, methods NOT defined in this draft |
+| N8 — leakage-aware 3-fold pooled cluster-level risk certification (E8) | IN PREPARATION — scripts, modules, tests, docs built 2026-12-09; protocol DRAFT_PENDING_APPROVAL; execution BLOCKED until preflight + design lock pass; licence GRANTED 2026-12-09 |
+| N9–N15 | PENDING — topic TBD, methods NOT defined in this draft |
 
 ## What locking the playbook requires
 
@@ -79,5 +80,8 @@ Until then, this file stays a DRAFT and no N7–N15 experiment may
 EXECUTE. Preparation work (scripts, tests, documentation) is
 allowed — N7 preparation was built 2026-12-08 with its protocol
 in DRAFT and its script refusing all execution modes until the
-protocol is LOCKED — but no Kaggle run, no GitHub push of results,
-and no GPU use follows from preparation alone.
+protocol is LOCKED, and N8 preparation was built 2026-12-09 on
+the same pattern (A81 retrospective + B61 main amended designs,
+joint-fold bootstrap diagnostic, protocol DRAFT_PENDING_APPROVAL,
+licence GRANTED 2026-12-09) — but no Kaggle run, no GitHub push
+of results, and no GPU use follows from preparation alone.

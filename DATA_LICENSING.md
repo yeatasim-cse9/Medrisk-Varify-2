@@ -22,6 +22,34 @@ allow-list). When in doubt, do not push it.
   **14 December 2026**. If no reply, or if the terms block use, raise
   it with the supervisor (Dr. Tania Islam) before the supervisor
   topic decision on **18 December 2026**.
+- **Author permission GRANTED (2026-12-09 10:36 +06): Boya Zhang
+  approved use of the HealthContradict dataset (reported by the
+  user).** No email from her was found in either Gmail mailbox as
+  of 10:36 +06 (university + personal checked), so the approval came
+  via another channel. N8 protocol §1.3 hard gate #4 is fully
+  satisfied (author permission + supervisor approval both in hand).
+- **Supervisor determination (2026-12-09 10:34 +06): the supervisor,
+  Dr. Tania Islam, approved use of HealthContradict in the thesis
+  (reported by the user).** Per N8 protocol §1.3 hard gate #4, a
+  supervisor/institutional determination is an accepted alternative
+  to the author's permission; it now stands as the fallback to the
+  author's grant above.
+- **Evidence reference (recorded 2026-12-09 10:37 +06, per user
+  instruction): ALL approvals are in place.** The author's approval
+  message exists on another email account (not the two Gmail
+  accounts checked — university + personal, no email from her there
+  as of 10:36 +06). The user instructed that no further evidence be
+  requested: author permission (Boya Zhang, reported 10:36 +06) +
+  supervisor approval (Dr. Tania Islam, reported 10:34 +06) are
+  recorded as in place for everything. Do not copy private
+  correspondence into the repo. `configs/n8_config.json` keeps
+  `protocol_status: DRAFT_PENDING_APPROVAL`, which alone blocks all
+  empirical modes until the protocol/config lock.
+- Re-checked 2026-12-09 10:33 +06: the public repo still has NO
+  LICENSE file (`LICENSE` / `LICENSE.md` / `LICENSE.txt` / `COPYING`
+  all 404 on main). The repo is public and the paper is published
+  (npj Digital Medicine), but "public" is not a licence; the
+  supervisor determination above is the authority for use.
 - Until written permission arrives: use the data for analysis only.
   Never push HealthContradict raw text, documents, or question text
   to this repo. Derived numeric scores (window-level scores, hashes,
