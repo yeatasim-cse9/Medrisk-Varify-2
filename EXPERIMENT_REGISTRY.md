@@ -12,7 +12,7 @@ with no methods, configs, or results attached.
 | N00-C | Research topic, literature gap and mathematical design | CPU | PENDING — topic PROPOSED (see below), not locked |
 | N00-D | Protocol and statistical analysis plan lock | CPU | PENDING — blocked on N00-C |
 | N7 | Independent reproducibility audit + statistical correction (E6/E7) | CPU, 0 GPU-h | IN PREPARATION — scripts, modules, tests and docs built 2026-12-08; protocol DRAFT_PENDING_APPROVAL; execution BLOCKED until N00-B DONE + N00-C/N00-D lock |
-| N8 | Leakage-aware 3-fold pooled cluster-level risk certification (E8): A81 retrospective + B61 main amended, frozen MRV vs simple a(1-b), α=0.10, δ_fold=0.05/3, joint-fold bootstrap diagnostic | CPU, 0 GPU-h | IN PREPARATION — scripts, modules, tests and docs built 2026-12-09; protocol DRAFT_PENDING_APPROVAL; execution BLOCKED until preflight + design lock pass |
+| N8 | Leakage-aware 3-fold pooled cluster-level risk certification (E8): A81 retrospective + B61 main amended, frozen MRV vs simple a(1-b), α=0.10, δ_fold=0.05/3, joint-fold bootstrap diagnostic | CPU, 0 GPU-h | DONE (2026-12-09) — run n8-20261209-091500-v1, Kaggle V7, 30m49s CPU, 0 GPU-h; selftest 138 passed / 25 skipped, synthetic 7/7; audit 3/3 caches verified; folds A81 [27,27,27] / B61 [21,20,20]; pooled A81 U 0.037, B61 U 0.033, paired diff 0.0 (MRV = simple everywhere); bootstrap diagnostic CIs A81 [0.0, 0.148], B61 [0.0, 0.131]; H2 NOT established (p = NA); H3a SciFact joint p 0.2977 NOT supported, HealthFC 0.0105 supported; Holm PENDING_N8; power BLOCKED_POWER_DESIGN; gates 8 PASS / 0 FAIL / 26 NOT_RUN; 6/6 figures; report docs/N8_FINAL_REPORT.md |
 | N9 | TBD — pending phase-2 topic decision | TBD | PENDING — NOT LOCKED |
 | N10 | TBD — pending phase-2 topic decision | TBD | PENDING — NOT LOCKED |
 | N11 | TBD — pending phase-2 topic decision | TBD | PENDING — NOT LOCKED |
@@ -46,6 +46,20 @@ with no methods, configs, or results attached.
   modes while `protocol_status` is DRAFT_PENDING_APPROVAL, and
   N00-B was still IN PROGRESS at preparation time. N8–N15 remain
   placeholders with no methods, configs, or results.
+- N8 completion (2026-12-09): integrated `--full` run
+  `n8-20261209-091500-v1` (Kaggle V7, 30m49s CPU, 0 GPU-h)
+  SUCCEEDED after V1/V2/V5 failures (see failure history in
+  `docs/N8_FINAL_REPORT.md` §2). Headline: pooled A81 U 0.037,
+  B61 U 0.033, paired diff 0.0 (MRV = simple everywhere); H2 NOT
+  established (p = NA, diagnostic intervals only); H3a SciFact
+  joint p 0.2977 NOT supported, HealthFC 0.0105 supported; Holm
+  PENDING_N8; power BLOCKED_POWER_DESIGN; gates 8 PASS / 0 FAIL /
+  26 NOT_RUN; 6/6 figures; 37 artifacts pushed. Report:
+  `docs/N8_FINAL_REPORT.md` (Part L, from verified artifacts).
+  Checkpoint deviation: the run's `update_checkpoint` found no
+  N8 table row (same class as N7 V6) — row added locally after
+  the run, pending upload. Next: draft final Results &
+  Discussion in LaTeX; N9 requires independent review after N8.
 - N8 preparation (2026-12-09): the N8 protocol was received
   (DRAFT FOR REVIEW) and the preparation work built —
   `scripts/08_crossfit_certification.py`,

@@ -1,5 +1,33 @@
 # Medrisk-Varify-2 — Changelog
 
+## 2026-12-09 — N8 V7 --full SUCCEEDED; final report + checkpoint-row fix
+
+- Integrated `--full` run `n8-20261209-091500-v1` (Kaggle
+  Version 7, 30m49s CPU, 0 GPU-h, V2 commit `ee4c3c4`) SUCCEEDED.
+  pytest 138 passed / 25 skipped, selftest PASSED, synthetic 7/7,
+  audit 3/3 caches verified, folds A81 [27,27,27] / B61 [21,20,20].
+  Pooled A81 U 0.037, B61 U 0.033, paired diff 0.0 (MRV identical
+  to simple everywhere); bootstrap diagnostic CIs A81 [0.0, 0.148],
+  B61 [0.0, 0.131]; H2 NOT established (p = NA); H3a SciFact
+  joint p 0.2977 NOT supported, HealthFC 0.0105 supported; Holm
+  PENDING_N8; power BLOCKED_POWER_DESIGN; gates 8 PASS / 0 FAIL /
+  26 NOT_RUN; 6/6 figures; 37 artifacts pushed (audit `6762dbf`,
+  fold `c0577ed`, final `cc27978`, CHECKPOINT `425630f`).
+- Full Part L report `docs/N8_FINAL_REPORT.md` written from the
+  verified artifacts (mirrors the N7 report structure; protocol
+  §15 template is a pointer only). Status: empirical COMPLETE,
+  inference LIMITED — no H2 establishment, no unconditional
+  certification claim, B61 not preregistered confirmatory H2.
+- Checkpoint deviation (same class as N7 V6): the run pushed
+  CHECKPOINT.md but `update_checkpoint` found no N8 table row,
+  so the remote checkpoint header says N8 DONE with no N8 row.
+  Row added locally after the run; uploaded with this delivery.
+  Code fix applied after V7: `update_checkpoint` now inserts a
+  table row for a known step that has none (pinned by T69).
+- Registry updated: N8 DONE with run id, runtime and headline
+  results. Next: draft final Results & Discussion in LaTeX from
+  the verified numbers; N9 requires independent review after N8.
+
 ## 2026-12-09 — N8 V5 --full FAILED at run_execute (fixed locally, V6 re-run pending)
 
 - V5 (73.9s CPU) failed at the very start of `run_execute` with
