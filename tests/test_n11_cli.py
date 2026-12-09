@@ -42,9 +42,28 @@ def n11script():
     return load_n11_script()
 
 
-@pytest.fixture(scope="module")
+@pytest.fixture
 def draft_cfg(n11script):
-    return n11script.load_config(CONFIG_PATH)
+    """A DRAFT config built from the repo config (deep copy, lock
+    fields reset). The DRAFT-behaviour tests (T11-46/48/49/50)
+    must not depend on the repo config still being DRAFT: after
+    the lock the repo config is LOCKED, and these tests failed
+    on the first Kaggle preflight (V1) for exactly that reason.
+    Deriving from the real config keeps the locked values (seed,
+    deltas, grids) under test while the status is forced DRAFT.
+    """
+    cfg = json.loads(json.dumps(n11script.load_config(CONFIG_PATH)))
+    cfg["protocol_status"] = "DRAFT_PENDING_APPROVAL"
+    cfg["expected_run_id"] = ""
+    cfg["lock_hash"] = ""
+    return cfg
+
+
+def _write_draft_config_file(draft_cfg, tmp_path):
+    """Write the draft config to a temp file for main() calls."""
+    path = tmp_path / "n11_config_draft.json"
+    path.write_text(json.dumps(draft_cfg, indent=2), encoding="utf-8")
+    return path
 
 
 def _locked_cfg(n11script, tmp_path):
@@ -93,11 +112,17 @@ def test_t11_48_dry_run_exit_0_while_draft(n11script, draft_cfg):
 
 
 def test_t11_49_full_synthetic_refuses_while_draft(n11script,
-                                                   draft_cfg):
+                                                   draft_cfg,
+                                                   tmp_path):
     with pytest.raises(n11script.N11Refusal):
         n11script.require_synthetic_allowed(draft_cfg,
                                             "full_synthetic")
-    rc = n11script.main(["--full_synthetic"])
+    # main() must be given the draft config explicitly: with no
+    # --config it loads the repo config, which is LOCKED after
+    # the lock and would start the real run instead of refusing.
+    draft_path = _write_draft_config_file(draft_cfg, tmp_path)
+    rc = n11script.main(["--full_synthetic",
+                         "--config", str(draft_path)])
     assert rc == 2
 
 
@@ -138,6 +163,18 @@ def test_t11_53_lock_only_fields_required_when_locked(n11script,
     locked["expected_run_id"] = "n11-test"
     locked["lock_hash"] = "abc123"
     assert n11script.validate_config(locked) == []
+
+
+# --- T11-65: repo config validates at any lock stage ---------------------------
+def test_t11_65_repo_config_validates_at_any_stage(n11script):
+    """Regression guard for the Kaggle V1 preflight failure: the
+    full suite must pass against the LOCKED repo config, not only
+    while it is DRAFT. The repo config validates as-is, and its
+    status is one of the two schema values."""
+    cfg = n11script.load_config(CONFIG_PATH)
+    assert n11script.validate_config(cfg) == []
+    assert cfg["protocol_status"] in (
+        "DRAFT_PENDING_APPROVAL", "LOCKED")
 
 
 # --- T11-54: fold overlap injection (negative) ----------------------------------
