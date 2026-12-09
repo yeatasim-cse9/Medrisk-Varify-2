@@ -948,7 +948,13 @@ def run_audit(cfg: dict, run_id: str, work_dir: Path,
              f"results/n8/{run_id}/n8_selection_lineage.csv",
              f"results/n8/{run_id}/n8_split_audit.csv",
              f"results/n8/{run_id}/n8_leakage_audit.csv",
-             f"manifests/n7_closure_{run_id}.json"],
+             f"manifests/n7_closure_{run_id}.json",
+             # Selftest records (rewritten by run_selftest before
+             # audit): they must be committed here, otherwise the
+             # tree stays dirty and every later pull --rebase
+             # fails ("You have unstaged changes" — Kaggle V5).
+             "results/n8_unit_tests.csv",
+             "results/n8_synthetic_checks.csv"],
             repo_dir=REPO_ROOT)
     log(f"audit complete: {dirs['manifests']}")
     return 0
@@ -1379,22 +1385,25 @@ def run_execute(cfg: dict, run_id: str, work_dir: Path,
         polarity_rows.extend(xf.polarity_diagnostics(result, clusters))
         # Joint-fold stratified bootstrap diagnostic (§6.2):
         # SeedSequence streams, one per design, shared across
-        # policies and roles inside the diagnostic.
+        # policies and roles inside the diagnostic. (The local
+        # result is named boot_result, never boot: boot is the
+        # utils.bootstrap module, and rebinding it here made the
+        # first use raise UnboundLocalError on Kaggle V5.)
         rng = boot.make_rng(cfg["seed"], f"n8_{design_id}")
-        boot = xboot.joint_fold_bootstrap(
+        boot_result = xboot.joint_fold_bootstrap(
             design_id, registry, clusters, cfg["alpha"], delta_fold,
             n_boot=cfg["bootstrap_diagnostic_reps"], rng=rng)
         # Provisional one-sided boundary p from the bootstrap
         # diffs (locked SAP decision (a): H2 p=NA; this p is a
         # diagnostic only, never a valid inference).
-        boot["p_centered_provisional"] = \
-            xboot.one_sided_boundary_p(boot["diffs"])
-        bootstrap_rows.append(boot)
+        boot_result["p_centered_provisional"] = \
+            xboot.one_sided_boundary_p(boot_result["diffs"])
+        bootstrap_rows.append(boot_result)
         log(f"execute: {design_id} pooled U_mrv="
             f"{pooled['mrv']['mean_U']} "
             f"U_simple={pooled['simple_a_1mb']['mean_U']} "
-            f"paired={boot['point_estimate']} "
-            f"bootCI=[{boot['ci_low']},{boot['ci_high']}] "
+            f"paired={boot_result['point_estimate']} "
+            f"bootCI=[{boot_result['ci_low']},{boot_result['ci_high']}] "
             f"(diagnostic)")
         # Feasibility + selection lineage aggregates.
         feasibility = [{
@@ -1893,7 +1902,14 @@ def run_full(cfg: dict, run_id: str, work_dir: Path,
              f"results/n8/{run_id}/n8_evidence_ledger.csv",
              f"results/n8/{run_id}/n8_split_audit.csv",
              f"results/n8/{run_id}/n8_leakage_audit.csv",
-             f"tables/n8/{run_id}/n8_results.tex"]
+             f"tables/n8/{run_id}/n8_results.tex",
+             # Selftest records (rewritten by run_selftest at the
+             # start of run_full): commit them here so the tree is
+             # clean for the pull --rebase inside this push
+             # (Kaggle V5: they were in neither push list, so the
+             # tree stayed dirty and every rebase failed).
+             "results/n8_unit_tests.csv",
+             "results/n8_synthetic_checks.csv"]
             + [f"figures/n8/{run_id}/{name}" for name in made],
             repo_dir=REPO_ROOT)
         update_checkpoint(
