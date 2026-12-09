@@ -149,6 +149,9 @@ def calibrate_and_validate(z_values, alpha: float,
             "threshold_feasible": False,
             "crc_correction_value": None,
             "cal_any_error_count": None,
+            "cal_any_error_count_crc": None,
+            "cal_any_error_count_final": None,
+            "cal_any_error_count_cert": None,
         }
     # CRC: smallest candidate t with (#{z>t}+1)/(n+1) <= alpha.
     # Candidates are {0, 1} union unique Z, scanned ascending.
@@ -168,16 +171,29 @@ def calibrate_and_validate(z_values, alpha: float,
     else:
         lam_cert = z_sorted[n - k - 1]
         cdf_k = binom_cdf_le(k, n, alpha)
+    lam_final = max(lam_crc, lam_cert)
+    # Calibration exceedance counts, named separately (N9 §5.2):
+    # CRC count is #{Z > lam_crc}; final/cert counts are #{Z > lam}
+    # at the corresponding threshold. For k=0 and strict >, the
+    # final count MUST be zero (lam_final = max Z); the CRC count
+    # may be nonzero. ``cal_any_error_count`` is kept as the CRC
+    # count for backward compatibility with N8 readers; new code
+    # must use the named counts.
     return {
         "lam_crc": float(lam_crc),
         "lam_cert": float(lam_cert),
-        "lam_final": float(max(lam_crc, lam_cert)),
+        "lam_final": float(lam_final),
         "k": k,
         "binom_cdf_k": cdf_k,
         "n_eligible": n,
         "threshold_feasible": k is not None,
         "crc_correction_value": (above_crc + 1) / (n + 1),
         "cal_any_error_count": above_crc,
+        "cal_any_error_count_crc": above_crc,
+        "cal_any_error_count_final":
+            n - bisect.bisect_right(z_sorted, lam_final),
+        "cal_any_error_count_cert":
+            n - bisect.bisect_right(z_sorted, lam_cert),
     }
 
 
@@ -467,6 +483,15 @@ def execute_fold(design_id: str, fold_id: int, cal_ids, test_ids,
             "threshold_below_one": lam < 1.0,
             "cal_any_error_count":
                 thresholds[policy]["cal_any_error_count"],
+            # Named calibration exceedance counts (N9 §5.2):
+            # CRC / final / cert thresholds separately. For k=0
+            # and strict >, the final count must be zero.
+            "cal_any_error_count_crc":
+                thresholds[policy]["cal_any_error_count_crc"],
+            "cal_any_error_count_final":
+                thresholds[policy]["cal_any_error_count_final"],
+            "cal_any_error_count_cert":
+                thresholds[policy]["cal_any_error_count_cert"],
             "test_any_error_count": int(sum(r_vals)),
             "risk": (sum(r_vals) / len(r_vals)) if r_vals else None,
             "supported_accepted": acc_s,
@@ -476,7 +501,14 @@ def execute_fold(design_id: str, fold_id: int, cal_ids, test_ids,
             "total_accepted": tot_acc,
             "total_items": tot_items,
             "mean_U": (sum(u_vals) / len(u_vals)) if u_vals else None,
-            "coverage": (acc_s / sup_tot) if sup_tot else None,
+            # Coverage is ALL-item coverage (total accepted /
+            # total items). Corrected in N9 (§5.1): N8 computed
+            # acc_s / sup_tot here, which is supported-item
+            # retention, not coverage. Retention is kept as its
+            # own column; mean_U is the cluster mean of U.
+            "coverage": (tot_acc / tot_items) if tot_items else None,
+            "supported_item_retention":
+                (acc_s / sup_tot) if sup_tot else None,
             "item_false_acceptance":
                 (acc_nons / nons_tot) if nons_tot else None,
             "accepted_set_unsupported_fraction":
@@ -545,7 +577,12 @@ def execute_design(design_id: str, registry: dict,
             "nonS_total": nons_tot,
             "total_accepted": tot_acc,
             "total_items": tot_items,
-            "coverage": (acc_s / sup_tot) if sup_tot else None,
+            # See the fold-row note above: coverage is all-item
+            # coverage (N9 §5.1 correction); supported-item
+            # retention is a separate column.
+            "coverage": (tot_acc / tot_items) if tot_items else None,
+            "supported_item_retention":
+                (acc_s / sup_tot) if sup_tot else None,
             "item_false_acceptance":
                 (acc_nons / nons_tot) if nons_tot else None,
             "accepted_set_unsupported_fraction":

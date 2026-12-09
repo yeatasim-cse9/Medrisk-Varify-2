@@ -211,6 +211,7 @@ _STEP_ROWS = {
     "N0": "TBD",
     "N7": "07_reproducibility_and_stats.py",
     "N8": "08_crossfit_certification.py",
+    "N9": "09_root_cause_and_refinement.py",
 }
 
 _CHECKPOINT_TEMPLATE = """# Medrisk-Varify-2 — Live Execution Checkpoint
@@ -298,6 +299,10 @@ def update_checkpoint(step_id: str, status: str, gpu_hrs: float,
             "N8": ("N8 DONE — READY FOR MANUSCRIPT",
                    "Draft the final Results & Discussion in LaTeX "
                    "from the verified N8 numbers"),
+            "N9": ("N9 DONE — DECISION RECORDED",
+                   "Review the N9 decision (STOP_AND_REPORT / "
+                   "DESIGN_REFINEMENT / TARGETED_INFERENCE_REQUIRED) "
+                   "before any N10 or candidate work"),
         }
         if str(status).upper() == "DONE" and step_id in _NEXT_STAGE:
             stage, nxt = _NEXT_STAGE[step_id]
