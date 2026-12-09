@@ -13,7 +13,7 @@ with no methods, configs, or results attached.
 | N00-D | Protocol and statistical analysis plan lock | CPU | PENDING — blocked on N00-C |
 | N7 | Independent reproducibility audit + statistical correction (E6/E7) | CPU, 0 GPU-h | IN PREPARATION — scripts, modules, tests and docs built 2026-12-08; protocol DRAFT_PENDING_APPROVAL; execution BLOCKED until N00-B DONE + N00-C/N00-D lock |
 | N8 | Leakage-aware 3-fold pooled cluster-level risk certification (E8): A81 retrospective + B61 main amended, frozen MRV vs simple a(1-b), α=0.10, δ_fold=0.05/3, joint-fold bootstrap diagnostic | CPU, 0 GPU-h | DONE (2026-12-09) — run n8-20261209-091500-v1, Kaggle V7, 30m49s CPU, 0 GPU-h; selftest 138 passed / 25 skipped, synthetic 7/7; audit 3/3 caches verified; folds A81 [27,27,27] / B61 [21,20,20]; pooled A81 U 0.037, B61 U 0.033, paired diff 0.0 (MRV = simple everywhere); bootstrap diagnostic CIs A81 [0.0, 0.148], B61 [0.0, 0.131]; H2 NOT established (p = NA); H3a SciFact joint p 0.2977 NOT supported, HealthFC 0.0105 supported; Holm PENDING_N8; power BLOCKED_POWER_DESIGN; gates 8 PASS / 0 FAIL / 26 NOT_RUN; 6/6 figures; report docs/N8_FINAL_REPORT.md |
-| N9 | TBD — pending phase-2 topic decision | TBD | PENDING — NOT LOCKED |
+| N9 | Root-cause analysis + targeted policy refinement (E9): explain N8's zero MRV advantage (paired diff 0.0, both designs) via score separation, verdict-gate and certification-bottleneck decomposition; prespecified α×δ\* sensitivity + influence diagnostics; H1/X2 scope closure; one conditional candidate gate; decision STOP_AND_REPORT / DESIGN_REFINEMENT / TARGETED_INFERENCE_REQUIRED | CPU, 0 GPU-h | **LOCKED (2026-12-09 17:41 +06)** — config fingerprint `1185a05556da494f`; licence GRANTED (ref DATA_LICENSING.md); candidate amendment none registered (`candidate_amendment_sha: ""`); approved protocol SHA-256 `e55ac09bff518b90036acb7c2a16e85600c9748a6b37ab5b14f0cbd5e3d4cf88`. Verified locally: full suite 217 passed / 0 failed (16m06s), selftest PASSED + 7/7 synthetic, `--dry_run` VALID. Prep + lock upload pending; Kaggle preflight next. Decision-point rule: `--full` stops after the N9.08/decision report; `--candidate` refuses unless separately locked. E10 window inference NOT authorized. |
 | N10 | TBD — pending phase-2 topic decision | TBD | PENDING — NOT LOCKED |
 | N11 | TBD — pending phase-2 topic decision | TBD | PENDING — NOT LOCKED |
 | N12 | TBD — pending phase-2 topic decision | TBD | PENDING — NOT LOCKED |
@@ -77,6 +77,24 @@ with no methods, configs, or results attached.
   supervisor approval, recorded 2026-12-09; evidence
   `DATA_LICENSING.md`) — the licence no longer blocks; the
   design lock does. N9–N15 remain placeholders with no methods,
+  configs, or results.
+- N9 preparation (2026-12-09, docs only — no code, no config, no
+  Kaggle run, no GitHub push): the N9 protocol was received
+  (`~/workspace/user/files/N9.md`, DRAFT) and reviewed; the
+  preparation work built — `docs/N9_PROTOCOL.md` (faithful copy
+  of all 18 sections plus a dated amendments section recording
+  six review corrections), `docs/N9_METRIC_DEFINITIONS.md`,
+  `docs/N9_EXECUTION_GUIDE.md`, `docs/N8_ERRATA.md` (coverage
+  correction, values verified against the N8 GitHub CSVs),
+  `docs/N9_INFERENCE_LIMITATIONS.md`, a preexisting N9 PENDING
+  row in `CHECKPOINT.md`, and registry/amendment/changelog
+  entries. Protocol DRAFT — NOT LOCKED; execution BLOCKED until
+  lock. Decision-point rule: `--full` stops after the N9.08 /
+  decision report (STOP_AND_REPORT / DESIGN_REFINEMENT /
+  TARGETED_INFERENCE_REQUIRED); `--candidate` refuses unless
+  separately locked; E10 window inference NOT authorized. N8
+  historical files are immutable; corrected values live under
+  `results/n9/`. N10–N15 remain placeholders with no methods,
   configs, or results.
 - Each stage, once defined, gets: predefined scientific objective,
   implementation tests, success criteria, failure criteria, and

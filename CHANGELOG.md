@@ -1,5 +1,57 @@
 # Medrisk-Varify-2 — Changelog
 
+## 2026-12-09 — N9 LOCKED (prep verified; upload + Kaggle preflight next)
+
+- N9 prep complete and verified locally: full suite **217 passed / 0 failed / 0 skipped** (16m06s; baseline 164 + 53 new N9 tests T9-01–T9-35), selftest PASSED + synthetic 7/7, `--dry_run` VALID, `--full` refuses exit 2 while DRAFT. Files: `configs/n9_config.json`, `scripts/09_root_cause_and_refinement.py` (2,494 lines, all modes), `utils/risk_diagnostics.py`, `utils/policy_refinement.py`, `utils/n9_reporting.py`, 5 N9 test files + helpers, `docs/N9_PROTOCOL.md` (verbatim 328/328 lines + dated amendments), `docs/N9_METRIC_DEFINITIONS.md`, `docs/N9_EXECUTION_GUIDE.md`, `docs/N8_ERRATA.md`, `docs/N9_INFERENCE_LIMITATIONS.md`.
+- Coverage fix verified on read-only replay of local caches: pooled A81 12/810 = 0.0148148148, B61 10/610 = 0.0163934426; fold-0 12/270 = 0.0444444444, 10/210 = 0.0476190476; folds 1–2 accept 0 items. q/s equivalence holds on all 6 folds (λ_crc/λ_final identical, t > 0.4); max s among V!=S items 0.287671 ≤ 0.4; fold hashes reproduce N8 exactly (A81 fc929f27…, B61 959c3abe…).
+- **LOCKED 2026-12-09 17:41 +06:** `protocol_status: LOCKED`, `licence_status: GRANTED` (ref `DATA_LICENSING.md`), `candidate_amendment_sha: ""` (empty — no candidate registered). Locked config fingerprint `1185a05556da494f` (DRAFT fingerprint was `4b26d0ab5b47f0a2`). Approved protocol SHA-256 `e55ac09bff518b90036acb7c2a16e85600c9748a6b37ab5b14f0cbd5e3d4cf88`. First lock attempt failed dry-run validation (non-schema fields `locked_at`/`protocol_sha256` added by mistake — the config schema is closed); corrected to the schema fields and re-verified VALID, exit 0. Lock decisions recorded in `docs/N9_PROTOCOL.md` Amendment 7.
+- Authority: user + supervisor approval 100% (16:39 +06) + user blanket approval (16:42 +06). Next: upload prep + lock to GitHub, create Kaggle notebook `medrisk-verify-2-n9-root-cause`, preflight, then `--full` (mandatory phase only; `--candidate` stays blocked).
+
+## 2026-12-09 — N9 preparation (docs only; NOT locked, no run)
+
+- N9 protocol received (`~/workspace/user/files/N9.md`, DRAFT,
+  18 sections) and reviewed. Preparation work built — docs only:
+  `docs/N9_PROTOCOL.md` (faithful copy of all 18 sections, all
+  tables, all numbers, plus a dated "Amendments (2026-12-09,
+  review corrections)" section at the top recording six
+  corrections, each with original and corrected wording),
+  `docs/N9_METRIC_DEFINITIONS.md`,
+  `docs/N9_EXECUTION_GUIDE.md`, `docs/N8_ERRATA.md`,
+  `docs/N9_INFERENCE_LIMITATIONS.md`; `EXPERIMENT_REGISTRY.md`
+  N9 row to IN PREPARATION; `PROTOCOL_AMENDMENTS.md` N9 entry;
+  preexisting N9 PENDING row added to `CHECKPOINT.md` after the
+  N8 row. No code, no config, no Kaggle run, no GitHub push.
+- Six review corrections (2026-12-09): (1) §2 Telegram — user
+  CONFIRMED delivery 2026-12-09 16:40 +06 (not "unconfirmed");
+  (2) §2 local test count 164, not 163 (T69 added post-V7);
+  (3) §8 "hard gate a*1[V=S]" defined as diagnostic ablation
+  `a_gated = a if V==S else 0`, distinct from q = s·1[V=S];
+  (4) §7.2 t > 0.4 condition stated explicitly for the CRC-count
+  part (all N8 λ_crc 0.644–0.761, verify numerically per fold);
+  (5) §7.3 ten-item counterexample is generic mathematics only
+  (HC cluster has at most 8 non-S items); (6) N9 checkpoint row
+  added during prep (PENDING). N8 artifact commit `cc27978`,
+  full SHA `cc27978031c78a2f0b8ce8d76ed12d3f3a859a64`, recorded
+  in the protocol.
+- N8 errata (dated 2026-12-09, `docs/N8_ERRATA.md`): coverage
+  defect (`utils/crossfit.py` lines 479/548 computed coverage =
+  acc_s/sup_tot, i.e. supported-item retention); corrected
+  coverage = tot_acc/tot_items — pooled A81 12/810 = 0.014815,
+  B61 10/610 = 0.016393; fold 0 A81 12/270 = 0.044444, B61
+  10/210 = 0.047619; all other folds 0.0. All values verified
+  against the raw N8 fold/pooled CSVs on GitHub main. Calibration
+  counts: A81 = 4, B61 = 3 in every fold. Report sentence
+  replaced by dated addendum: 'Both policies retain some
+  supported items in fold 0 only; neither exhibits an advantage
+  or positive utility in every fold.' N8 historical files
+  immutable; corrected values live under `results/n9/`.
+- Protocol DRAFT — NOT locked; execution BLOCKED until lock.
+  Decision-point rule: `--full` stops after the N9.08/decision
+  report; `--candidate` refuses unless separately locked; E10
+  window inference NOT authorized. Next: lock review, then
+  implementation (`scripts/09_root_cause_and_refinement.py`,
+  `configs/n9_config.json`, tests T9-01–T9-35).
+
 ## 2026-12-09 — N8 V7 --full SUCCEEDED; final report + checkpoint-row fix
 
 - Integrated `--full` run `n8-20261209-091500-v1` (Kaggle
