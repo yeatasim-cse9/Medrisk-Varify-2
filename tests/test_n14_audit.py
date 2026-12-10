@@ -134,15 +134,31 @@ def test_t14_02_no_credential_fallback(monkeypatch):
         REPO_ROOT / "scripts" / "14_final_scientific_audit.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    # Simulate the missing secret at the get_secret layer, not by
+    # deleting env vars: on Kaggle, automation.get_secret falls back
+    # to the Kaggle Secrets client, which still serves an attached
+    # secret after delenv — so env deletion alone cannot simulate
+    # absence there (preflight V1 lesson).
+    real_get_secret = automation.get_secret
+
+    def fake_get_secret(name):
+        if name == "GITHUB_TOKEN_V2":
+            return None  # missing, even though a Phase 1 token exists
+        if name == "GITHUB_TOKEN":
+            return "fake-phase1-token"
+        return real_get_secret(name)
+
+    monkeypatch.setattr(automation, "get_secret", fake_get_secret)
     monkeypatch.setenv("GITHUB_TOKEN", "fake-phase1-token")
-    for var in ("GITHUB_TOKEN_V2", "GITHUB_REPO_V2",
-                "TG_BOT_TOKEN_V2", "TG_CHAT_ID_V2"):
-        monkeypatch.delenv(var, raising=False)
+    monkeypatch.delenv("GITHUB_TOKEN_V2", raising=False)
     with pytest.raises(A.N14Refusal):
         mod.require_v2_secrets(("GITHUB_TOKEN_V2",))
     # And a wrong V2 repo value refuses (no silent acceptance).
-    monkeypatch.setenv("GITHUB_REPO_V2",
-                       "yeatasim-cse9/medrisk-verify")
+    monkeypatch.setattr(
+        automation, "get_secret",
+        lambda name: ("yeatasim-cse9/medrisk-verify"
+                      if name == "GITHUB_REPO_V2"
+                      else real_get_secret(name)))
     with pytest.raises(A.N14Refusal):
         mod.require_v2_repo()
 
