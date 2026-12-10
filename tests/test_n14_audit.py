@@ -198,6 +198,65 @@ def test_t14_03_wrong_v2_head_refused():
     assert A.validate_config(cfg)
 
 
+def test_t14_03_n7_ledger_match_is_in_status_column():
+    # Regression: the N7 ledger check read a nonexistent `match`
+    # column and always counted 0, failing N14-G07 on every run.
+    # The ledger's match information is in `status` ("match" /
+    # "mismatch"): 42 rows, 40 match, 2 mismatch (the two genuine
+    # Phase 1 joint paired-objective discrepancies).
+    pinned = Path.home() / "workspace" / ".n14-pinned" / \
+        "results" / "n7_reproduction_ledger.csv"
+    if not pinned.is_file():
+        pytest.skip("local pinned N7 ledger absent")
+    rows = list(csv.DictReader(pinned.open(newline="",
+                                           encoding="utf-8")))
+    assert "match" not in rows[0]
+    assert len(rows) == 42
+    assert sum(1 for r in rows
+               if r.get("status", "").lower() == "match") == 40
+    assert [r["metric_id"] for r in rows
+            if r.get("status", "").lower() != "match"] == \
+        ["paired_objective", "paired_objective"]
+
+
+def test_t14_03_g28_scan_result_must_reach_the_gates():
+    # Regression: at gate-evaluation time scan_clean is None (the
+    # scan runs after the first write pass), which made N14-G28 FAIL
+    # by construction; the old code only re-evaluated G28 when the
+    # scan found problems, so a CLEAN scan left the spurious FAIL
+    # and the BLOCKED decision in place (full-audit V3 lesson).
+    # This test pins the evaluation contract: scan_clean=True must
+    # give G28 PASS and the READY decision; scan_clean=None must
+    # give G28 FAIL (the trap the re-evaluation must correct).
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "n14_script",
+        REPO_ROOT / "scripts" / "14_final_scientific_audit.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    ev = {k: True for k in (
+        "config_valid", "destination_ok", "scope_locked",
+        "leakage_built", "sources_fetched", "missing_classified",
+        "inventory_built", "tree_reconciled", "n7_ledger_ok",
+        "counts_ok", "replay_ok", "designs_ok", "pooled_match",
+        "thresholds_ok", "bootstrap_scope_ok", "h1_ok", "h2_ok",
+        "h3a_ok", "h3b_ok", "holm_power_ok", "n9_bottleneck_ok",
+        "arithmetic_ok", "synthetic_scope_ok", "n13_stop_ok",
+        "historical_preserved", "leakage_ok", "claims_mapped",
+        "figures_tables_ok", "tests_recorded", "cpu_only")}
+    ev["replay_blocked"] = False
+    ev["scan_clean"] = True
+    ev["evidence_hashes"] = {}
+    rows = mod._evaluate_gates(ev)
+    by_id = {r["gate_id"]: r["status"] for r in rows}
+    assert by_id["N14-G28"] == "PASS"
+    assert C.decide(rows, []) == "READY_FOR_N15_WITH_LIMITATIONS"
+    ev["scan_clean"] = None
+    rows = mod._evaluate_gates(ev)
+    by_id = {r["gate_id"]: r["status"] for r in rows}
+    assert by_id["N14-G28"] == "FAIL"
+
+
 # ---------------------------------------------------------------------------
 # T14-04 — Missing/malformed manifest, binary hash mismatch
 # distinguished from content-only read.
