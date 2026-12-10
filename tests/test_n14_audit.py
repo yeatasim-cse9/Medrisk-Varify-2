@@ -257,6 +257,71 @@ def test_t14_03_g28_scan_result_must_reach_the_gates():
     assert by_id["N14-G28"] == "FAIL"
 
 
+def test_t14_03_refinalisation_carries_the_final_decision(tmp_path,
+                                                          monkeypatch):
+    # Regression: after the G28 scan re-evaluation, the run state
+    # still carried the pre-scan decision (AUDIT_BLOCKED_CRITICAL_
+    # EVIDENCE) and the manifest still hashed the pre-scan gates/
+    # decision files, so --publish_verified refused on the stale
+    # run-state decision (full-audit V5 lesson). Re-finalising must
+    # carry the FINAL decision into the run state and re-hash the
+    # rewritten files into the manifest and the freeze.
+    import importlib.util
+    import json as _json
+    spec = importlib.util.spec_from_file_location(
+        "n14_script",
+        REPO_ROOT / "scripts" / "14_final_scientific_audit.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    monkeypatch.setattr(mod, "REPO_ROOT", tmp_path)
+    cfg = draft_cfg(protocol_status="LOCKED",
+                    expected_run_id="n14-test",
+                    lock_hash="0" * 64, allow_push=True)
+    run_id = "n14-test"
+    dirs = mod.run_dirs(run_id)
+    for d in dirs.values():
+        d.mkdir(parents=True, exist_ok=True)
+    (dirs["results"] / "n14_claim_evidence_ledger.csv").write_text(
+        "claim_id,evidence_status\nC-001,VERIFIED_SOURCE\n",
+        encoding="utf-8")
+    (dirs["results"] / "n14_master_results.csv").write_text(
+        "claim_id,value\nM-001,0.037\n", encoding="utf-8")
+    (dirs["results"] / "n14_discrepancy_ledger.csv").write_text(
+        "discrepancy_id,status\nD-001,RESOLVED\n", encoding="utf-8")
+    (dirs["results"] / "n14_quality_gates.csv").write_text(
+        "gate_id,status\nN14-G28,FAIL\n", encoding="utf-8")
+    (dirs["manifests"] / "n14_decision.json").write_text(
+        _json.dumps({"decision": "AUDIT_BLOCKED_CRITICAL_EVIDENCE"}),
+        encoding="utf-8")
+    ev = {"cache_available": True, "fold_match": True,
+          "pooled_match": True, "auroc_recomputed": {},
+          "arithmetic": {"feasibility_ok": True,
+                         "hoeffding_ok": True}}
+    rows = [{"gate_id": "N14-G28", "status": "FAIL"}]
+    mod._write_manifest_state_freeze(
+        cfg, run_id, dirs, "AUDIT_BLOCKED_CRITICAL_EVIDENCE",
+        rows, ev, {"n_pass": 1, "n_fail": 0, "n_skip": 0,
+                   "exit_code": 0})
+    # The scan re-evaluation: G28 PASS, decision READY; the
+    # decision/gates files are rewritten, then re-finalised.
+    rows = [{"gate_id": "N14-G28", "status": "PASS"}]
+    (dirs["results"] / "n14_quality_gates.csv").write_text(
+        "gate_id,status\nN14-G28,PASS\n", encoding="utf-8")
+    (dirs["manifests"] / "n14_decision.json").write_text(
+        _json.dumps({"decision": "READY_FOR_N15_WITH_LIMITATIONS"}),
+        encoding="utf-8")
+    mod._write_manifest_state_freeze(
+        cfg, run_id, dirs, "READY_FOR_N15_WITH_LIMITATIONS",
+        rows, ev, {"n_pass": 1, "n_fail": 0, "n_skip": 0,
+                   "exit_code": 0})
+    state = _json.loads(
+        (dirs["manifests"] / f"n14_run_state_{run_id}.json")
+        .read_text(encoding="utf-8"))
+    assert state["decision"] == "READY_FOR_N15_WITH_LIMITATIONS"
+    assert state["gates"] == {"N14-G28": "PASS"}
+    assert mod._verify_run_artifacts(run_id) == []
+
+
 # ---------------------------------------------------------------------------
 # T14-04 — Missing/malformed manifest, binary hash mismatch
 # distinguished from content-only read.
