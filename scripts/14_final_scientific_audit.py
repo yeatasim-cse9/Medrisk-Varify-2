@@ -786,8 +786,28 @@ def _write_run_outputs(cfg: dict, run_id: str, dirs: dict,
         "candidate_run_id": None,
     })
 
-    # --- artifact manifest (all run files EXCEPT itself and the
-    # run-state JSON, which are hashed separately below) ---
+    # --- manifest + run state + freeze (finalised by helper; the
+    # helper is called again after the G28 scan re-evaluation, so
+    # the run state always carries the FINAL decision and the
+    # manifest/freeze hashes always match the files on disk) ---
+    return _write_manifest_state_freeze(
+        cfg, run_id, dirs, decision, gate_rows, evidence,
+        selftest_counts)
+
+
+def _write_manifest_state_freeze(cfg: dict, run_id: str, dirs: dict,
+                                 decision: str, gate_rows: list,
+                                 evidence: dict,
+                                 selftest_counts: dict) -> dict:
+    """(Re)build the artifact manifest, run state and evidence
+    freeze from the files currently on disk. The manifest lists
+    every run file EXCEPT itself, the run-state JSON and the freeze
+    (those three are hashed separately, to avoid a self-referential
+    loop — the freeze is written after the manifest, so it was
+    never in the first manifest; excluding it explicitly keeps a
+    second finalisation consistent). Returns the manifest dict."""
+    manifests_dir = dirs["manifests"]
+    results_dir = dirs["results"]
     manifest_files = []
     for d in dirs.values():
         if not d.is_dir():
@@ -797,7 +817,8 @@ def _write_run_outputs(cfg: dict, run_id: str, dirs: dict,
                 continue
             rel = str(p.relative_to(REPO_ROOT))
             if rel.endswith("n14_artifact_manifest.json") or \
-                    rel.endswith(f"n14_run_state_{run_id}.json"):
+                    rel.endswith(f"n14_run_state_{run_id}.json") or \
+                    rel.endswith("n14_evidence_freeze.json"):
                 continue
             manifest_files.append({
                 "path": rel,
@@ -836,7 +857,7 @@ def _write_run_outputs(cfg: dict, run_id: str, dirs: dict,
                 for k, v in
                 evidence.get("auroc_recomputed", {}).items()},
         },
-        "arithmetic": arith,
+        "arithmetic": evidence.get("arithmetic", {}),
     }
     C.write_json(manifests_dir / f"n14_run_state_{run_id}.json",
                  run_state)
@@ -1105,6 +1126,15 @@ def run_audit(cfg: dict, run_id: str, work_dir: Path,
             "candidate_approved": False,
             "candidate_run_id": None,
         })
+        # Re-finalise manifest + run state + freeze: the run state
+        # still carries the pre-scan decision and the manifest still
+        # hashes the pre-scan gates/decision files. Without this,
+        # --publish_verified refuses on the stale run-state decision
+        # (V5 lesson) and artifact verification would fail on the
+        # rewritten files.
+        _write_manifest_state_freeze(
+            cfg, run_id, dirs, decision, gate_rows, evidence,
+            selftest_counts)
         log(f"audit: decision {decision} (after G28 scan)")
         log(f"audit: unresolved critical: {unresolved}")
         evidence["scan_clean"] = scan_clean
