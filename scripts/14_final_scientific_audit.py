@@ -915,10 +915,13 @@ def _collect_evidence(cfg: dict, run_id: str, work_dir: Path,
         and auroc.get("test_mrv") is not None
         and abs(auroc["test_mrv"] - 0.7842) < 0.005)
 
-    # N7 ledger check.
+    # N7 ledger check: the ledger's match information is in the
+    # `status` column ("match"/"mismatch"), not a `match` column —
+    # the earlier check read a nonexistent column and always counted
+    # 0. The verified N7 record is 40 match / 2 mismatch of 42.
     n7_rows = _read_pinned_csv(fetched, "n7_ledger")
     n7_match = sum(1 for r in n7_rows
-                   if r.get("match", "").lower() == "true")
+                   if r.get("status", "").lower() == "match")
     n7_ledger_ok = (len(n7_rows) == 42 and n7_match == 40)
 
     # Forbidden-content scan over the run outputs happens after
@@ -1052,44 +1055,58 @@ def run_audit(cfg: dict, run_id: str, work_dir: Path,
         scan_clean = not problems
         if problems:
             log(f"audit: forbidden-content scan problems: {problems}")
-            # Re-evaluate G28 with the real scan result.
-            for row in gate_rows:
-                if row["gate_id"] == "N14-G28":
-                    row["status"] = "FAIL"
-            decision = C.decide(
-                gate_rows,
-                unresolved + ["N14-G28: forbidden content in "
-                              "public outputs"])
-            evidence["decision_rationale"] = (
-                "Forbidden content found in public outputs; see "
-                "N14-G28.")
-            # Rewrite the affected outputs with the corrected
-            # decision (no new content, only the decision/gates).
-            C.write_csv(dirs["results"] / "n14_quality_gates.csv",
-                        C.GATE_COLUMNS, gate_rows)
-            C.write_json(
-                dirs["manifests"] / "n14_quality_gates.json", {
-                    "stage": STAGE, "run_id": run_id,
-                    "created_at_utc": utcnow(), "gates": gate_rows,
-                    "summary": {
-                        g: sum(1 for r in gate_rows
-                               if r["status"] == g)
-                        for g in ("PASS", "FAIL", "BLOCKED",
-                                  "NOT_RUN", "PARTIAL")},
-                })
-            C.write_json(dirs["manifests"] / "n14_decision.json", {
+        # Re-evaluate G28 with the real scan result, and recompute
+        # the decision. At gate-evaluation time scan_clean was None,
+        # which made G28 FAIL by construction; a clean scan must turn
+        # it PASS (a dirty scan keeps it FAIL). The old code only
+        # re-evaluated inside `if problems:`, so a clean scan left
+        # the spurious FAIL — and the BLOCKED decision — in place.
+        for row in gate_rows:
+            if row["gate_id"] == "N14-G28":
+                row["status"] = "PASS" if scan_clean else "FAIL"
+        if scan_clean:
+            unresolved = [u for u in unresolved
+                          if not u.startswith("N14-G28")]
+        else:
+            unresolved = unresolved + [
+                "N14-G28: forbidden content in public outputs"]
+        evidence["unresolved_critical_claims"] = unresolved
+        decision = C.decide(gate_rows, unresolved)
+        evidence["decision_rationale"] = (
+            "Forbidden content found in public outputs; see N14-G28."
+            if not scan_clean else
+            "All critical audit requirements passed; residual "
+            "scientific limitations are explicitly disclosed and "
+            "every unsupported claim is excluded."
+            if decision == "READY_FOR_N15_WITH_LIMITATIONS" else
+            "Critical evidence or implementation blockers remain; "
+            "see unresolved_critical_claims and the gate table.")
+        # Rewrite the affected outputs with the corrected decision
+        # (no new content, only the decision/gates).
+        C.write_csv(dirs["results"] / "n14_quality_gates.csv",
+                    C.GATE_COLUMNS, gate_rows)
+        C.write_json(
+            dirs["manifests"] / "n14_quality_gates.json", {
                 "stage": STAGE, "run_id": run_id,
-                "created_at_utc": utcnow(), "decision": decision,
-                "rationale": evidence["decision_rationale"],
-                "unresolved_critical_claims":
-                    evidence["unresolved_critical_claims"]
-                    + ["N14-G28: forbidden content in public "
-                       "outputs"],
-                "real_data_authorized": False,
-                "human_review_required": True,
-                "candidate_approved": False,
-                "candidate_run_id": None,
+                "created_at_utc": utcnow(), "gates": gate_rows,
+                "summary": {
+                    g: sum(1 for r in gate_rows
+                           if r["status"] == g)
+                    for g in ("PASS", "FAIL", "BLOCKED",
+                              "NOT_RUN", "PARTIAL")},
             })
+        C.write_json(dirs["manifests"] / "n14_decision.json", {
+            "stage": STAGE, "run_id": run_id,
+            "created_at_utc": utcnow(), "decision": decision,
+            "rationale": evidence["decision_rationale"],
+            "unresolved_critical_claims": unresolved,
+            "real_data_authorized": False,
+            "human_review_required": True,
+            "candidate_approved": False,
+            "candidate_run_id": None,
+        })
+        log(f"audit: decision {decision} (after G28 scan)")
+        log(f"audit: unresolved critical: {unresolved}")
         evidence["scan_clean"] = scan_clean
 
     elapsed = time.time() - t0
