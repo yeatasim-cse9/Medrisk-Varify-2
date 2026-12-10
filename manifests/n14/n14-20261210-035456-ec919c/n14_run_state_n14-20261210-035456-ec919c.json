@@ -1,0 +1,66 @@
+{
+  "stage": "N14",
+  "run_id": "n14-20261210-035456-ec919c",
+  "created_at_utc": "2026-12-10T04:58:51Z",
+  "config_fingerprint": "bd0cd5dabdf6bc516f0a966f8d38215d79e14f6d58a8b43ffcdea77aa3b2419f",
+  "script_sha256": "9e7f31fef2fc05c33dd76c41f3de12e4405b27caae654e44e782b6734d5eb03d",
+  "decision": "READY_FOR_N15_WITH_LIMITATIONS",
+  "gates": {
+    "N14-G01": "PASS",
+    "N14-G02": "PASS",
+    "N14-G03": "PASS",
+    "N14-G04": "PASS",
+    "N14-G05": "PASS",
+    "N14-G06": "PASS",
+    "N14-G07": "PASS",
+    "N14-G08": "PASS",
+    "N14-G09": "PASS",
+    "N14-G10": "PASS",
+    "N14-G11": "PASS",
+    "N14-G12": "PASS",
+    "N14-G13": "PASS",
+    "N14-G14": "PASS",
+    "N14-G15": "PASS",
+    "N14-G16": "PASS",
+    "N14-G17": "PASS",
+    "N14-G18": "PASS",
+    "N14-G19": "PASS",
+    "N14-G20": "PASS",
+    "N14-G21": "PASS",
+    "N14-G22": "PASS",
+    "N14-G23": "PASS",
+    "N14-G24": "PASS",
+    "N14-G25": "PASS",
+    "N14-G26": "PASS",
+    "N14-G27": "PASS",
+    "N14-G28": "PASS",
+    "N14-G29": "PASS",
+    "N14-G30": "PASS",
+    "N14-G31": "NOT_RUN",
+    "N14-G32": "NOT_RUN"
+  },
+  "gpu_hours": 0.0,
+  "allow_real_data": false,
+  "artifact_manifest_sha256": "231bc23e5373d0f7159a4d5accee2ab29e6dfa68af3e82362107ab1f258e71da",
+  "artifact_manifest_n_files": 23,
+  "selftest": {
+    "n_pass": 297,
+    "n_fail": 0,
+    "n_skip": 36,
+    "exit_code": 0
+  },
+  "replay": {
+    "cache_available": true,
+    "fold_match": true,
+    "pooled_match": true,
+    "auroc_recomputed": {
+      "dev_continuous_s": 0.87375,
+      "test_mrv": 0.7842
+    }
+  },
+  "arithmetic": {
+    "feasibility_ok": true,
+    "hoeffding_ok": true,
+    "detail": "feasibility True; Hoeffding m1=2397 m2=2952"
+  }
+}

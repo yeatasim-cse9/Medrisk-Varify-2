@@ -1,0 +1,12 @@
+{
+  "stage": "N14",
+  "run_id": "n14-20261210-035456-ec919c",
+  "created_at_utc": "2026-12-10T04:58:51Z",
+  "decision": "READY_FOR_N15_WITH_LIMITATIONS",
+  "rationale": "All critical audit requirements passed; residual scientific limitations are explicitly disclosed and every unsupported claim is excluded.",
+  "unresolved_critical_claims": [],
+  "real_data_authorized": false,
+  "human_review_required": true,
+  "candidate_approved": false,
+  "candidate_run_id": null
+}

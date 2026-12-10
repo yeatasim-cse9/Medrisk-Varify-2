@@ -1,0 +1,9 @@
+check_id,status,detail
+SYN-01,PASS,"D0 min_n [39, 58, 75, 91, 106, 120]"
+SYN-02,PASS,"D1 min_n [29, 46, 61, 76, 89, 103]"
+SYN-03,PASS,one-sided m=2397 (expect 2397); two-sided m=2952 (expect 2952)
+SYN-04,PASS,"strict > : 0.41>0.4 accepts; 0.4==0.4, 1.0==1.0 reject"
+SYN-05,PASS,coverage 12/810=0.014814814814814815; retention 6/162=0.037037037037037035; independent quantities
+SYN-06,PASS,"unsupported fraction and U are None (NA), not 0, when the denominator is 0"
+SYN-07,PASS,gate redundancy: q/s release decisions identical at lambda >= .4
+SYN-08,PASS,"bootstrap-max theory [0.6368, 0.6356, 0.6346, 0.6339] (expect [0.6368, 0.6356, 0.6346, 0.6339])"

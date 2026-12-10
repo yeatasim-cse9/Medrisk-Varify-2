@@ -1,0 +1,40 @@
+{
+  "stage": "N14",
+  "run_id": "n14-20261210-035456-ec919c",
+  "created_at_utc": "2026-12-10T04:58:51Z",
+  "decision": "READY_FOR_N15_WITH_LIMITATIONS",
+  "v2_head": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+  "phase1_commit": "2e4e8ecd32d33333fb8a0577b509a2ab4e760519",
+  "protocol_sha256": "71d2c04f59c35dd9feba8d0027f7b093f6d26c1f6fab4e2ba5f95e883ed08f15",
+  "config_fingerprint": "bd0cd5dabdf6bc516f0a966f8d38215d79e14f6d58a8b43ffcdea77aa3b2419f",
+  "script_sha256": "9e7f31fef2fc05c33dd76c41f3de12e4405b27caae654e44e782b6734d5eb03d",
+  "artifact_manifest_sha256": "231bc23e5373d0f7159a4d5accee2ab29e6dfa68af3e82362107ab1f258e71da",
+  "run_state_sha256": "3f54b348afa83bb94c6fbf508bf36a8ea4975191c97027448c445efe30b741b9",
+  "claim_ledger_sha256": "a0cb4d334218ce981241794eb18fedcb3e58a38be127db88df232abc87875495",
+  "master_results_sha256": "1cc6fcb30a4b3393478fcee1c8aa520d2d89492e4287a990208cf3967b2aef11",
+  "discrepancy_ledger_sha256": "6f16ed1c158ea8b2e025db75aed6fc52b459f36014fdf40f2d19fd11cbf0590e",
+  "excluded_sources": [
+    "m1_7b_scores.parquet",
+    "n6_scores.parquet",
+    "N10",
+    "N12",
+    "N13-B",
+    "candidate r = s * max(a - b, 0)",
+    "E10 window inference"
+  ],
+  "excluded_claims": [
+    "clinical safety",
+    "general medical hallucination filtering guarantee",
+    "population-level risk demonstrated by observed benchmark",
+    "proof of superiority/equivalence",
+    "validated H2 CIs",
+    "adjusted p-values",
+    "fresh D1 outcome",
+    "absence of all leakage",
+    "all gates pass",
+    "all metrics reproduced",
+    "dataset nonexistence",
+    "invented novelty"
+  ],
+  "note": "N15 must cite this freeze version. The freeze does not contain a self-referential manifest hash."
+}

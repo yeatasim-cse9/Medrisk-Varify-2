@@ -1,0 +1,426 @@
+{
+  "stage": "N14",
+  "run_id": "n14-20261210-035456-ec919c",
+  "created_at_utc": "2026-12-10T04:58:51Z",
+  "v2_head": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+  "phase1_commit": "2e4e8ecd32d33333fb8a0577b509a2ab4e760519",
+  "protocol_sha256": "71d2c04f59c35dd9feba8d0027f7b093f6d26c1f6fab4e2ba5f95e883ed08f15",
+  "sources": [
+    {
+      "key": "n7_report",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "docs/N7_FINAL_REPORT.md",
+      "sha256": "ed2e09f2d2dc537da7e5ea6731dd32f62b5b86f16c410ddc5cab11cae7ac8462",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n8_report",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "docs/N8_FINAL_REPORT.md",
+      "sha256": "024bf69636525d6bdc9feacf9d7b3e05e2bfc208fc08dff99a08ee13cbdd1961",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n8_errata",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "docs/N8_ERRATA.md",
+      "sha256": "2bd96c7402ce2f9f4c5b464b99201c9142c6b0dc9a45fa7404b12d7d68dd6e20",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n9_report",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "docs/N9_FINAL_REPORT.md",
+      "sha256": "ed3cb6f086fb6ca2a838e65974c60183c3f39c8e61b74f81e5309c204e106f8b",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n9_limitations",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "docs/N9_INFERENCE_LIMITATIONS.md",
+      "sha256": "cd2eb90662c57e3a6af7e15e6310017a5c30944fe0d9208399f08b6431837d46",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n11_report",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "docs/N11_FINAL_REPORT.md",
+      "sha256": "66a1db2795f4adfaa78e89410c75f2ada2ec281683094547bac17cf809486628",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n11_proofs",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "docs/N11_MATHEMATICAL_PROOFS.md",
+      "sha256": "48b3f3187452f959cd77d4ddf475e413ed7279c99ec2d11a362d049c2bdf0b8f",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n11_plan",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "docs/N11_PROSPECTIVE_CALIBRATION_PLAN.md",
+      "sha256": "9e96d218e23ad1f92c7c5c77b6c935eccd6582dc76c704fd1aa22c5a991ae5d0",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n11_guide",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "docs/N11_EXECUTION_GUIDE.md",
+      "sha256": "67c752fa89782245939978a2fb52b250f8231a0bfde7061e0f09527d868628aa",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n13_feasibility",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "docs/N13_DATASET_FEASIBILITY.md",
+      "sha256": "00aaaebd19760690dc3e88b95dc89631238fd885c7c1a5b60cf53f2d9480d342",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "checkpoint",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "CHECKPOINT.md",
+      "sha256": "32ee9b74d3ce3e387fc8c7770cbb54cfb4de4eaaa0566327e1dbfb6929858780",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n7_gates",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "manifests/n7_quality_gates.json",
+      "sha256": "952ee3568d5ddee1472bf4ec095fb2cf7942b2afba53d743c01d5097511159cf",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n7_ledger",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n7_reproduction_ledger.csv",
+      "sha256": "6553a1a4be600b710351097889a2efb40cb4d90e2dabe67232b65be9daadfed7",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n7_h1",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n7_h1_corrected.csv",
+      "sha256": "fae61ef40bb9c69eb0e8d8778ab0275732221c9d063a1f20c6bc3d5f3fe856a9",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n7_e5",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n7_e5_corrected.csv",
+      "sha256": "5c328152bdeee4f6115b911d140a346a4b7619290dc3b84e6fc018d6d7194867",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n7_h3a",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n7_h3a_corrected.csv",
+      "sha256": "13d6fce0599cfb573d94328da47d4847c50aeeb5c13ccce923936733c5565a7b",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n7_unit_tests",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n7_unit_tests.csv",
+      "sha256": "f86304e354f8ec7199cabbefa9e89627cb1210e8737476c8098f029977224c43",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n8_gates",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "manifests/n8/n8-20261209-091500-v1/n8_quality_gates.json",
+      "sha256": "bcecc09363ac57000ea876dbb39279ec5abda1b0246f91db15da0d14c7198688",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n8_manifest",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "manifests/n8/n8-20261209-091500-v1/n8_artifact_manifest.json",
+      "sha256": "d7791c0c6355fad79694ce486c04240e7d63e8bc1c81a65209a63e66c6d2fb38",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n8_pooled",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n8/n8-20261209-091500-v1/n8_pooled_results.csv",
+      "sha256": "390a2cdf4b413ae023cde9ed5c20408d6d94496ba965a7745f91c5189901068c",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n8_folds",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n8/n8-20261209-091500-v1/n8_fold_results.csv",
+      "sha256": "2598faf7a1a6e6e890d1d504a0bc41b4cfbe91b84c9f787e83b7af77a436a830",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n8_h3a",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n8/n8-20261209-091500-v1/n8_h3a_repair.csv",
+      "sha256": "97313139ecc14ecd5246fc2ac5e1cf46dedad2ac3ad4bc98b681393ce9091ca4",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n8_bootstrap",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n8/n8-20261209-091500-v1/n8_bootstrap_diagnostics.csv",
+      "sha256": "9ce4d0e28def8f8b734371efaacf082e6c710eaae907c42eaae67e7fd3019612",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n9_gates",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n9/n9-20261209-123000-v1/n9_quality_gates.json",
+      "sha256": "30a2bb51389541f980d08ec21643239a33350acce2c7cd50f58a9ad115da5d60",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n9_decision",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n9/n9-20261209-123000-v1/n9_decision.json",
+      "sha256": "b9b44715e125a8704d5060163a632ae9e3b82dc0e210f720acdee5122b76e05e",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n9_pooled_corr",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n9/n9-20261209-123000-v1/n8_pooled_results_corrected.csv",
+      "sha256": "9faf01f8db8d33a54d3a747ccaa0c52d6bdcd7c720c1382c542cf2a9b411f6ac",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n9_folds_corr",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n9/n9-20261209-123000-v1/n8_fold_results_corrected.csv",
+      "sha256": "2f857c86491e0e00eded55c2987ba1a0bb8692859073f8b4d16aa940ee5074c0",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n9_thresholds_corr",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n9/n9-20261209-123000-v1/n8_threshold_counts_addendum.csv",
+      "sha256": "520dc6cf6a0d5dc4c798f3149586cb90363ee3f2301cbc21099a2419b702f79a",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n9_fold_manifest",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "manifests/n9/n9-20261209-123000-v1/n9_fold_manifest.json",
+      "sha256": "cbd0c401235e2f8b6f7c81e1af785b1d63eee4c5904d71b234c0a32b55e04188",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n9_closure",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "manifests/n9/n9-20261209-123000-v1/n8_gate_closure_n9-20261209-123000-v1.json",
+      "sha256": "f1c4b1c0c2c0b7b9b466b2940cc5519d3392618bfcb269cba04f73d71e2aacf9",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n9_summary",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "manifests/n9/n9-20261209-123000-v1/n9_summary.json",
+      "sha256": "d3c7558c1456fa7f886a79c6d708c54ab6e0d9cc72c796e86efd1181b9cd38ce",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n9_auroc",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n9/n9-20261209-123000-v1/n9_score_ranking.csv",
+      "sha256": "20c8092cf99fa60966554b94fd213f1204a227818238ef37bc04870b2a83f166",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n9_overlap",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n9/n9-20261209-123000-v1/n9_policy_overlap.csv",
+      "sha256": "e4a8a645e8eaae2a5d93ad326b569c77623681a91a3a9e952d765463c15b4826",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n9_crc_gap",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n9/n9-20261209-123000-v1/n9_risk_utility_curve.csv",
+      "sha256": "b25e25a81238dbf8541e6e7ba251bab06201c76e30ed5e7069ca3f548cb2ef24",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n9_sensitivity",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n9/n9-20261209-123000-v1/n9_sensitivity_pooled.csv",
+      "sha256": "6944c9c3b36fd993177021fd99e91e60f950dbb5a34c30026eb885375dc4834f",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n9_formula",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n9/n9-20261209-123000-v1/n9_score_formula_checks.csv",
+      "sha256": "08794e39d70f79159b8f9b0cbe093be9bc398d59ab8d6d6a443194e4edc039d8",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n11_gates",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n11/n11-20261209-170421-996397/n11_quality_gates.json",
+      "sha256": "ea0fd40a578a9e2cffe65c267c8c8b421d7a27d495b75943495af9547bcbcf04",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n11_decision",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "manifests/n11/n11-20261209-170421-996397/n11_decision.json",
+      "sha256": "22594f3e9c3a92b8b5d6525d72315c7c83f0aa6fca5a68c2dca8055cece70cc9",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n11_summary",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "manifests/n11/n11-20261209-170421-996397/n11_summary.json",
+      "sha256": "dce2cceed4a7c0221247fcf429578365f5f2d80e7cc5fb6da50230faaf66ed9c",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n11_manifest",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "manifests/n11/n11-20261209-170421-996397/n11_artifact_manifest.json",
+      "sha256": "5d808f1dd2b78ed9236cf3673ab6271df72ef5cee4d1c47cf1c991f00bf27e8f",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n11_feasibility",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n11/n11-20261209-170421-996397/n11_feasibility.csv",
+      "sha256": "450aa0d99ab5f352cf2deb4b0db05cb109f10cdd1073f469db5b2fbd2a1e59bf",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n11_designs",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n11/n11-20261209-170421-996397/n11_design_comparison.csv",
+      "sha256": "408508c1d8e3e8f3e00ddc59fe4b6504c41a42697ca859016baab01adcc8479f",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n11_utility",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n11/n11-20261209-170421-996397/n11_utility_simulation.csv",
+      "sha256": "985131d152cbe21d1b21709598caabeb14c31ac5e0541514721b59a688854ab9",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n11_bootstrap_max",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n11/n11-20261209-170421-996397/n11_bootstrap_max_diagnostics.csv",
+      "sha256": "7dddbfb07bea9a8ca3c32f1011c216d6ddbfc4e82c07e7eca189d83f1d0678b5",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n11_power",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n11/n11-20261209-170421-996397/n11_prospective_power.csv",
+      "sha256": "c695aad0d204dc5a4dcf05158854897f4a150b59d3d95486395c5ee7fc0ab19d",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n11_counterexamples",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n11/n11-20261209-170421-996397/n11_counterexamples.csv",
+      "sha256": "a9e17f4982f7d178d8f9d3b1f9c4eb48b67e8538bf7d12e58721a992f40841dd",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n13_decision",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n13/n13-20261209-193735-5877d5/n13_feasibility_decision.json",
+      "sha256": "87b17be725a7268fa2cc5f348ecc898dfd47a12a6679f2a68d250b16c46663e6",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n13_closure",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n13/n13-20261209-193735-5877d5/n13_gate_closure.csv",
+      "sha256": "6942d1efd550cb2966f088fb74fcad88c643ee3ed777846689de15ea3b025069",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n13_metadata",
+      "repo": "yeatasim-cse9/Medrisk-Varify-2",
+      "ref": "038c2f12fcebef7e175d77caf6b56d01f510e749",
+      "path": "results/n13/n13-20261209-193735-5877d5/n13_candidate_metadata.csv",
+      "sha256": "3df65d2e42845eb2f3a41b8de22f4dff1f6e725793c700befa1d323c99590b5f",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n6_summary",
+      "repo": "yeatasim-cse9/medrisk-verify",
+      "ref": "2e4e8ecd32d33333fb8a0577b509a2ab4e760519",
+      "path": "results/n6_summary.json",
+      "sha256": "bb801d7590eaa7a1cb61aa918e738102c1fac71c200f79129745fcfebd0906a9",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "n5_e2e5",
+      "repo": "yeatasim-cse9/medrisk-verify",
+      "ref": "2e4e8ecd32d33333fb8a0577b509a2ab4e760519",
+      "path": "results/e2_e5_final.csv",
+      "sha256": "9f7a5ac3b63208ac0ceacabadd478a77323f097994b21ef01e0a057560c810e6",
+      "verification": "HASH_VERIFIED"
+    },
+    {
+      "key": "proposal_tex",
+      "repo": "yeatasim-cse9/medrisk-verify",
+      "ref": "2e4e8ecd32d33333fb8a0577b509a2ab4e760519",
+      "path": "proposal/MedRisk_Verify_Final_Proposal.tex",
+      "sha256": "407d48f5ffb1e9d5b482c8eb8f97a6fb3e44358a00bd87f18e58e7f4db441322",
+      "verification": "HASH_VERIFIED"
+    }
+  ]
+}

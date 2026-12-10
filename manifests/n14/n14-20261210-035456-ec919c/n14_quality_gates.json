@@ -1,0 +1,302 @@
+{
+  "stage": "N14",
+  "run_id": "n14-20261210-035456-ec919c",
+  "created_at_utc": "2026-12-10T04:58:51Z",
+  "gates": [
+    {
+      "gate_id": "N14-G01",
+      "requirement": "Exact V2 destination, parent read-only, no legacy secrets",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "configs/n14_config.json (destination_repository yeatasim-cse9/Medrisk-Varify-2; V2-only secrets; Phase 1 clone push disabled)",
+      "evidence_hash": "NA",
+      "residual_limitation": "V2-only secret enforcement is verified at preflight; the local connector credential is Phase 1-only and cannot push V2."
+    },
+    {
+      "gate_id": "N14-G02",
+      "requirement": "Scope lock and no new data/inference/GPU/candidate",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "configs/n14_config.json (allow_new_data=false, allow_new_inference=false, allow_gpu=false, allow_test_tuning=false, allow_candidate=false)",
+      "evidence_hash": "NA",
+      "residual_limitation": "Enforced by validate_config + require_audit_allowed; no model is invoked anywhere in the audit."
+    },
+    {
+      "gate_id": "N14-G03",
+      "requirement": "Permissions and private/public data boundaries recorded",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "docs/N14_MANUSCRIPT_HANDOFF.md (permissions section); n14_leakage_licensing_audit.csv",
+      "evidence_hash": "NA",
+      "residual_limitation": "HealthContradict approvals are user-reported; the assistant never saw the approval messages."
+    },
+    {
+      "gate_id": "N14-G04",
+      "requirement": "All required source references pinned; missing files classified",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_source_manifest.json; n14_artifact_inventory.csv",
+      "evidence_hash": "NA",
+      "residual_limitation": "All pinned sources fetched and hash-verified at the pinned ref (the N8 gate-closure JSON, recorded as 404 during the N11 review, verifies at the pinned ref \u2014 see D-017)."
+    },
+    {
+      "gate_id": "N14-G05",
+      "requirement": "Artifact inventory counts and integrity method accurate",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_artifact_inventory.csv; n14_integrity_checks.csv",
+      "evidence_hash": "NA",
+      "residual_limitation": "N11 tree count is REPORTED_PARENT_VERIFIED (API re-fetch rate-limited at prep time); the run re-verifies it."
+    },
+    {
+      "gate_id": "N14-G06",
+      "requirement": "N11 32/30 artifact discrepancy reconciled",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_integrity_checks.csv INT-08",
+      "evidence_hash": "NA",
+      "residual_limitation": "Manifest itself + run-state JSON were not hash-verified at historical publish; N14 hashes them separately."
+    },
+    {
+      "gate_id": "N14-G07",
+      "requirement": "Phase 1/N7 selected reproduction scope and discrepancies preserved",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_master_results.csv M-010..M-012; n14_replay_checks.csv REP-07",
+      "evidence_hash": "NA",
+      "residual_limitation": "Selected metrics only (40/42); two genuine Phase 1 mismatches recorded, not force-matched."
+    },
+    {
+      "gate_id": "N14-G08",
+      "requirement": "Original dataset counts, cluster unit, split lineage correct",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_master_results.csv M-001..M-007; n14_replay_checks.csv REP-01..REP-03",
+      "evidence_hash": "NA",
+      "residual_limitation": "Cluster unit is the statistical unit; canonical items are counterfactual variants, not independent observations."
+    },
+    {
+      "gate_id": "N14-G09",
+      "requirement": "Cache replay performed if available or explicitly scoped out",
+      "critical": "No",
+      "status": "PASS",
+      "evidence_path": "n14_replay_checks.csv REP-01..REP-09",
+      "evidence_hash": "NA",
+      "residual_limitation": "N6 caches stay BLOCKED_SCHEMA_PENDING; N6 claims are REPORTED_ONLY. On Kaggle, caches may be absent and replay is then BLOCKED, not failed."
+    },
+    {
+      "gate_id": "N14-G10",
+      "requirement": "N8 A81/B61 designs and selection overlap correctly described",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_master_results.csv M-033..M-036; n14_hypothesis_registry.csv H2",
+      "evidence_hash": "NA",
+      "residual_limitation": "A81 has DEV selection overlap by design; B61 is amended, not confirmatory."
+    },
+    {
+      "gate_id": "N14-G11",
+      "requirement": "Corrected coverage/risk/U/counts independently reconciled",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_master_results.csv M-033..M-046; n14_replay_checks.csv REP-04",
+      "evidence_hash": "NA",
+      "residual_limitation": "Corrected values verified by exact cache replay; the original N8 defect stays recorded (N8-G19)."
+    },
+    {
+      "gate_id": "N14-G12",
+      "requirement": "Fold threshold and CRC/final error counts verified",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_master_results.csv M-043..M-047; n14_replay_checks.csv REP-04",
+      "evidence_hash": "NA",
+      "residual_limitation": "Thresholds verified from corrected CSVs and re-execution; strict > comparison throughout."
+    },
+    {
+      "gate_id": "N14-G13",
+      "requirement": "Bootstrap diagnostic scope and trace limitation explicit",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_master_results.csv M-048..M-050; n14_replay_checks.csv REP-08",
+      "evidence_hash": "NA",
+      "residual_limitation": "Diagnostic percentile ranges are not validated CIs; historical per-replicate trace unavailable."
+    },
+    {
+      "gate_id": "N14-G14",
+      "requirement": "Original H1 scope and X2/paired limitations preserved",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_hypothesis_registry.csv H1, H1-four-state",
+      "evidence_hash": "NA",
+      "residual_limitation": "X2-extended descriptive F1 is not a substitute for the primary paired inference."
+    },
+    {
+      "gate_id": "N14-G15",
+      "requirement": "H2 formal p NA, zero gain and nontriviality correctly stated",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_hypothesis_registry.csv H2; n14_master_results.csv M-050",
+      "evidence_hash": "NA",
+      "residual_limitation": "Formal p NA; zero gain is the finding, not a non-significance claim."
+    },
+    {
+      "gate_id": "N14-G16",
+      "requirement": "H3a primary/secondary, nominal IUT and margin correct",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_hypothesis_registry.csv H3a-SciFact, H3a-HealthFC",
+      "evidence_hash": "NA",
+      "residual_limitation": "Nominal IUT only; HealthFC is secondary; no multiplicity adjustment."
+    },
+    {
+      "gate_id": "N14-G17",
+      "requirement": "H3b/MedHallu ties and N6 limits correctly reported",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_hypothesis_registry.csv H3b; n14_master_results.csv M-028..M-032",
+      "evidence_hash": "NA",
+      "residual_limitation": "N6 claims are REPORTED_ONLY (schema-blocked caches)."
+    },
+    {
+      "gate_id": "N14-G18",
+      "requirement": "Holm and historical power remain incomplete/blocked",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_hypothesis_registry.csv Holm, Power-historical",
+      "evidence_hash": "NA",
+      "residual_limitation": "Holm INCOMPLETE_VALID_INPUTS; power BLOCKED_POWER_DESIGN."
+    },
+    {
+      "gate_id": "N14-G19",
+      "requirement": "N9 ranking, threshold bottleneck, gate redundancy and pair denominators correct",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_master_results.csv M-055..M-063",
+      "evidence_hash": "NA",
+      "residual_limitation": "AUROC does not prove upper-tail separation; oracle curves are descriptive."
+    },
+    {
+      "gate_id": "N14-G20",
+      "requirement": "Exact feasibility arithmetic and theorem assumption checks",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_theorem_audit.csv; n14_replay_checks.csv REP-05/REP-06",
+      "evidence_hash": "NA",
+      "residual_limitation": "Theorem C (expected CRC) is QUALIFIED for the historical A81/B61 application."
+    },
+    {
+      "gate_id": "N14-G21",
+      "requirement": "Synthetic vs empirical and D1 prospective scope correct",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_master_results.csv M-068..M-071; n14_hypothesis_registry.csv H2-D1-prospective",
+      "evidence_hash": "NA",
+      "residual_limitation": "Simulations are synthetic; D1 never executed."
+    },
+    {
+      "gate_id": "N14-G22",
+      "requirement": "N13 metadata-only stop and non-exhaustive search limitation preserved",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_master_results.csv M-073; n14_discrepancy_ledger.csv",
+      "evidence_hash": "NA",
+      "residual_limitation": "N13 search was not exhaustive; N13-B not run."
+    },
+    {
+      "gate_id": "N14-G23",
+      "requirement": "Historical N9-G09 and N8/N11 residual gates preserved",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_historical_gate_closure.csv",
+      "evidence_hash": "NA",
+      "residual_limitation": "N9-G09 FAIL, N8-G19 defect, N8-G20 trace gap, N8-G23 BLOCKED, N11-G22 BLOCKED, N11-G27/G28 NOT_RUN in run record \u2014 all preserved."
+    },
+    {
+      "gate_id": "N14-G24",
+      "requirement": "Leakage limitations and fold-ID exposure disposition explicit",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_leakage_licensing_audit.csv (LEAK-01..LEAK-10)",
+      "evidence_hash": "NA",
+      "residual_limitation": "N9 fold-manifest ID exposure is a documented historical mismatch (D-008); not replicated."
+    },
+    {
+      "gate_id": "N14-G25",
+      "requirement": "All manuscript-critical claims mapped to evidence or excluded",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_claim_evidence_ledger.csv (C-001..C-020)",
+      "evidence_hash": "NA",
+      "residual_limitation": "Five claims are REPORTED_ONLY or FORBIDDEN and are excluded or labelled as such."
+    },
+    {
+      "gate_id": "N14-G26",
+      "requirement": "Figures/tables use corrected definitions, uncertainty labels and provenance",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_figure_registry.csv; n14_table_registry.csv",
+      "evidence_hash": "NA",
+      "residual_limitation": "Three N8 figures are SUPERSEDED (uncorrected coverage); N14 LaTeX tables are generated at --full_audit."
+    },
+    {
+      "gate_id": "N14-G27",
+      "requirement": "Required tests and actual skip/failure evidence recorded",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "results/n14/<run_id>/n14_unit_tests.csv; n14_quality_gates.json",
+      "evidence_hash": "NA",
+      "residual_limitation": "Kaggle skips (33 known pattern) are recorded with reasons; never claimed as a full-suite pass when skipped."
+    },
+    {
+      "gate_id": "N14-G28",
+      "requirement": "Public outputs aggregate-only, no sensitive data, no unauthorized writes",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "Publish preflight forbidden-content scan; n14_artifact_manifest.json",
+      "evidence_hash": "NA",
+      "residual_limitation": "Scan is pattern-based, not a proof of absence."
+    },
+    {
+      "gate_id": "N14-G29",
+      "requirement": "CPU-only actual usage and deterministic replay evidence",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_environment_manifest.json; n14_run_state.json",
+      "evidence_hash": "NA",
+      "residual_limitation": "CPU-only; GPU 0.0 h; deterministic seed 20261207."
+    },
+    {
+      "gate_id": "N14-G30",
+      "requirement": "Final decision, omissions, blockers and limitations recorded",
+      "critical": "Yes",
+      "status": "PASS",
+      "evidence_path": "n14_decision.json; docs/N14_FINAL_REPORT.md",
+      "evidence_hash": "NA",
+      "residual_limitation": "Decision depends on gate outcomes at run time; never READY with unresolved critical claims."
+    },
+    {
+      "gate_id": "N14-G31",
+      "requirement": "Remote publication hash/readback verified after push",
+      "critical": "Conditional publish",
+      "status": "NOT_RUN",
+      "evidence_path": "n14_publication_closure.json (after push)",
+      "evidence_hash": "NA",
+      "residual_limitation": "NOT_RUN until actual push + remote readback."
+    },
+    {
+      "gate_id": "N14-G32",
+      "requirement": "Checkpoint actual insertion and Telegram status recorded after push",
+      "critical": "Conditional publish",
+      "status": "NOT_RUN",
+      "evidence_path": "n14_publication_closure.json (after push); CHECKPOINT.md",
+      "evidence_hash": "NA",
+      "residual_limitation": "NOT_RUN until actual checkpoint insertion + Telegram status recorded; Telegram receipt is user confirmation only."
+    }
+  ],
+  "summary": {
+    "PASS": 30,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT_RUN": 2,
+    "PARTIAL": 0
+  }
+}

@@ -1,0 +1,13 @@
+exclusion_id,item,reason,stage,status
+EX-01,"N6 caches (m1_7b_scores.parquet, n6_scores.parquet)",BLOCKED_SCHEMA_PENDING; no lawful schema-resolved evidence,N6,EXCLUDED — claims REPORTED_ONLY
+EX-02,"Candidate policy r = s * max(a - b, 0)",NOT_RUN and unregistered; no separate amendment lock,N11/N14,EXCLUDED
+EX-03,E10 window inference,Not authorised in N9/N11/N14 scope,N9/N14,EXCLUDED
+EX-04,N10,DEFERRED/OMITTED_IN_FINAL_SCOPE,N10,EXCLUDED
+EX-05,N12,DEFERRED/OMITTED_IN_FINAL_SCOPE,N12,EXCLUDED
+EX-06,N13-B (fresh-data execution),BLOCKED_NOT_RUN; N13 stop decision stands,N13-B,EXCLUDED
+EX-07,Any new model inference or GPU use,"Audit is existing-evidence only; CPU only, GPU = 0",N14,EXCLUDED
+EX-08,"Item-level scores, cluster IDs, question/source identifiers, raw evidence, private correspondence",Aggregate-only publication rule; privacy,N14,EXCLUDED from all outputs
+EX-09,N9 fold-manifest ID lists,Documented policy mismatch (D-008); counts/hashes only in N14,N9/N14,EXCLUDED from N14 outputs
+EX-10,Fresh D1 calibration / test data,No feasible resource verified (N13 BLOCKED_FRESH_CALIBRATION),N11/D1,EXCLUDED — prospective only
+EX-11,Threshold tuning on TEST or any new policy selection,No test tuning allowed in the audit,N14,EXCLUDED
+EX-12,Full re-run of N7/N8/N9/N11,No documented manuscript-critical defect requiring it; bounded replay only,N14,EXCLUDED
