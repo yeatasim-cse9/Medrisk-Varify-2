@@ -1,0 +1,22 @@
+figure_id,path,stage,title,status,supersedes,caption_note,verification
+FIG-N7-01,figures/n7/n7-20261208-190717-f6b933/fig_n7_01_reproduction.pdf,N7,Reproduction ledger,SELECTED,,N7 reproduction (40/42 selected metrics),listed in N7 report; file existence verified from the report record
+FIG-N7-02,figures/n7/n7-20261208-190717-f6b933/fig_n7_02_h2_bootstrap.pdf,N7,H2 bootstrap,SELECTED,,H2 fixed-split diagnostic bootstrap,listed in N7 report
+FIG-N7-03,figures/n7/n7-20261208-190717-f6b933/fig_n7_03_ablation_forest.pdf,N7,E5 ablation forest,SELECTED,,E5 ablation effects with intervals,listed in N7 report
+FIG-N7-04,figures/n7/n7-20261208-190717-f6b933/fig_n7_04_hypothesis_effects.pdf,N7,Hypothesis effects,SELECTED,,H1/H2/H3a effect summary,listed in N7 report
+FIG-N7-05,figures/n7/n7-20261208-190717-f6b933/fig_n7_05_certification_feasibility.pdf,N7,Certification feasibility,SELECTED,,Feasibility minima by k,listed in N7 report
+FIG-N7-06,figures/n7/n7-20261208-190717-f6b933/fig_n7_06_medhallu_ties.pdf,N7,MedHallu ties,SELECTED,,MedHallu tie structure (658 double-zero),listed in N7 report
+FIG-N8-01,figures/n8/n8-20261209-091500-v1/fig_n8_01_fold_retention_risk.pdf,N8,Fold retention and risk,SELECTED,,"Retention U and empirical risk by design/fold; plots U and risk only, not the defective coverage values (verified from utils/n8_reporting.py)",listed in N8 artifact manifest (37 files)
+FIG-N8-02,figures/n8/n8-20261209-091500-v1/fig_n8_02_thresholds.pdf,N8,Thresholds,SELECTED,,CRC / certification / final thresholds by design/fold/policy,listed in N8 artifact manifest
+FIG-N8-03,figures/n8/n8-20261209-091500-v1/fig_n8_03_pooled_effects.pdf,N8,Pooled effects,SELECTED,,Pooled paired difference with diagnostic interval (not a validated CI),listed in N8 artifact manifest
+FIG-N8-04,figures/n8/n8-20261209-091500-v1/fig_n8_04_calibration_feasibility.pdf,N8,Calibration feasibility,SELECTED,,Binomial certification feasibility,listed in N8 artifact manifest
+FIG-N8-05,figures/n8/n8-20261209-091500-v1/fig_n8_05_bootstrap_degeneracy.pdf,N8,Bootstrap degeneracy,SELECTED,,Bootstrap zero-difference fraction (diagnostic),listed in N8 artifact manifest
+FIG-N8-06,figures/n8/n8-20261209-091500-v1/fig_n8_06_selection_lineage.pdf,N8,Selection lineage,SELECTED,,Original DEV clusters in the evaluation population,listed in N8 artifact manifest
+FIG-N9-01,figures/n9/n9-20261209-123000-v1/fig_n9_01_score_tails.pdf,N9,Score tails,SELECTED,,Upper-tail score separation (AUROC context),"listed in N9 report §12 (16,681 B)"
+FIG-N9-02,figures/n9/n9-20261209-123000-v1/fig_n9_02_crc_vs_final.pdf,N9,CRC vs final,SELECTED,,CRC-only vs final certified utility (certification bottleneck),"listed in N9 report §12 (15,407 B)"
+FIG-N9-03,figures/n9/n9-20261209-123000-v1/fig_n9_03_feasibility.pdf,N9,Feasibility,SELECTED,,Exact feasibility minima,"listed in N9 report §12 (15,333 B)"
+FIG-N9-04,figures/n9/n9-20261209-123000-v1/fig_n9_04_influence.pdf,N9,Influence sensitivity,SELECTED,,"Leave-one-out extreme-cluster influence (sensitivity, not deletion)","listed in N9 report §12 (13,642 B)"
+FIG-N11-01,figures/n11/n11-20261209-170421-996397/fig_n11_01_min_n_vs_k.pdf,N11,Minimum n vs k,SELECTED,,Exact feasibility minima D0/D1,listed in N11 artifact manifest (30 entries)
+FIG-N11-02,figures/n11/n11-20261209-170421-996397/fig_n11_02_sim_vs_exact.pdf,N11,Simulation vs exact,SELECTED,,Distribution-free checks vs exact binomial,listed in N11 artifact manifest
+FIG-N11-03,figures/n11/n11-20261209-170421-996397/fig_n11_03_risk_utility.pdf,N11,Risk vs utility,SELECTED,,Utility simulation risk/utility by scenario,listed in N11 artifact manifest
+FIG-N11-04,figures/n11/n11-20261209-170421-996397/fig_n11_04_bootstrap_max.pdf,N11,Bootstrap max,SELECTED,,Bootstrap-max atom probability (~0.632),listed in N11 artifact manifest
+FIG-N11-05,figures/n11/n11-20261209-170421-996397/fig_n11_05_power_curves.pdf,N11,Prospective power,SELECTED,,Prospective power curves (planning only),listed in N11 artifact manifest

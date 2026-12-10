@@ -1,0 +1,20 @@
+gate_id,stage,historical_status,n14_status,evidence_path,note
+N7-QG01,N7,NOT_RUN,NOT_RUN (unchanged),manifests/n7_quality_gates.json,"N00-B prerequisite verification; owned by CHECKPOINT.md, not re-decided by N14."
+N7-QG22,N7,NOT_RUN,NOT_RUN (unchanged),manifests/n7_quality_gates.json,See the N7 gates file for the criterion.
+N7-QG24,N7,NOT_RUN,NOT_RUN (unchanged),manifests/n7_quality_gates.json,See the N7 gates file for the criterion.
+N7-other-22,N7,PASS,PASS (unchanged),manifests/n7_quality_gates.json,22 N7 gates PASS; tallies verified from the pinned gates file.
+N8-G01..G08,N8,PASS (8),PASS (unchanged),manifests/n8/n8-20261209-091500-v1/n8_quality_gates.json,8 N8 run-time gates PASS.
+N8-G09..G34 (26),N8,NOT_RUN (26),"NOT_RUN (unchanged, except G12/G19/G20/G23 below)",manifests/n8/n8-20261209-091500-v1/n8_quality_gates.json,26 N8 run-time gates NOT_RUN.
+N8-G12,N8,NOT_RUN,SEPARATE N14 CLOSURE — VERIFIED,manifests/n9/n9-20261209-123000-v1/n9_fold_manifest.json,N14 rebuilt both registries from the hash-verified cache (hashes match exactly) and verified B61 DEV intersection 0 in both roles. This is a separate new closure; N8-G12 stays NOT_RUN in the historical record.
+N8-G19,N8,NOT_RUN in run record; defect recorded by N9,DEFECT RECORDED; CORRECTED VALUES VERIFIED,results/n9/n9-20261209-123000-v1/n8_pooled_results_corrected.csv,Original coverage defect stays recorded; corrected counts/figures verified by N9 and re-verified by the N14 cache replay (exact match).
+N8-G20,N8,NOT_RUN in run record,TRACE GAP REMAINS; code verification only,utils/crossfit.py,Historical per-replicate execution trace unavailable; source inspection + synthetic shared-draw tests only. Distinct from a historical trace.
+N8-G23,N8,BLOCKED,BLOCKED (unchanged),N8 report §9,Historical power remains BLOCKED_POWER_DESIGN.
+N9-G09,N9,FAIL,FAIL (unchanged — never waived),results/n9/n9-20261209-123000-v1/n9_quality_gates.json,N8 reconciliation 30 PASS / 2 BLOCKED / 2 NOT_RUN; the sole N9 failure. Decision DESIGN_REFINEMENT was accepted with corrections (N11 §2).
+N9-other-28,N9,PASS (28),PASS (unchanged),results/n9/n9-20261209-123000-v1/n9_quality_gates.json,28 N9 gates PASS.
+N11-G22,N11,BLOCKED,BLOCKED (unchanged),results/n13/n13-20261209-193735-5877d5/n13_feasibility_decision.json,Fresh-data feasibility not demonstrated; N13 decision BLOCKED_FRESH_CALIBRATION.
+N11-G27,N11,NOT_RUN (run-time record),NOT_RUN in run record; post-publication closure separate,manifests/n11/n11-20261209-170421-996397/n11_artifact_manifest.json,"Artifact hash/readback was satisfied in substance during publish (verified push, 32 files); the run-record status is preserved, not back-edited."
+N11-G28,N11,NOT_RUN (run-time record),NOT_RUN in run record; post-publication closure separate,CHECKPOINT.md,Checkpoint row inserted manually at delivery and Telegram sent (user-confirmed 2026-12-10 01:09 +06); the run-record status is preserved.
+N11-other-26,N11,PASS (26),PASS (unchanged),results/n11/n11-20261209-170421-996397/n11_quality_gates.json,26 N11 gates PASS.
+N13 (9 gates),N13,PASS (9/9),PASS (unchanged),results/n13/n13-20261209-193735-5877d5/n13_gate_closure.csv,N13.01 metadata review gates 9/9; this does not mean D1 passed.
+N10 / N12,N10/N12,DEFERRED/OMITTED_IN_FINAL_SCOPE,DEFERRED/OMITTED (unchanged),protocol §14,N15 must explicitly state planned-but-unexecuted modules.
+N13-B,N13-B,BLOCKED_NOT_RUN,BLOCKED_NOT_RUN (unchanged),protocol §14,No N13-B run; the N13 stop decision stands.
