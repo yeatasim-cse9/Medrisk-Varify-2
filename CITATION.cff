@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "MedRisk-Verify Phase 2: Diagnostic Evaluation and Independent Audit of Counterfactual Evidence Verification for Medical LLMs"
+type: software
+authors:
+  - family-names: "Billah"
+    given-names: "Yeatasim"
+    affiliation: "Department of Computer Science and Engineering, University of Barishal"
+abstract: >-
+  Phase 2 of the MedRisk-Verify thesis programme: independent reproduction,
+  cross-fitted certification, root-cause analysis, prospective design, and a
+  final reproducibility audit of a counterfactual, qualifier-aware evidence
+  verification system with cluster-level conformal risk control for medical
+  LLMs. H1 and H2 are not established; H3a transfer to SciFact is partially
+  supported. Supervised by Dr. Tania Islam, University of Barishal.
+repository-code: "https://github.com/yeatasim-cse9/Medrisk-Varify-2"
+url: "https://github.com/yeatasim-cse9/Medrisk-Varify-2"
+date-released: "2026-12-10"
+keywords:
+  - medical LLM
+  - claim verification
+  - counterfactual verification
+  - conformal risk control
+  - qualifier-aware conflict modelling
+  - reproducibility audit
