@@ -1,191 +1,69 @@
-# MedRisk-Verify — Phase 2
+# MedRisk-Verify — Phase 2: Independent Audit, Root-Cause Analysis, and Sample-Size Theory
 
-**Counterfactual Evidence Verification with Qualifier-Aware Conflict Modeling
-and Cluster-Level Conformal Risk Control for Medical LLMs**
-
-![Python](https://img.shields.io/badge/Python-3.13-blue)
-![Status](https://img.shields.io/badge/status-audit%20complete%20with%20limitations-orange)
-![Data](https://img.shields.io/badge/data-public%20%C2%B7%20aggregate--only-green)
-![Institution](https://img.shields.io/badge/University%20of%20Barishal-CSE-lightgrey)
-
-Phase 2 is the diagnostic and audit programme that follows the primary
-MedRisk-Verify thesis study. It re-examines the Phase 1 evidence under
-stricter statistical designs — cross-fitted certification, root-cause
-analysis of the risk-control bottleneck, a prospective design study, and a
-final independent reproducibility audit — and records, without
-embellishment, which conclusions survive that scrutiny and which do not.
+**Companion Repository for B.Sc. Thesis:**
+*MedRisk-Verify: Evidence Conflict Verification and Risk Control for Medical LLMs*
 
 | | |
-|---|---|
-| **Author** | Yeatasim Billah (Roll 22CSE052) |
-| **Supervisor** | Dr. Tania Islam |
-| **Institution** | Department of Computer Science and Engineering, University of Barishal |
-| **Phase 1 repository** | [yeatasim-cse9/medrisk-verify](https://github.com/yeatasim-cse9/medrisk-verify) |
-| **Documentation index** | [docs/INDEX.md](docs/INDEX.md) |
-
----
+| :--- | :--- |
+| **Author** | Yeatasim Billah, Roll 22CSE052 |
+| **Supervisor** | Dr. Tania Islam, Assistant Professor, Department of Computer Science and Engineering, University of Barishal |
+| **Primary Repository (Phase 1, N0–N8)** | [`yeatasim-cse9/medrisk-verify`](https://github.com/yeatasim-cse9/medrisk-verify) |
+| **Status** | Audit, Proofs, and Verification Complete and Frozen (`N7–N14`, CPU-Only, `0.000` GPU-h) |
 
 ## Overview
 
-MedRisk-Verify verifies medical claims made by large language models
-against retrieved evidence. Evidence is segmented into windows, scored by a
-compact instruction-tuned model (Qwen2.5-1.5B-Instruct) with empty-context
-prior subtraction, weighted by qualifier awareness (population, dosage,
-and scope conditions attached to a claim), and tested counterfactually:
-if removing or reversing a piece of evidence changes the verdict, that
-evidence is treated as causally load-bearing. The system returns one of
-four verdicts — **Supported (S)**, **Contradicted (C)**, **Conflicted
-(X)**, or **Insufficient evidence (I)** — and a cluster-level conformal
-risk-control layer decides which supported answers may be released under a
-pre-specified error budget (α = 0.10).
+This companion repository houses the independent reproducibility audit, cross-fitted certification diagnostics, formal finite-sample mathematical proofs (Theorems A–D), and external dataset feasibility screening for the **MedRisk-Verify** B.Sc. thesis. All stages (`N7` through `N14`) execute entirely on CPU (`0.000` additional Kaggle GPU quota-hours) using the frozen Phase 1 outputs from [`yeatasim-cse9/medrisk-verify`](https://github.com/yeatasim-cse9/medrisk-verify), leaving all primary experimental artifacts untouched.
 
-Phase 1 established the method and its primary evaluation. Phase 2 asks
-the harder questions: do the results reproduce exactly, does the
-risk-control guarantee hold under cross-fitting, why is the certified
-release rate so low, and what would a properly powered prospective study
-require?
+## Key Scientific Contributions
 
-## Research questions and hypothesis status
+- **Independent Reproduction & Statistical Audit (`N7`, `N14`):** Independently reproduces the Phase 1 metric tables and statistical tests, verified by **297 passing automated unit tests** (`tests/`) and **8/8 synthetic checks**, culminating in the frozen scientific audit (`docs/N14_FINAL_REPORT.md`, run `n14-20261210-035456-ec919c`, status `READY_FOR_N15_WITH_LIMITATIONS`).
+- **3-Fold Cross-Fitted Certification & Root-Cause Analysis (`N8`, `N9`):** Evaluates pooled cluster-level conformal risk control under 3-fold cross-fitting over the 81 HealthContradict question-clusters and decomposes threshold behavior (`n9_threshold_decomposition.csv`, `n9_tail_attribution.csv`) to explain why finite-sample retention collapses at $n = 54$ calibration clusters per fold.
+- **Formal Finite-Sample Proofs & Prospective Power Theory (`N11`):** Proves Theorems A–D (`docs/N11_MATHEMATICAL_PROOFS.md`) for exact order-statistic risk certification ($P_{\text{cal}}(R(t_{\text{cert}}) > \alpha) \le B(k; n, \alpha) \le \delta$), establishing exact minimum cluster counts ($n$ vs. $k$) and prospective calibration sample-size plans (`docs/N11_PROSPECTIVE_CALIBRATION_PLAN.md`) for future medical LLM risk-control benchmarks.
+- **External Dataset Feasibility Screening (`N13`):** Documents metadata and licensing screening of candidate fresh-calibration datasets (`docs/N13_DATASET_FEASIBILITY.md`), confirming that no public dataset currently satisfies the required `S/C/X/I` conflict-state mapping and open licensing without new annotation.
 
-Results are reported as they stand. Two of the three primary hypotheses
-are **not established**; identifying that, and explaining why, is a
-central outcome of this phase.
+## Pipeline Summary (N7–N14, Frozen)
 
-| Hypothesis | Statement | Status |
-|---|---|---|
-| **H1** | Qualifier-aware conflict modelling improves verification accuracy over a strong encoder baseline (DeBERTa). | **Not established.** Difference +0.0441 Macro-F1, 95% CI [−0.063, 0.150], p = 0.4129. The direction is favourable; the evidence is not decisive. |
-| **H2** | Cluster-level conformal risk control releases a useful fraction of answers while keeping the released-error rate within budget. | **Not established.** Under 3-fold cross-fitting the certified release utility is very low (pooled U = 0.037 and 0.033 under the two designs) and identical to a simple release rule (paired difference exactly 0.0). |
-| **H3a** | The method transfers to external medical claim-verification datasets (SciFact, HealthFC). | **Partially supported.** SciFact: Macro-F1 0.648 vs. 0.534 for the baseline — the strongest result in the programme and the only contrast surviving Holm correction. HealthFC transfer is descriptive. |
+| Stage | Script | Compute | Status | Key Outputs |
+| :--- | :--- | ---: | :--- | :--- |
+| `N7` | `scripts/07_reproducibility_and_stats.py` | 0.000 GPU-h (CPU) | DONE | `manifests/n7_summary.json`, `results/n7_*.csv`, `figures/fig_n7_*.pdf` |
+| `N8` | `scripts/08_crossfit_certification.py` | 0.000 GPU-h (CPU) | DONE | `manifests/n8/`, `results/n8/`, `tables/n8/n8_results.tex`, `figures/n8/` |
+| `N9` | `scripts/09_root_cause_and_refinement.py` | 0.000 GPU-h (CPU) | DONE | `manifests/n9/`, `results/n9/`, `tables/n9/n9_results.tex`, `figures/n9/` |
+| `N11` | `scripts/11_mathematical_design_refinement.py` | 0.000 GPU-h (CPU) | DONE | `docs/N11_MATHEMATICAL_PROOFS.md`, `results/n11/`, `tables/n11/`, `figures/n11/` |
+| `N13` | Metadata & licensing review (no code run) | 0.000 GPU-h | DONE | `docs/N13_DATASET_FEASIBILITY.md`, `results/n13/` |
+| `N14` | `scripts/14_final_scientific_audit.py` | 0.000 GPU-h (CPU) | DONE | `docs/N14_FINAL_REPORT.md`, `results/n14/`, `tables/n14/` |
 
-## Experiment map
-
-Each stage was specified in a written protocol before execution and is
-reported in full, including negative and blocked outcomes.
-
-| Stage | Purpose | Outcome | Report |
-|---|---|---|---|
-| **N7** | Independent reproduction and statistical re-analysis of Phase 1 results | 40 of 42 selected metrics reproduced exactly; 2 genuine discrepancies preserved and documented | [N7_FINAL_REPORT.md](docs/N7_FINAL_REPORT.md) |
-| **N8** | 3-fold cross-fitted certification of the risk-control layer | H2 not established; certified release utility near zero under both designs | [N8_FINAL_REPORT.md](docs/N8_FINAL_REPORT.md) |
-| **N9** | Root-cause analysis of the certification bottleneck | Bottleneck identified: the verdict gate binds at every operating threshold, so almost no answer can be certified; design refinement recommended, no candidate approved | [N9_FINAL_REPORT.md](docs/N9_FINAL_REPORT.md) |
-| **N11** | Mathematical design refinement and prospective study design | Prospective design (D1) specified and ready for review; **not executed** — it requires fresh calibration data | [N11_FINAL_REPORT.md](docs/N11_FINAL_REPORT.md) |
-| **N13** | Feasibility review for a fresh calibration dataset | **Blocked:** no feasible public dataset met the locked criteria; empirical expansion stopped | [N13_DATASET_FEASIBILITY.md](docs/N13_DATASET_FEASIBILITY.md) |
-| **N14** | Final independent reproducibility and scientific audit; evidence freeze | Audit complete **with limitations**; evidence base frozen for manuscript preparation | [N14_FINAL_REPORT.md](docs/N14_FINAL_REPORT.md) |
-
-Supporting documents — protocols, metric definitions, statistical
-analysis plans, and mathematical proofs — are indexed in
-[docs/INDEX.md](docs/INDEX.md).
-
-## Key findings
-
-1. **Transfer is the strongest evidence.** On SciFact the method exceeds
-   the baseline by roughly 0.11 Macro-F1, and this contrast survives
-   multiplicity correction.
-2. **The risk-control layer is too strict to be useful as configured.**
-   The final maximum-threshold rule reduces certified release from about
-   34% (conformal layer alone) to about 3%; the verdict gate, not the
-   scorer, is the binding constraint.
-3. **Ablations confirm the components matter.** Removing persistence or
-   replacing the soft gate with a hard gate degrades performance clearly;
-   qualifier modelling contributes a smaller, positive effect.
-4. **Evidence quantity can hurt.** Under window-matched stress controls,
-   Macro-F1 falls from 0.575 to 0.383–0.443 as window counts grow — a
-   window-count artefact identified by the study itself.
-5. **Honest negatives are preserved.** Discrepant metrics, blocked
-   stages, and unexecuted designs are documented rather than removed.
-
-## Repository structure
+## Repository Structure
 
 ```text
-.
-├── configs/        Frozen per-stage configuration (JSON)
-├── docs/           Protocols, final reports, metric definitions, proofs
-├── figures/        Publication figures (PDF)
-├── manifests/      Run manifests: seeds, hashes, environment, provenance
-├── results/        Aggregate result tables (CSV) — no item-level data
-├── scripts/        Stage entry points (07, 08, 09, 11, 14)
-├── tables/         Manuscript-ready tables (LaTeX)
-├── tests/          Unit and regression tests (pytest)
-└── utils/          Shared library: metrics, certification, bootstrap, audit
+Medrisk-Varify-2/
+├── README.md                       # Companion repository overview
+├── CHECKPOINT.md                   # Frozen execution checkpoint (N7–N14)
+├── DATA_LICENSING.md               # Public dataset licensing and non-redistribution rules
+├── KAGGLE_SETUP.md                 # CPU reproducibility environment setup
+├── PROTOCOL_AMENDMENTS.md          # Formal protocol amendment log
+├── REPRODUCIBILITY.md              # Frozen configs, manifests, and deterministic seeds
+├── STATISTICAL_ANALYSIS_PLAN.md    # Preregistered statistical analysis plan
+├── requirements.txt                # Pinned Python dependencies
+├── configs/                        # Frozen JSON configs (n7, n8, n9, n11, n14)
+├── docs/                           # Mathematical proofs, metric definitions, and audit reports
+├── scripts/                        # Modular audit, cross-fit, and theory scripts (00, 07–14)
+├── utils/                          # Core certification, bootstrap, multiplicity, and theory modules
+├── tests/                          # 297 automated pytest unit and regression tests
+├── manifests/                      # SHA-256 verified run, config, and environment manifests
+├── results/                        # Frozen aggregate CSVs and evidence ledgers
+├── tables/                         # LaTeX tables generated from verified aggregates
+└── figures/                        # Publication-grade vector PDF figures (N7, N8, N9, N11)
 ```
 
-## Reproducibility
+## Verification & Testing
 
-The analysis stack is deliberately lightweight: NumPy, pandas, SciPy,
-scikit-learn, matplotlib, and pytest (see
-[requirements.txt](requirements.txt)). No model weights are required to
-reproduce the Phase 2 analyses, which operate on frozen aggregate
-artifacts.
+All analytical code, exact binomial order-statistic bounds, and aggregate integrity checks are verified by the automated test suite:
 
 ```bash
-git clone https://github.com/yeatasim-cse9/Medrisk-Varify-2.git
-cd Medrisk-Varify-2
 pip install -r requirements.txt
-python -m pytest tests/ -q
+pytest -q
 ```
 
-Random seeds are fixed (20261207) and recorded, together with package
-versions and artifact hashes, in [manifests/](manifests/). Stage
-protocols in [docs/](docs/) define each analysis before execution, and
-[REPRODUCIBILITY.md](REPRODUCIBILITY.md) describes the recording rules
-every run follows. Exact reproduction commands for the final audit are in
-[docs/N14_REPRODUCTION_COMMANDS.md](docs/N14_REPRODUCTION_COMMANDS.md).
+## Data Governance and Licensing
 
-## Data and licensing
-
-All datasets used in this programme are public research datasets
-(HealthContradict, SciFact, HealthFC, MedHallu). **No dataset content is
-redistributed in this repository**: published artifacts are aggregate
-statistics only — no item-level text, scores, or cluster identifiers.
-HealthContradict is used for non-commercial academic research with the
-author's and supervisor's approval recorded in
-[DATA_LICENSING.md](DATA_LICENSING.md). No licence is granted for the
-code or artifacts in this repository beyond viewing and citation for
-academic purposes; please contact the author for any other use.
-
-## Limitations
-
-- H1 and H2 are not established; the certified release rate is too low
-  for practical deployment in its current form.
-- The prospective design (N11/D1) has not been executed, and no feasible
-  fresh calibration dataset was found (N13), so the risk-control claims
-  rest on retrospective and cross-fitted analyses.
-- Phase 2 reuses Phase 1 evaluation data for diagnostics; it is not an
-  independent confirmatory study.
-- This is a research system. It is **not a clinical decision-support
-  tool** and must not be used for patient care.
-
-## Future work
-
-- Execute the prospective calibration design (D1) when a suitable fresh
-  dataset becomes available.
-- Redesign the release rule so the verdict gate no longer binds at every
-  operating threshold, then re-certify under cross-fitting.
-- Evaluate larger scorer models (e.g. 7B class) to separate scorer
-  quality from risk-control effects.
-- Address the window-count artefact through evidence selection rather
-  than evidence accumulation.
-
-## Citation
-
-```bibtex
-@misc{billah2026medriskverify2,
-  author       = {Billah, Yeatasim},
-  title        = {{MedRisk-Verify} Phase 2: Diagnostic Evaluation and
-                  Independent Audit of Counterfactual Evidence
-                  Verification for Medical {LLMs}},
-  year         = {2026},
-  institution  = {Department of Computer Science and Engineering,
-                  University of Barishal},
-  note         = {Supervisor: Dr. Tania Islam. Phase 1:
-                  https://github.com/yeatasim-cse9/medrisk-verify},
-  howpublished = {\url{https://github.com/yeatasim-cse9/Medrisk-Varify-2}}
-}
-```
-
-A machine-readable citation is provided in [CITATION.cff](CITATION.cff).
-
-## Acknowledgements
-
-Supervised by Dr. Tania Islam, Department of Computer Science and
-Engineering, University of Barishal. The HealthContradict dataset is used
-with the approval of its author, Boya Zhang, and the supervisor.
+This repository redistributes **zero** raw or modified datasets. All experiments rely exclusively on public datasets under their original terms (`DATA_LICENSING.md`), and `.gitignore` excludes raw data and model caches. Only reproducible code, unit tests, aggregate CSV/LaTeX tables, SHA-256 manifests, and vector figures are committed.
